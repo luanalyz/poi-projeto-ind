@@ -1,0 +1,12 @@
+######## GLITCH-SLAC-chef-oracle.csv (< original, > new) ########
+linhas: original=142 new=142
+IDENTICOS (ordenados)
+
+######## GLITCH-chef-oracle.csv (< original, > new) ########
+linhas: original=167 new=167
+IDENTICOS (ordenados)
+
+######## SLAC-chef-oracle.csv (< original, > new) ########
+linhas: original=146 new=146
+IDENTICOS (ordenados)
+

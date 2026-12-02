@@ -1,0 +1,12 @@
+######## GLITCH-SLIC-puppet-oracle.csv (< original, > new) ########
+linhas: original=163 new=163
+IDENTICOS (ordenados)
+
+######## GLITCH-puppet-oracle.csv (< original, > new) ########
+linhas: original=198 new=198
+IDENTICOS (ordenados)
+
+######## SLIC-puppet-oracle.csv (< original, > new) ########
+linhas: original=165 new=165
+IDENTICOS (ordenados)
+

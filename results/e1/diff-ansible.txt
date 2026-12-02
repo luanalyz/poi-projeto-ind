@@ -1,0 +1,12 @@
+######## GLITCH-SLAC-ansible-oracle.csv (< original, > new) ########
+linhas: original=84 new=84
+IDENTICOS (ordenados)
+
+######## GLITCH-ansible-oracle.csv (< original, > new) ########
+linhas: original=74 new=74
+IDENTICOS (ordenados)
+
+######## SLAC-ansible-oracle.csv (< original, > new) ########
+linhas: original=84 new=84
+IDENTICOS (ordenados)
+

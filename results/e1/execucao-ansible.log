@@ -1,0 +1,160 @@
+Running SLAC on the oracle dataset...
+ANALYZING FILES |████████████████████████████████████████| 81/81 [100%] in 0.8s (104.31/s) 
+Calculating the precision and recall results...
+
+======== SLAC RESULTS ========
+                             PATH  LINE  AGREEMENT
+CATEGORY                                          
+Admin by default                7     7          7
+Empty password                  1     1          1
+Hard-coded secret               8     8          8
+No integrity check              1     1          1
+Suspicious comment              6     6          6
+Unrestricted IP Address         1     1          1
+Use of HTTP without SSL/TLS    20    20         20
+none                           69    69         69
+
+
+PRECISION
+use of http 0.7142857142857143
+admin-by-default N/D
+suspicious comment 0.6666666666666666
+empty-password 1
+hardcoded-secret 0.32
+improper ip address binding 1
+no-integrity-check 0.0
+none 0.9836065573770492
+
+
+RECALL
+use of http 1.0
+admin-by-default 0.0
+suspicious comment 0.6666666666666666
+empty-password 1.0
+hardcoded-secret 1.0
+improper ip address binding 1.0
+no-integrity-check 0.0
+none 0.8695652173913043
+
+Running GLITCH with the SLAC configuration on the oracle dataset...
+ANALYZING SUBFOLDERS |████████████████████████████████████████| (!) 0 in 0.0s (0.00/s) 
+ANALYZING FILES IN ROOT FOLDER |████████████████████████████████████████| 81/81 [100%] in 1.6s (49.36/s) 
++--------------------------------+-------------+----------------------------+---------------------------+
+|                          Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++--------------------------------+-------------+----------------------------+---------------------------+
+|               Admin by default | 0           | 0.0                        | 0.0                       |
+|                 Empty password | 1           | 0.24                       | 1.3                       |
+|            Hard-coded password | 5           | 1.2                        | 2.6                       |
+|              Hard-coded secret | 25          | 5.99                       | 18.2                      |
+|                Hard-coded user | 17          | 4.07                       | 15.6                      |
+|     Invalid IP address binding | 1           | 0.24                       | 1.3                       |
+| Missing default case statement | 0           | 0.0                        | 0.0                       |
+|             No integrity check | 1           | 0.24                       | 1.3                       |
+|             Suspicious comment | 6           | 1.44                       | 3.9                       |
+|        Use of HTTP without TLS | 28          | 6.71                       | 5.2                       |
+|          Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+| ------------------------------ | ----------- | -------------------------- | ------------------------- |
+|                       Combined | 84          | 20.129999999999995         | 24.7                      |
++--------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        77       |      4173     |
++-----------------+---------------+
+Calculating the precision and recall results...
+
+====== GLITCH (SLAC) RESULTS ========
+                             PATH  LINE  AGREEMENT
+CATEGORY                                          
+Admin by default                7     7          7
+Empty password                  1     1          1
+Hard-coded secret               8     8          8
+No integrity check              1     1          1
+Suspicious comment              6     6          6
+Unrestricted IP Address         1     1          1
+Use of HTTP without SSL/TLS    20    20         20
+none                           69    69         69
+
+
+PRECISION
+use of http 0.7142857142857143
+admin-by-default N/D
+suspicious comment 0.6666666666666666
+empty-password 1
+hardcoded-secret 0.32
+improper ip address binding 1
+no-integrity-check 0.0
+none 0.9838709677419355
+
+
+RECALL
+use of http 1.0
+admin-by-default 0.0
+suspicious comment 0.6666666666666666
+empty-password 1.0
+hardcoded-secret 1.0
+improper ip address binding 1.0
+no-integrity-check 0.0
+none 0.8840579710144928
+
+Running GLITCH with the improved configuration on the oracle dataset...
+ANALYZING SUBFOLDERS |████████████████████████████████████████| (!) 0 in 0.0s (0.00/s) 
+ANALYZING FILES IN ROOT FOLDER |████████████████████████████████████████| 81/81 [100%] in 1.6s (52.07/s) 
++--------------------------------+-------------+----------------------------+---------------------------+
+|                          Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++--------------------------------+-------------+----------------------------+---------------------------+
+|               Admin by default | 7           | 1.68                       | 7.8                       |
+|                 Empty password | 1           | 0.24                       | 1.3                       |
+|            Hard-coded password | 5           | 1.2                        | 2.6                       |
+|              Hard-coded secret | 19          | 4.55                       | 13.0                      |
+|                Hard-coded user | 11          | 2.64                       | 10.4                      |
+|     Invalid IP address binding | 1           | 0.24                       | 1.3                       |
+| Missing default case statement | 0           | 0.0                        | 0.0                       |
+|             No integrity check | 1           | 0.24                       | 1.3                       |
+|             Suspicious comment | 8           | 1.92                       | 5.2                       |
+|        Use of HTTP without TLS | 21          | 5.03                       | 2.6                       |
+|          Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+| ------------------------------ | ----------- | -------------------------- | ------------------------- |
+|                       Combined | 74          | 17.74                      | 20.8                      |
++--------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        77       |      4173     |
++-----------------+---------------+
+Calculating the precision and recall results...
+
+====== GLITCH improved RESULTS ========
+                             PATH  LINE  AGREEMENT
+CATEGORY                                          
+Admin by default                7     7          7
+Empty password                  1     1          1
+Hard-coded secret               8     8          8
+No integrity check              1     1          1
+Suspicious comment              6     6          6
+Unrestricted IP Address         1     1          1
+Use of HTTP without SSL/TLS    20    20         20
+none                           69    69         69
+
+
+PRECISION
+use of http 0.9523809523809523
+admin-by-default 1
+suspicious comment 0.75
+empty-password 1
+hardcoded-secret 0.42105263157894735
+improper ip address binding 1
+no-integrity-check 0.0
+none 1.0
+
+
+RECALL
+use of http 1.0
+admin-by-default 1.0
+suspicious comment 1.0
+empty-password 1.0
+hardcoded-secret 1.0
+improper ip address binding 1.0
+no-integrity-check 0.0
+none 0.9420289855072463
+

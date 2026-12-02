@@ -1,0 +1,4 @@
+on 15: Ansible - Cannot detect file type: ../oracle-dataset/bifrost-playbooks-roles-bifrost-test-dhcp-defaults-main.yml
+on 16: Ansible - Cannot detect file type: ../oracle-dataset/bifrost-playbooks-roles-bifrost-test-inspection-handlers-main.yml
+on 17: Ansible - Cannot detect file type: ../oracle-dataset/bifrost-playbooks-roles-bifrost-test-vm-handlers-main.yml
+on 77: Ansible - Cannot detect file type: ../oracle-dataset/tripleo-quickstart-roles-virtbmc-defaults-main.yml
