@@ -6,3 +6,4 @@ data/repos/
 
 # PDFs de referência (direitos dos autores/editoras)
 refs/*.pdf
+refs/
