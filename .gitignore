@@ -1,0 +1,8 @@
+# Imagem Docker do pacote de replicação (1,8 GB; SHA1 no NOTES.md)
+glitch-latest.tar
+
+# Repositórios clonados para o E3 (Terraform)
+data/repos/
+
+# PDFs de referência (direitos dos autores/editoras)
+refs/*.pdf
