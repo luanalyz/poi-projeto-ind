@@ -1,0 +1,138 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/TerraForm/filemd5/main.tf,2,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),value = filemd5("${path.module}/main.tf")
+repo/TerraForm/count_cannot_be_computed.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,evol aws_ebs_volume
+repo/TerraForm/count_cannot_be_computed.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,evol aws_ebs_volume
+repo/TerraForm/acm.tf,40,sec_attached_resource,-,elb_external_p aws_route53_record
+repo/TerraForm/acm.tf,53,sec_attached_resource,-,elb_external_s aws_route53_record
+repo/TerraForm/wordpress/main.tf,7,sec_hard_pass,Hard-coded password - Developers should not reveal sensitive information in the source code. (CWE-259),db_password     = "38…(10)"
+repo/TerraForm/ec2_wordpress.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,wordpress aws_instance
+repo/TerraForm/ec2_wordpress.tf,29,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "bitnami"
+repo/TerraForm/pagerduty/pagerduty.tf,3,sec_hard_secr,Hard-coded secret - Developers should not reveal sensitive information in the source code. (CWE-798),token = "6G…(20)"
+repo/TerraForm/ec2_and_role/main.tf,25,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,instance aws_instance
+repo/TerraForm/multi_provider/test.tf,20,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,test_vpc aws_vpc
+repo/TerraForm/ebs.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,datav aws_ebs_volume
+repo/TerraForm/ebs.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,datav aws_ebs_volume
+repo/TerraForm/ec2_suse.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'ebs_block_device.encrypted'.,suse12 aws_instance
+repo/TerraForm/ec2_suse.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,suse12 aws_instance
+repo/TerraForm/ec2_suse.tf,43,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "ec2-user"
+repo/TerraForm/subdomain/main.tf,14,sec_attached_resource,-,main-ns aws_route53_record
+repo/TerraForm/flaten_list/main.tf,21,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,instance aws_instance
+repo/TerraForm/suse/ec2.tf,18,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,suse12 aws_instance
+repo/TerraForm/suse/ec2.tf,26,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,data-ndj aws_ebs_volume
+repo/TerraForm/suse/ec2.tf,26,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,data-ndj aws_ebs_volume
+repo/TerraForm/elb.tf,1,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'internal'.,elb aws_elb
+repo/TerraForm/bitbucket/main.tf,2,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),username = ""
+repo/TerraForm/bitbucket/main.tf,3,sec_empty_pass,Empty password - An empty password is indicative of a weak password which may lead to a security breach. (CWE-258),password = ""
+repo/TerraForm/elastic_beanstalk/main.tf,5,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,default aws_s3_bucket
+repo/TerraForm/elastic_beanstalk/main.tf,5,sec_logging,Suggestion: check for a required attribute with name 'logging'.,default aws_s3_bucket
+repo/TerraForm/elastic_beanstalk/main.tf,5,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,default aws_s3_bucket
+repo/TerraForm/elastic_beanstalk/main.tf,5,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,default aws_s3_bucket
+repo/TerraForm/rke/example.tf,5,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user    = "ubuntu"
+repo/TerraForm/efs.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,efs aws_efs_file_system
+repo/TerraForm/efs.tf,3,sec_hard_secr,Hard-coded secret - Developers should not reveal sensitive information in the source code. (CWE-798),creation_token   = "aw…(19)"
+repo/TerraForm/cloudwatch/main.tf,24,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,kinesis_stream aws_kinesis_stream
+repo/TerraForm/cloudwatch/main.tf,24,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,kinesis_stream aws_kinesis_stream
+repo/TerraForm/cloudwatch/main.tf,35,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,log_group aws_cloudwatch_log_group
+repo/TerraForm/elb_policies/subnet.tf,1,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,myvpc aws_vpc
+repo/TerraForm/elb_policies/subnet.tf,17,sec_public_ip,-,map_public_ip_on_launch = true
+repo/TerraForm/aws_ami_array/main.tf,32,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,linux aws_instance
+repo/TerraForm/aws_ami_array/main.tf,35,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# ... todo add arguments here
+repo/TerraForm/dynamic_tags/main.tf,22,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,myvpc aws_vpc
+repo/TerraForm/ec2_win.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,win2016 aws_instance
+repo/TerraForm/ec2_win.tf,30,sec_def_admin,Admin by default - Developers should always try to give the least privileges possible. Admin privileges may indicate a security problem. (CWE-250),user     = "Administrator"
+repo/TerraForm/ec2_win.tf,30,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user     = "Administrator"
+repo/TerraForm/kms.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'enable_key_rotation'.,data_bucket_kms aws_kms_key
+repo/TerraForm/rhel/sg.tf,1,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,allow_all aws_security_group
+repo/TerraForm/rhel/sg.tf,1,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,allow_all aws_security_group
+repo/TerraForm/rhel/sg.tf,9,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/TerraForm/rhel/sg.tf,16,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/TerraForm/elb_policies/main.tf,5,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'internal'.,elb aws_elb
+repo/TerraForm/regional/bucket22.tf,5,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,sample_bucket2222 aws_s3_bucket
+repo/TerraForm/regional/bucket22.tf,5,sec_logging,Suggestion: check for a required attribute with name 'logging'.,sample_bucket2222 aws_s3_bucket
+repo/TerraForm/regional/bucket22.tf,5,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,sample_bucket2222 aws_s3_bucket
+repo/TerraForm/regional/bucket22.tf,5,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,sample_bucket2222 aws_s3_bucket
+repo/TerraForm/regional/bucket22.tf,20,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),etag     = filemd5("${path.module}/data/${each.value}")
+repo/TerraForm/vpc.tf,1,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,myvpc aws_vpc
+repo/TerraForm/vpc.tf,21,sec_public_ip,-,map_public_ip_on_launch = true
+repo/TerraForm/api_gateway.tf,1,sec_logging,Suggestion: check for a required attribute with name 'xray_tracing_enabled'.,test aws_api_gateway_stage
+repo/TerraForm/api_gateway.tf,1,sec_logging,Suggestion: check for a required attribute with name 'access_log_settings.destination_arn'.,test aws_api_gateway_stage
+repo/TerraForm/api_gateway.tf,24,sec_access_control,Suggestion: check for a required attribute with name 'api_key_required'.,test aws_api_gateway_method
+repo/TerraForm/rhel/ec2.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,ubuntu aws_instance
+repo/TerraForm/rhel/ec2.tf,17,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "ec2-user"
+repo/TerraForm/okta/providers.tf,3,sec_hard_secr,Hard-coded secret - Developers should not reveal sensitive information in the source code. (CWE-798),api_token = ""
+repo/TerraForm/win2016/ec2.tf,20,sec_naming,Suggestion: check for a required attribute with name 'description'.,open aws_security_group
+repo/TerraForm/win2016/ec2.tf,20,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,open aws_security_group
+repo/TerraForm/win2016/ec2.tf,27,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/TerraForm/win2016/ec2.tf,31,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,win2016 aws_instance
+repo/TerraForm/win2016/ec2.tf,43,sec_def_admin,Admin by default - Developers should always try to give the least privileges possible. Admin privileges may indicate a security problem. (CWE-250),user     = "Administrator"
+repo/TerraForm/win2016/ec2.tf,43,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user     = "Administrator"
+repo/TerraForm/fargate_service.tf,28,sec_logging,Suggestion: check for a required attribute with name 'setting.name' and value 'containerInsights'.,test aws_ecs_cluster
+repo/TerraForm/secrets/main.tf,23,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,token aws_secretsmanager_secret
+repo/TerraForm/subnet/main.tf,13,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,myvpc aws_vpc
+repo/TerraForm/sg.tf,1,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,allow_all aws_security_group
+repo/TerraForm/sg.tf,1,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,allow_all aws_security_group
+repo/TerraForm/sg.tf,9,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/TerraForm/sg.tf,16,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/TerraForm/s3.tf,5,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,sample_bucket12629 aws_s3_bucket
+repo/TerraForm/s3.tf,5,sec_logging,Suggestion: check for a required attribute with name 'logging'.,sample_bucket12629 aws_s3_bucket
+repo/TerraForm/s3.tf,5,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,sample_bucket12629 aws_s3_bucket
+repo/TerraForm/s3.tf,5,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,sample_bucket12629 aws_s3_bucket
+repo/TerraForm/ec2_alpine.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,alpine aws_instance
+repo/TerraForm/example.tf,19,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,data aws_ebs_volume
+repo/TerraForm/example.tf,19,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,data aws_ebs_volume
+repo/TerraForm/ec2_ubuntu.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,ubuntu aws_instance
+repo/TerraForm/ec2_ubuntu.tf,27,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "ubuntu"
+repo/TerraForm/ec2_ubuntu.tf,39,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "ubuntu"
+repo/TerraForm/ec2_ubuntu.tf,51,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "ubuntu"
+repo/TerraForm/ec2_ubuntu.tf,63,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "ubuntu"
+repo/TerraForm/ec2_ubuntu.tf,75,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "ubuntu"
+repo/TerraForm/ec2_ubuntu.tf,112,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "ubuntu"
+repo/TerraForm/ec2_ubuntu.tf,124,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "ubuntu"
+repo/TerraForm/ec2_amzn.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,amzn aws_instance
+repo/TerraForm/environment/bucket11.tf,1,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,sample_bucket1111 aws_s3_bucket
+repo/TerraForm/environment/bucket11.tf,1,sec_logging,Suggestion: check for a required attribute with name 'logging'.,sample_bucket1111 aws_s3_bucket
+repo/TerraForm/environment/bucket11.tf,1,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,sample_bucket1111 aws_s3_bucket
+repo/TerraForm/environment/bucket11.tf,1,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,sample_bucket1111 aws_s3_bucket
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 2           | 0.58                       | 1.71                      |
+|        Associated Public IP address | 2           | 0.58                       | 1.71                      |
+|                   Attached Resource | 3           | 0.86                       | 1.71                      |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 1           | 0.29                       | 0.85                      |
+|           Firewall Misconfiguration | 2           | 0.58                       | 1.71                      |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 1           | 0.29                       | 0.85                      |
+|                   Hard-coded secret | 3           | 0.86                       | 2.56                      |
+|                     Hard-coded user | 14          | 4.03                       | 6.84                      |
+|             Insecure Access Control | 5           | 1.44                       | 4.27                      |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 5           | 1.44                       | 2.56                      |
+|                      Key Management | 8           | 2.3                        | 5.98                      |
+|                             Logging | 12          | 3.45                       | 9.4                       |
+|                  Missing Encryption | 23          | 6.61                       | 17.95                     |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 6           | 1.73                       | 2.56                      |
+|              Network Security Rules | 0           | 0.0                        | 0.0                       |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 1           | 0.29                       | 0.85                      |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 4           | 1.15                       | 3.42                      |
+|               Weak Crypto Algorithm | 2           | 0.58                       | 1.71                      |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 94          | 27.059999999999995         | 35.9                      |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|       117       |      3478     |
++-----------------+---------------+

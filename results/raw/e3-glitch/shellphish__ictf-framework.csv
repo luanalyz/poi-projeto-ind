@@ -1,0 +1,123 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/ares/aws/infrastructure/teaminterface.tf,12,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,teaminterface aws_instance
+repo/ares/aws/infrastructure/scriptbot.tf,6,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,scriptbot aws_instance
+repo/ares/aws/infrastructure/subnets.tf,5,sec_public_ip,-,map_public_ip_on_launch = true
+repo/ares/aws/infrastructure/subnets.tf,18,sec_public_ip,-,map_public_ip_on_launch = true
+repo/ares/aws/infrastructure/locals.tf,3,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),ictf_user = "ubuntu"
+repo/ares/aws/infrastructure/gamebot.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,gamebot aws_instance
+repo/ares/aws/infrastructure/dispatcher.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,dispatcher aws_instance
+repo/ares/aws/infrastructure/logger.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,logger aws_instance
+repo/ares/aws/infrastructure/scoreboard.tf,12,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,scoreboard aws_instance
+repo/ares/aws/infrastructure/security_groups.tf,1,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,master_subnet_secgrp aws_security_group
+repo/ares/aws/infrastructure/security_groups.tf,1,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,master_subnet_secgrp aws_security_group
+repo/ares/aws/infrastructure/security_groups.tf,10,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,28,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,36,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,44,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,52,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,60,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,74,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,81,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,89,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,router_secgrp aws_security_group
+repo/ares/aws/infrastructure/security_groups.tf,89,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,router_secgrp aws_security_group
+repo/ares/aws/infrastructure/security_groups.tf,98,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,105,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,126,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,134,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,teams_secgrp aws_security_group
+repo/ares/aws/infrastructure/security_groups.tf,134,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,teams_secgrp aws_security_group
+repo/ares/aws/infrastructure/security_groups.tf,143,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/security_groups.tf,157,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/ares/aws/infrastructure/vpc.tf,7,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,ictf aws_vpc
+repo/ares/aws/infrastructure/vpc.tf,20,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),destination_cidr_block = "0.0.0.0/0"
+repo/ares/aws/infrastructure/outputs.tf,2,sec_https,Use of HTTP without TLS - The developers should always favor the usage of HTTPS. (CWE-319),value = "http://${aws_instance.database.public_ip}/game/insert?secret=${urlencode(file("../../secrets/database-api/secret"))}"
+repo/ares/aws/infrastructure/outputs.tf,6,sec_https,Use of HTTP without TLS - The developers should always favor the usage of HTTPS. (CWE-319),value = "http://${aws_instance.database.public_ip}/game/delete?secret=${urlencode(file("../../secrets/database-api/secret"))}"
+repo/ares/aws/infrastructure/teamvm.tf,18,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,teamvm aws_instance
+repo/ares/aws/infrastructure/dns.tf,9,sec_attached_resource,-,database aws_route53_record
+repo/ares/aws/infrastructure/dns.tf,17,sec_attached_resource,-,logger aws_route53_record
+repo/ares/aws/infrastructure/dns.tf,25,sec_attached_resource,-,gamebot aws_route53_record
+repo/ares/aws/infrastructure/dns.tf,33,sec_attached_resource,-,scoreboard aws_route53_record
+repo/ares/aws/infrastructure/dns.tf,41,sec_attached_resource,-,teaminterface aws_route53_record
+repo/ares/aws/infrastructure/dns.tf,49,sec_attached_resource,-,scriptbot aws_route53_record
+repo/ares/aws/infrastructure/dns.tf,58,sec_attached_resource,-,router aws_route53_record
+repo/ares/aws/infrastructure/dns.tf,66,sec_attached_resource,-,dispatcher aws_route53_record
+repo/ares/aws/infrastructure/registry.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,service_scriptbot_image aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,service_scriptbot_image aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,1,sec_threats_detection_alerts,Suggestion: check for a required attribute with name 'scan_on_push'.,service_scriptbot_image aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,4,sec_integrity_policy,-,image_tag_mutability = "MUTABLE"
+repo/ares/aws/infrastructure/registry.tf,11,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,ictf_database aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,11,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,ictf_database aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,11,sec_threats_detection_alerts,Suggestion: check for a required attribute with name 'scan_on_push'.,ictf_database aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,13,sec_integrity_policy,-,image_tag_mutability = "MUTABLE"
+repo/ares/aws/infrastructure/registry.tf,23,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,ictf_gamebot aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,23,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,ictf_gamebot aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,23,sec_threats_detection_alerts,Suggestion: check for a required attribute with name 'scan_on_push'.,ictf_gamebot aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,25,sec_integrity_policy,-,image_tag_mutability = "MUTABLE"
+repo/ares/aws/infrastructure/registry.tf,34,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,ictf_scoreboard aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,34,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,ictf_scoreboard aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,34,sec_threats_detection_alerts,Suggestion: check for a required attribute with name 'scan_on_push'.,ictf_scoreboard aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,36,sec_integrity_policy,-,image_tag_mutability = "MUTABLE"
+repo/ares/aws/infrastructure/registry.tf,45,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,ictf_scriptbot aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,45,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,ictf_scriptbot aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,45,sec_threats_detection_alerts,Suggestion: check for a required attribute with name 'scan_on_push'.,ictf_scriptbot aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,47,sec_integrity_policy,-,image_tag_mutability = "MUTABLE"
+repo/ares/aws/infrastructure/registry.tf,56,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,ictf_teaminterface aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,56,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,ictf_teaminterface aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,56,sec_threats_detection_alerts,Suggestion: check for a required attribute with name 'scan_on_push'.,ictf_teaminterface aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,58,sec_integrity_policy,-,image_tag_mutability = "MUTABLE"
+repo/ares/aws/infrastructure/registry.tf,67,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,ictf_logger aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,67,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,ictf_logger aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,67,sec_threats_detection_alerts,Suggestion: check for a required attribute with name 'scan_on_push'.,ictf_logger aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,69,sec_integrity_policy,-,image_tag_mutability = "MUTABLE"
+repo/ares/aws/infrastructure/registry.tf,78,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,ictf_dispatcher aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,78,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,ictf_dispatcher aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,78,sec_threats_detection_alerts,Suggestion: check for a required attribute with name 'scan_on_push'.,ictf_dispatcher aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,80,sec_integrity_policy,-,image_tag_mutability = "MUTABLE"
+repo/ares/aws/infrastructure/registry.tf,89,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,ictf_router aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,89,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,ictf_router aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,89,sec_threats_detection_alerts,Suggestion: check for a required attribute with name 'scan_on_push'.,ictf_router aws_ecr_repository
+repo/ares/aws/infrastructure/registry.tf,91,sec_integrity_policy,-,image_tag_mutability = "MUTABLE"
+repo/ares/aws/infrastructure/router.tf,34,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,router aws_instance
+repo/ares/aws/infrastructure/database.tf,5,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,database aws_instance
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 2           | 1.69                       | 5.56                      |
+|                   Attached Resource | 8           | 6.76                       | 5.56                      |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 0           | 0.0                        | 0.0                       |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 1           | 0.85                       | 5.56                      |
+|             Insecure Access Control | 0           | 0.0                        | 0.0                       |
+|                    Integrity Policy | 9           | 7.61                       | 5.56                      |
+|          Invalid IP address binding | 14          | 11.83                      | 11.11                     |
+|                      Key Management | 9           | 7.61                       | 5.56                      |
+|                             Logging | 1           | 0.85                       | 5.56                      |
+|                  Missing Encryption | 18          | 15.22                      | 55.56                     |
+|    Missing Threats Detection/Alerts | 9           | 7.61                       | 5.56                      |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 6           | 5.07                       | 5.56                      |
+|              Network Security Rules | 0           | 0.0                        | 0.0                       |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 0           | 0.0                        | 0.0                       |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 2           | 1.69                       | 5.56                      |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 79          | 66.78999999999999          | 88.89                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        18       |      1183     |
++-----------------+---------------+

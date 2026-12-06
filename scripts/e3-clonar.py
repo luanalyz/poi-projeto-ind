@@ -20,6 +20,13 @@ import subprocess
 import sys
 
 LIMITE = {'aws': '2022-10-13', 'azure': '2023-02-20', 'gcp': '2023-04-26'}
+
+# Exclusões decididas após inspeção do snapshot (regra registrada no NOTES.md):
+# "repo sem IaC real (só fixtures de teste) → substitui pelo próximo reserva do mesmo tercil".
+EXCLUIR = {
+    'snyk/policy-engine': 'repo sem IaC real (só fixtures de teste)',
+    'iriusrisk/startleft': 'repo sem IaC real (só fixtures de teste)',  # 1º substituto do snyk: 17 .tf em tests/resources, 2 em examples/
+}
 DEST = 'data/repos'
 ENV = dict(os.environ, GIT_TERMINAL_PROMPT='0', GIT_LFS_SKIP_SMUDGE='1')
 LOG = open('results/raw/e3-clonar.log', 'a')
@@ -41,6 +48,8 @@ def git(*args, cwd=None, check=True):
 
 def snapshot(prov, repo):
     """Retorna dict com o snapshot ou levanta RuntimeError com o motivo."""
+    if repo in EXCLUIR:
+        raise RuntimeError(EXCLUIR[repo])
     d = os.path.join(DEST, repo.replace('/', '__'))
     if not os.path.isdir(os.path.join(d, '.git')):
         git('clone', '--quiet', '--filter=blob:none', '--no-checkout', f'https://github.com/{repo}.git', d)

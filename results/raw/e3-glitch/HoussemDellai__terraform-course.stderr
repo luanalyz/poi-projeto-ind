@@ -1,0 +1,355 @@
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   0%|          | 0/130 [00:00<?, ?it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   2%|▏         | 2/130 [00:00<00:06, 18.59it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   3%|▎         | 4/130 [00:00<00:08, 15.75it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   5%|▍         | 6/130 [00:00<00:12, 10.02it/s]Error: Unknown Error: repo/08_aks_app_gateway/output.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   6%|▌         | 8/130 [00:01<00:36,  3.36it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   7%|▋         | 9/130 [00:01<00:32,  3.77it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   8%|▊         | 11/130 [00:01<00:21,  5.42it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  10%|█         | 13/130 [00:02<00:16,  7.19it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  12%|█▏        | 15/130 [00:02<00:16,  7.16it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  13%|█▎        | 17/130 [00:02<00:17,  6.30it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  15%|█▍        | 19/130 [00:03<00:15,  6.98it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  15%|█▌        | 20/130 [00:03<00:16,  6.50it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  17%|█▋        | 22/130 [00:03<00:13,  7.88it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  18%|█▊        | 24/130 [00:03<00:10,  9.65it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  20%|██        | 26/130 [00:03<00:09, 11.26it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  22%|██▏       | 28/130 [00:03<00:07, 12.79it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  23%|██▎       | 30/130 [00:03<00:07, 12.82it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  25%|██▍       | 32/130 [00:04<00:07, 12.57it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  26%|██▌       | 34/130 [00:04<00:09, 10.41it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  28%|██▊       | 36/130 [00:04<00:10,  9.35it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  29%|██▉       | 38/130 [00:04<00:11,  8.03it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  31%|███       | 40/130 [00:05<00:11,  8.16it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  32%|███▏      | 41/130 [00:05<00:16,  5.28it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  33%|███▎      | 43/130 [00:05<00:13,  6.60it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  34%|███▍      | 44/130 [00:05<00:13,  6.37it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  35%|███▍      | 45/130 [00:06<00:13,  6.35it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  36%|███▌      | 47/130 [00:06<00:09,  8.42it/s]Error: Unknown Error: repo/43_terratest_aks/output.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  38%|███▊      | 49/130 [00:06<00:07, 10.21it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  39%|███▉      | 51/130 [00:06<00:08,  9.72it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  41%|████      | 53/130 [00:06<00:07, 10.93it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  42%|████▏     | 55/130 [00:06<00:07,  9.86it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  44%|████▍     | 57/130 [00:07<00:07, 10.18it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  45%|████▌     | 59/130 [00:07<00:06, 11.04it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  47%|████▋     | 61/130 [00:07<00:06, 10.79it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  48%|████▊     | 63/130 [00:07<00:07,  8.82it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  49%|████▉     | 64/130 [00:08<00:08,  7.71it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  51%|█████     | 66/130 [00:08<00:09,  7.00it/s]Error: Unknown Error: repo/100_kubernetes_provider/kubernetes_deployment.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                     ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 574, in as_dict
+    **super().as_dict(),
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 467, in as_dict
+    Block.__as_dict_statement(s) for s in self.statements  # type: ignore
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 453, in __as_dict_statement
+    return stat.as_dict()
+           ~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  53%|█████▎    | 69/130 [00:08<00:06,  9.88it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  55%|█████▍    | 71/130 [00:08<00:06,  8.87it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  56%|█████▌    | 73/130 [00:08<00:06,  8.93it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  58%|█████▊    | 75/130 [00:10<00:13,  4.12it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  59%|█████▉    | 77/130 [00:10<00:10,  4.86it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  61%|██████    | 79/130 [00:10<00:08,  5.96it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  62%|██████▏   | 81/130 [00:10<00:07,  6.45it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  64%|██████▍   | 83/130 [00:10<00:06,  7.79it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  65%|██████▌   | 85/130 [00:11<00:05,  8.69it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  67%|██████▋   | 87/130 [00:11<00:04, 10.13it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  68%|██████▊   | 89/130 [00:11<00:04,  9.73it/s]Error: Unknown Error: repo/08_aks_acr/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                     ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 577, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/100_kubernetes_provider/providers.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  72%|███████▏  | 93/130 [00:12<00:05,  7.28it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  72%|███████▏  | 94/130 [00:12<00:05,  6.93it/s]Error: Unknown Error: repo/110_helm_provider/providers.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  75%|███████▍  | 97/130 [00:12<00:04,  8.09it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  75%|███████▌  | 98/130 [00:12<00:04,  7.61it/s]Error: Unknown Error: repo/100_kubernetes_provider/kubernetes_pod.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                     ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 574, in as_dict
+    **super().as_dict(),
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 467, in as_dict
+    Block.__as_dict_statement(s) for s in self.statements  # type: ignore
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 453, in __as_dict_statement
+    return stat.as_dict()
+           ~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  77%|███████▋  | 100/130 [00:12<00:03,  8.10it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  78%|███████▊  | 101/130 [00:13<00:03,  7.42it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  79%|███████▉  | 103/130 [00:13<00:03,  8.97it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  80%|████████  | 104/130 [00:13<00:03,  8.05it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  81%|████████  | 105/130 [00:13<00:03,  7.55it/s]Error: Unknown Error: repo/100_kubernetes_provider/kubernetes_service.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                     ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 574, in as_dict
+    **super().as_dict(),
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 467, in as_dict
+    Block.__as_dict_statement(s) for s in self.statements  # type: ignore
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 453, in __as_dict_statement
+    return stat.as_dict()
+           ~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  83%|████████▎ | 108/130 [00:13<00:01, 11.22it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  85%|████████▍ | 110/130 [00:13<00:01, 10.27it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  86%|████████▌ | 112/130 [00:14<00:01, 11.24it/s]Error: Unknown Error: repo/20_tf_features/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 499, in as_dict
+    **super().as_dict(),
+      ~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 467, in as_dict
+    Block.__as_dict_statement(s) for s in self.statements  # type: ignore
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 453, in __as_dict_statement
+    return stat.as_dict()
+           ~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  88%|████████▊ | 114/130 [00:14<00:01,  9.68it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  89%|████████▉ | 116/130 [00:14<00:01,  9.90it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  91%|█████████ | 118/130 [00:15<00:02,  5.59it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  92%|█████████▏| 119/130 [00:15<00:02,  5.28it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  92%|█████████▏| 120/130 [00:15<00:01,  5.44it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  94%|█████████▍| 122/130 [00:15<00:01,  7.02it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  95%|█████████▍| 123/130 [00:15<00:01,  6.78it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  96%|█████████▌| 125/130 [00:16<00:00,  8.32it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  97%|█████████▋| 126/130 [00:16<00:00,  8.26it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  98%|█████████▊| 128/130 [00:16<00:00,  9.66it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 130/130 [00:16<00:00, 10.46it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 130/130 [00:16<00:00,  7.85it/s]

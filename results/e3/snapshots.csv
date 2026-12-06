@@ -6,7 +6,9 @@ aws,medio,shellphish/ictf-framework,usado,,,master,c862b9a94389a5c88f69993010ebf
 aws,medio,QuiNovas/terraform-aws-cloudfront,usado,,,master,50011abf6890e7b179f870df02f7742b93e02b7a,2022-02-18T11:57:42-05:00,2022-10-13,0,9
 aws,medio,primait/nuvola,usado,,,main,4770156606e0bd2f07d9c0693a97a91515d0c7bc,2022-09-26T10:39:21+02:00,2022-10-13,0,25
 aws,medio,jeremyhahn/hashkube,usado,,,master,8c59f555e0b89a5ce0f8bd649ab63dd07cf09cdb,2018-04-23T10:32:37-04:00,2022-10-13,0,27
-aws,grande,snyk/policy-engine,usado,,,main,56c6d2d254a668a1f1d729f2f048e0dc5ebd85d0,2022-10-11T10:54:45+02:00,2022-10-13,0,172
+aws,grande,snyk/policy-engine,substituido,,repo sem IaC real (só fixtures de teste),,,,,,
+aws,grande,iriusrisk/startleft,substituido,snyk/policy-engine,repo sem IaC real (só fixtures de teste),,,,,,
+aws,grande,heldersepu/hs-scripts,usado,iriusrisk/startleft,,master,51945b1cbcbb9a589e13ec19b1119b655aa844eb,2022-10-04T11:32:57-04:00,2022-10-13,0,117
 aws,grande,diavbolo/realtime-costs,usado,,,master,4a65ee329d306e595b9dbca347c434538a1a218b,2022-05-24T08:09:25+02:00,2022-10-13,0,85
 aws,grande,usdigitalresponse/univaf,usado,,,main,62dd307c4dd641567deca0c5747f92dcd67e0a3d,2022-10-12T22:40:43Z,2022-10-13,0,53
 azure,pequeno,CDCgov/trusted-intermediary,usado,,,main,dc4181cda97dba9ff7208b0ab48960c9ee17fdad,2023-02-18T08:34:36Z,2023-02-20,1,5

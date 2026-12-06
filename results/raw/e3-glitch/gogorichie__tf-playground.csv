@@ -1,0 +1,72 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/wholeenv/create-keyvault.tf,8,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'bypass'.,kv1 azurerm_key_vault
+repo/wholeenv/create-keyvault.tf,8,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'default_action'.,kv1 azurerm_key_vault
+repo/wholeenv/create-keyvault.tf,16,sec_weak_password_key_policy,-,purge_protection_enabled    = false
+repo/wholeenv/create-keyvault.tf,39,sec_weak_password_key_policy,Suggestion: check for a required attribute with name 'expiration_date'.,vmpassword azurerm_key_vault_secret
+repo/grafana/main.tf,35,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,sample_target azurerm_storage_account
+repo/grafana/main.tf,35,sec_logging,Suggestion: check for a required attribute with name 'write'.,sample_target azurerm_storage_account
+repo/grafana/main.tf,35,sec_logging,Suggestion: check for a required attribute with name 'delete'.,sample_target azurerm_storage_account
+repo/grafana/main.tf,35,sec_logging,Suggestion: check for a required attribute with name 'read'.,sample_target azurerm_storage_account
+repo/grafana/main.tf,35,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,sample_target azurerm_storage_account
+repo/grafana/main.tf,43,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),// TODO: This will be replaced with AzureRM provider once it is available
+repo/loggingknowledgebuilding/main.tf,70,sec_def_admin,Admin by default - Developers should always try to give the least privileges possible. Admin privileges may indicate a security problem. (CWE-250),admin_username      = "adminuser"
+repo/loggingknowledgebuilding/main.tf,70,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),admin_username      = "adminuser"
+repo/wholeenv/create-storageaccount.tf,9,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,strgacct azurerm_storage_account
+repo/wholeenv/create-storageaccount.tf,9,sec_logging,Suggestion: check for a required attribute with name 'write'.,strgacct azurerm_storage_account
+repo/wholeenv/create-storageaccount.tf,9,sec_logging,Suggestion: check for a required attribute with name 'delete'.,strgacct azurerm_storage_account
+repo/wholeenv/create-storageaccount.tf,9,sec_logging,Suggestion: check for a required attribute with name 'read'.,strgacct azurerm_storage_account
+repo/wholeenv/create-storageaccount.tf,9,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,strgacct azurerm_storage_account
+repo/wholeenv/create-vm-Linux.tf,27,sec_authentication,-,disable_password_authentication = "false"
+repo/wholeenv/create-network.tf,46,sec_network_security_rules,-,source_address_prefix       = "*"
+repo/appservice/main.tf,30,sec_authentication,Suggestion: check for a required attribute with name 'auth_settings.enabled'.,appserv azurerm_app_service
+repo/appservice/main.tf,30,sec_https,Suggestion: check for a required attribute with name 'https_only'.,appserv azurerm_app_service
+repo/appservice/main.tf,30,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'client_cert_enabled'.,appserv azurerm_app_service
+repo/IoT/main.tf,27,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,example azurerm_storage_account
+repo/IoT/main.tf,27,sec_logging,Suggestion: check for a required resource 'azurerm_log_analytics_storage_insights' associated to an 'azurerm_storage_account' resource.,example azurerm_storage_account
+repo/IoT/main.tf,27,sec_logging,Suggestion: check for a required attribute with name 'write'.,example azurerm_storage_account
+repo/IoT/main.tf,27,sec_logging,Suggestion: check for a required attribute with name 'delete'.,example azurerm_storage_account
+repo/IoT/main.tf,27,sec_logging,Suggestion: check for a required attribute with name 'read'.,example azurerm_storage_account
+repo/IoT/main.tf,27,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,example azurerm_storage_account
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 1           | 0.67                       | 3.45                      |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 2           | 1.34                       | 6.9                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 2           | 1.34                       | 3.45                      |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 1           | 0.67                       | 3.45                      |
+|             Insecure Access Control | 0           | 0.0                        | 0.0                       |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 0           | 0.0                        | 0.0                       |
+|                      Key Management | 3           | 2.01                       | 10.34                     |
+|                             Logging | 10          | 6.71                       | 10.34                     |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 0           | 0.0                        | 0.0                       |
+|              Network Security Rules | 4           | 2.68                       | 13.79                     |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 1           | 0.67                       | 3.45                      |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 1           | 0.67                       | 3.45                      |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 1           | 0.67                       | 3.45                      |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 2           | 1.34                       | 3.45                      |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 28          | 18.77                      | 27.59                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        29       |      1490     |
++-----------------+---------------+

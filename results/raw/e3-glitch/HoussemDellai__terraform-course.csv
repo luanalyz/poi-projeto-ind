@@ -1,0 +1,121 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/110_helm_provider/aks.tf,6,sec_access_control,Suggestion: check for a required attribute with name 'api_server_access_profile.authorized_ip_ranges' with value in ['non_empty_list'].,aks azurerm_kubernetes_cluster
+repo/110_helm_provider/aks.tf,6,sec_logging,Suggestion: check for a required attribute with name 'log_analytics_workspace_id'.,aks azurerm_kubernetes_cluster
+repo/110_helm_provider/aks.tf,6,sec_network_security_rules,Suggestion: check for a required attribute with name 'network_policy'.,aks azurerm_kubernetes_cluster
+repo/95_migrate_deprecated/new.tf,16,sec_https,Suggestion: check for a required attribute with name 'https_only'.,app azurerm_linux_web_app
+repo/12_keyvault_rbac/main.tf,6,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'bypass'.,keyvault azurerm_key_vault
+repo/12_keyvault_rbac/main.tf,6,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'default_action'.,keyvault azurerm_key_vault
+repo/12_keyvault_rbac/main.tf,6,sec_weak_password_key_policy,Suggestion: check for a required attribute with name 'purge_protection_enabled'.,keyvault azurerm_key_vault
+repo/12_keyvault_rbac/main.tf,25,sec_weak_password_key_policy,Suggestion: check for a required attribute with name 'expiration_date'.,database-password azurerm_key_vault_secret
+repo/11_vm_win_bastion/main.tf,54,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),admin_username        = "houssem"
+repo/11_vm_win_bastion/main.tf,55,sec_hard_pass,Hard-coded password - Developers should not reveal sensitive information in the source code. (CWE-259),admin_password        = "@A…(12)"
+repo/61_conftest_policy/main.tf,19,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,storage azurerm_storage_account
+repo/61_conftest_policy/main.tf,19,sec_logging,Suggestion: check for a required attribute with name 'read'.,storage azurerm_storage_account
+repo/61_conftest_policy/main.tf,19,sec_logging,Suggestion: check for a required attribute with name 'delete'.,storage azurerm_storage_account
+repo/61_conftest_policy/main.tf,19,sec_logging,Suggestion: check for a required attribute with name 'write'.,storage azurerm_storage_account
+repo/61_conftest_policy/main.tf,19,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,storage azurerm_storage_account
+repo/61_conftest_policy/main.tf,20,sec_naming,-,name                     = "storage-demo"
+repo/50_tf_azure_ad/main.tf,17,sec_hard_pass,Hard-coded password - Developers should not reveal sensitive information in the source code. (CWE-259),password            = "Se…(15)"
+repo/80_tf_azure_auth/main.tf,6,sec_hard_secr,Hard-coded secret - Developers should not reveal sensitive information in the source code. (CWE-798),client_secret   = "00…(35)"
+repo/80_tf_azure_auth/main.tf,24,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,storage azurerm_storage_account
+repo/80_tf_azure_auth/main.tf,24,sec_logging,Suggestion: check for a required attribute with name 'read'.,storage azurerm_storage_account
+repo/80_tf_azure_auth/main.tf,24,sec_logging,Suggestion: check for a required attribute with name 'delete'.,storage azurerm_storage_account
+repo/80_tf_azure_auth/main.tf,24,sec_logging,Suggestion: check for a required attribute with name 'write'.,storage azurerm_storage_account
+repo/80_tf_azure_auth/main.tf,24,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,storage azurerm_storage_account
+repo/02_WebApp/main.tf,14,sec_https,Suggestion: check for a required attribute with name 'https_only'.,app azurerm_linux_web_app
+repo/90_import_resource/main.tf,8,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,storage azurerm_storage_account
+repo/90_import_resource/main.tf,8,sec_logging,Suggestion: check for a required attribute with name 'read'.,storage azurerm_storage_account
+repo/90_import_resource/main.tf,8,sec_logging,Suggestion: check for a required attribute with name 'delete'.,storage azurerm_storage_account
+repo/90_import_resource/main.tf,8,sec_logging,Suggestion: check for a required attribute with name 'write'.,storage azurerm_storage_account
+repo/90_import_resource/main.tf,8,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,storage azurerm_storage_account
+repo/12_keyvault_pwd/main.tf,8,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'bypass'.,keyvault azurerm_key_vault
+repo/12_keyvault_pwd/main.tf,8,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'default_action'.,keyvault azurerm_key_vault
+repo/12_keyvault_pwd/main.tf,16,sec_weak_password_key_policy,-,purge_protection_enabled    = false
+repo/12_keyvault_pwd/main.tf,47,sec_weak_password_key_policy,Suggestion: check for a required attribute with name 'expiration_date'.,db-pwd azurerm_key_vault_secret
+repo/21_data_sources/main.tf,6,sec_https,Use of HTTP without TLS - The developers should always favor the usage of HTTPS. (CWE-319),url = "http://ifconfig.me"
+repo/05_Web_Sql_database/main.tf,18,sec_https,Suggestion: check for a required attribute with name 'https_only'.,app azurerm_linux_web_app
+repo/05_Web_Sql_database/main.tf,41,sec_access_control,Suggestion: check for a required attribute with name 'public_network_access_enabled' with value in ['false'].,sql azurerm_mssql_server
+repo/05_Web_Sql_database/main.tf,41,sec_logging,Suggestion: check for a required resource 'azurerm_mssql_server_extended_auditing_policy' associated to an 'azurerm_mssql_server' resource.,sql azurerm_mssql_server
+repo/05_Web_Sql_database/main.tf,59,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,storage azurerm_storage_account
+repo/05_Web_Sql_database/main.tf,59,sec_logging,Suggestion: check for a required attribute with name 'delete'.,storage azurerm_storage_account
+repo/05_Web_Sql_database/main.tf,59,sec_logging,Suggestion: check for a required attribute with name 'read'.,storage azurerm_storage_account
+repo/05_Web_Sql_database/main.tf,59,sec_logging,Suggestion: check for a required attribute with name 'write'.,storage azurerm_storage_account
+repo/05_Web_Sql_database/main.tf,59,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,storage azurerm_storage_account
+repo/05_Web_Sql_database/main.tf,72,sec_logging,-,retention_in_days                       = 1
+repo/08_aks_app_gateway/main.tf,123,sec_access_control,Suggestion: check for a required attribute with name 'api_server_access_profile.authorized_ip_ranges' with value in ['non_empty_list'].,k8s azurerm_kubernetes_cluster
+repo/08_aks_app_gateway/main.tf,123,sec_logging,Suggestion: check for a required attribute with name 'log_analytics_workspace_id'.,k8s azurerm_kubernetes_cluster
+repo/08_aks_app_gateway/main.tf,123,sec_network_security_rules,Suggestion: check for a required attribute with name 'network_policy'.,k8s azurerm_kubernetes_cluster
+repo/100_kubernetes_provider/aks.tf,6,sec_access_control,Suggestion: check for a required attribute with name 'api_server_access_profile.authorized_ip_ranges' with value in ['non_empty_list'].,aks azurerm_kubernetes_cluster
+repo/100_kubernetes_provider/aks.tf,6,sec_logging,Suggestion: check for a required attribute with name 'log_analytics_workspace_id'.,aks azurerm_kubernetes_cluster
+repo/100_kubernetes_provider/aks.tf,6,sec_network_security_rules,Suggestion: check for a required attribute with name 'network_policy'.,aks azurerm_kubernetes_cluster
+repo/06_vm_linux/main.tf,57,sec_network_security_rules,-,source_address_prefix      = "*"
+repo/06_vm_linux/main.tf,101,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,storage azurerm_storage_account
+repo/06_vm_linux/main.tf,101,sec_logging,Suggestion: check for a required attribute with name 'delete'.,storage azurerm_storage_account
+repo/06_vm_linux/main.tf,101,sec_logging,Suggestion: check for a required attribute with name 'write'.,storage azurerm_storage_account
+repo/06_vm_linux/main.tf,101,sec_logging,Suggestion: check for a required attribute with name 'read'.,storage azurerm_storage_account
+repo/06_vm_linux/main.tf,101,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,storage azurerm_storage_account
+repo/06_vm_linux/main.tf,141,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),admin_username                  = "azureuser"
+repo/06_vm_linux/main.tf,145,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),username   = "azureuser"
+repo/07_kubernetes_aks/main.tf,6,sec_access_control,Suggestion: check for a required attribute with name 'api_server_access_profile.authorized_ip_ranges' with value in ['non_empty_list'].,aks azurerm_kubernetes_cluster
+repo/07_kubernetes_aks/main.tf,6,sec_logging,Suggestion: check for a required attribute with name 'log_analytics_workspace_id'.,aks azurerm_kubernetes_cluster
+repo/07_kubernetes_aks/main.tf,6,sec_network_security_rules,Suggestion: check for a required attribute with name 'network_policy'.,aks azurerm_kubernetes_cluster
+repo/03_Execution_Plan/main.tf,17,sec_authentication,Suggestion: check for a required attribute with name 'auth_settings.enabled'.,webapp azurerm_app_service
+repo/03_Execution_Plan/main.tf,17,sec_https,Suggestion: check for a required attribute with name 'https_only'.,webapp azurerm_app_service
+repo/03_Execution_Plan/main.tf,17,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'client_cert_enabled'.,webapp azurerm_app_service
+repo/43_terratest_aks/main.tf,14,sec_access_control,Suggestion: check for a required attribute with name 'api_server_access_profile.authorized_ip_ranges' with value in ['non_empty_list'].,k8s azurerm_kubernetes_cluster
+repo/43_terratest_aks/main.tf,14,sec_logging,Suggestion: check for a required attribute with name 'log_analytics_workspace_id'.,k8s azurerm_kubernetes_cluster
+repo/43_terratest_aks/main.tf,14,sec_network_security_rules,Suggestion: check for a required attribute with name 'network_policy'.,k8s azurerm_kubernetes_cluster
+repo/24_rover_graph/main.tf,21,sec_authentication,Suggestion: check for a required attribute with name 'auth_settings.enabled'.,webapp azurerm_app_service
+repo/24_rover_graph/main.tf,21,sec_https,Suggestion: check for a required attribute with name 'https_only'.,webapp azurerm_app_service
+repo/24_rover_graph/main.tf,21,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'client_cert_enabled'.,webapp azurerm_app_service
+repo/13_storage_blob/main.tf,6,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,storage azurerm_storage_account
+repo/13_storage_blob/main.tf,6,sec_logging,Suggestion: check for a required resource 'azurerm_log_analytics_storage_insights' associated to an 'azurerm_storage_account' resource.,storage azurerm_storage_account
+repo/13_storage_blob/main.tf,6,sec_logging,Suggestion: check for a required attribute with name 'delete'.,storage azurerm_storage_account
+repo/13_storage_blob/main.tf,6,sec_logging,Suggestion: check for a required attribute with name 'write'.,storage azurerm_storage_account
+repo/13_storage_blob/main.tf,6,sec_logging,Suggestion: check for a required attribute with name 'read'.,storage azurerm_storage_account
+repo/13_storage_blob/main.tf,6,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,storage azurerm_storage_account
+repo/13_storage_blob/main.tf,18,sec_access_control,Suggestion: check for a required attribute with name 'container_access_type' with value in ['private'].,container_access_type = "container"
+repo/13_storage_blob/main.tf,18,sec_logging,-,container_access_type = "container"
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 2           | 0.61                       | 1.65                      |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 4           | 1.23                       | 1.65                      |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 2           | 0.61                       | 1.65                      |
+|                   Hard-coded secret | 1           | 0.31                       | 0.83                      |
+|                     Hard-coded user | 3           | 0.92                       | 1.65                      |
+|             Insecure Access Control | 7           | 2.15                       | 5.79                      |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 0           | 0.0                        | 0.0                       |
+|                      Key Management | 6           | 1.84                       | 4.96                      |
+|                             Logging | 27          | 8.28                       | 9.09                      |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 1           | 0.31                       | 0.83                      |
+|              Network Security Rules | 12          | 3.68                       | 9.09                      |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 2           | 0.61                       | 1.65                      |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 0           | 0.0                        | 0.0                       |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 6           | 1.84                       | 4.96                      |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 4           | 1.23                       | 1.65                      |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 77          | 23.619999999999997         | 16.53                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|       121       |      3262     |
++-----------------+---------------+

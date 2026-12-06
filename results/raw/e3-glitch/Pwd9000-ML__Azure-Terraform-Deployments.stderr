@@ -1,0 +1,36 @@
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   0%|          | 0/17 [00:00<?, ?it/s]Error: Unknown Error: repo/04_App_Acr/acr.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                     ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 577, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  18%|█▊        | 3/17 [00:00<00:00, 17.28it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  29%|██▉       | 5/17 [00:00<00:01, 11.18it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  41%|████      | 7/17 [00:00<00:00, 10.29it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  53%|█████▎    | 9/17 [00:01<00:01,  5.83it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  59%|█████▉    | 10/17 [00:01<00:01,  5.71it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  71%|███████   | 12/17 [00:01<00:00,  6.61it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  82%|████████▏ | 14/17 [00:01<00:00,  7.97it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  88%|████████▊ | 15/17 [00:01<00:00,  8.07it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  94%|█████████▍| 16/17 [00:02<00:00,  7.15it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 17/17 [00:02<00:00,  6.33it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 17/17 [00:02<00:00,  7.31it/s]

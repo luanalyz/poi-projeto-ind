@@ -1,0 +1,56 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/05_lookup_demo/storage_resources.tf,10,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,SAS azurerm_storage_account
+repo/05_lookup_demo/storage_resources.tf,10,sec_logging,Suggestion: check for a required attribute with name 'read'.,SAS azurerm_storage_account
+repo/05_lookup_demo/storage_resources.tf,10,sec_logging,Suggestion: check for a required attribute with name 'delete'.,SAS azurerm_storage_account
+repo/05_lookup_demo/storage_resources.tf,10,sec_logging,Suggestion: check for a required attribute with name 'write'.,SAS azurerm_storage_account
+repo/02_Storage/storage_resources.tf,5,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,sas azurerm_storage_account
+repo/02_Storage/storage_resources.tf,5,sec_logging,Suggestion: check for a required attribute with name 'delete'.,sas azurerm_storage_account
+repo/02_Storage/storage_resources.tf,5,sec_logging,Suggestion: check for a required attribute with name 'read'.,sas azurerm_storage_account
+repo/02_Storage/storage_resources.tf,5,sec_logging,Suggestion: check for a required attribute with name 'write'.,sas azurerm_storage_account
+repo/02_Storage/storage_resources.tf,5,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,sas azurerm_storage_account
+repo/01_Foundation/foundation_resources.tf,16,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'bypass'.,kv azurerm_key_vault
+repo/01_Foundation/foundation_resources.tf,16,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'default_action'.,kv azurerm_key_vault
+repo/01_Foundation/foundation_resources.tf,24,sec_weak_password_key_policy,-,purge_protection_enabled    = false
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 2           | 3.68                       | 6.25                      |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 0           | 0.0                        | 0.0                       |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 0           | 0.0                        | 0.0                       |
+|                      Key Management | 2           | 3.68                       | 12.5                      |
+|                             Logging | 6           | 11.05                      | 12.5                      |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 0           | 0.0                        | 0.0                       |
+|              Network Security Rules | 1           | 1.84                       | 6.25                      |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 0           | 0.0                        | 0.0                       |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 1           | 1.84                       | 6.25                      |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 12          | 22.090000000000003         | 18.75                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        16       |      543      |
++-----------------+---------------+

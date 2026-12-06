@@ -1,0 +1,3 @@
+2026-12-06 19:28:32,457 [MainThread  ] [WARNI]  Failed to download module terraform-google-modules/network/google:~> 5.0 (for external modules, the --download-external-modules flag is required)
+2026-12-06 19:28:32,457 [MainThread  ] [WARNI]  Failed to download module terraform-google-modules/cloud-router/google:~> 2.0.0 (for external modules, the --download-external-modules flag is required)
+2026-12-06 19:28:32,458 [MainThread  ] [WARNI]  Failed to download module GoogleCloudPlatform/lb-http/google//modules/serverless_negs:~> 6.2.0 (for external modules, the --download-external-modules flag is required)

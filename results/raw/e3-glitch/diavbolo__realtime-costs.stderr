@@ -1,0 +1,393 @@
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   0%|          | 0/85 [00:00<?, ?it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   2%|▏         | 2/85 [00:00<00:15,  5.38it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   4%|▎         | 3/85 [00:01<00:41,  1.98it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   5%|▍         | 4/85 [00:01<00:39,  2.04it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   6%|▌         | 5/85 [00:03<01:00,  1.32it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   8%|▊         | 7/85 [00:03<00:32,  2.43it/s]Error: Terraform - Could not parse file: repo/modules/terraform-null-label/exports/context.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 161, in transform
+...
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  11%|█         | 9/85 [00:03<00:26,  2.89it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  12%|█▏        | 10/85 [00:03<00:22,  3.28it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  13%|█▎        | 11/85 [00:04<00:21,  3.46it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  14%|█▍        | 12/85 [00:04<00:22,  3.24it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  16%|█▋        | 14/85 [00:41<09:41,  8.19s/it]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  19%|█▉        | 16/85 [00:42<06:00,  5.22s/it]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  20%|██        | 17/85 [00:42<04:42,  4.16s/it]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  21%|██        | 18/85 [00:43<03:45,  3.37s/it]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  24%|██▎       | 20/85 [00:43<02:13,  2.05s/it]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  25%|██▍       | 21/85 [00:44<01:45,  1.65s/it]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  26%|██▌       | 22/85 [00:44<01:22,  1.32s/it]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  27%|██▋       | 23/85 [00:44<01:03,  1.03s/it]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  29%|██▉       | 25/85 [00:44<00:40,  1.49it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  31%|███       | 26/85 [00:45<00:31,  1.85it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  32%|███▏      | 27/85 [00:45<00:27,  2.08it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  33%|███▎      | 28/85 [00:45<00:26,  2.19it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  34%|███▍      | 29/85 [00:46<00:24,  2.24it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  36%|███▋      | 31/85 [00:46<00:16,  3.19it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  38%|███▊      | 32/85 [00:47<00:20,  2.55it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  39%|███▉      | 33/85 [00:47<00:19,  2.72it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  41%|████      | 35/85 [00:47<00:14,  3.57it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  42%|████▏     | 36/85 [00:47<00:13,  3.62it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  44%|████▎     | 37/85 [00:48<00:13,  3.66it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  45%|████▍     | 38/85 [00:48<00:10,  4.34it/s]Error: Terraform - Could not parse file: repo/modules/terraform-null-label/examples/autoscalinggroup/context.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 161, in transform
+...
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  47%|████▋     | 40/85 [00:48<00:07,  6.30it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  49%|████▉     | 42/85 [00:48<00:07,  5.41it/s]Error: Unknown Error: repo/provider.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+    errors += self.check_unitblock(ub, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  52%|█████▏    | 44/85 [00:51<00:24,  1.65it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  53%|█████▎    | 45/85 [00:51<00:21,  1.88it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  54%|█████▍    | 46/85 [00:52<00:20,  1.92it/s]Error: Terraform - Could not parse file: repo/mysql.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 161, in transform
+...
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  56%|█████▋    | 48/85 [00:52<00:12,  2.94it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  59%|█████▉    | 50/85 [00:52<00:08,  4.17it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  61%|██████    | 52/85 [00:53<00:09,  3.34it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  62%|██████▏   | 53/85 [00:53<00:09,  3.31it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  64%|██████▎   | 54/85 [00:54<00:09,  3.13it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  66%|██████▌   | 56/85 [00:54<00:06,  4.43it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  67%|██████▋   | 57/85 [00:54<00:06,  4.63it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  68%|██████▊   | 58/85 [00:54<00:05,  4.56it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  71%|███████   | 60/85 [00:55<00:06,  3.95it/s]Error: Terraform - Could not parse file: repo/modules/terraform-null-label/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser_state.py", line 77, in feed_token
+    action, arg = states[state][token.type]
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'NAME'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 378, in parse_file
+    tree = hcl2.parse(f.read() + "\n")
+  File "/usr/local/lib/python3.14/site-packages/lark/lark.py", line 677, in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parser_frontends.py", line 131, in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 42, in parse
+    return self.parser.parse(lexer, start)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 88, in parse
+    return self.parse_from_state(parser_state)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 111, in parse_from_state
+    raise e
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 102, in parse_from_state
+    state.feed_token(token)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser_state.py", line 80, in feed_token
+    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)
+lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'namespace') at line 49, column 5.
+Expected one of: 
+	* COMMA
+	* NL_OR_COMMENT
+	* BINARY_OP
+	* RBRACE
+	* QMARK
+
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  73%|███████▎  | 62/85 [00:55<00:04,  4.75it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  74%|███████▍  | 63/85 [00:55<00:04,  4.63it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  75%|███████▌  | 64/85 [00:56<00:05,  4.12it/s]Error: Terraform - Could not parse file: repo/modules/terraform-null-label/variables.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 161, in transform
+...
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  79%|███████▉  | 67/85 [00:56<00:02,  6.36it/s]Error: Terraform - Could not parse file: repo/modules/terraform-aws-backup/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser_state.py", line 77, in feed_token
+    action, arg = states[state][token.type]
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'NAME'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 378, in parse_file
+    tree = hcl2.parse(f.read() + "\n")
+  File "/usr/local/lib/python3.14/site-packages/lark/lark.py", line 677, in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parser_frontends.py", line 131, in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 42, in parse
+    return self.parser.parse(lexer, start)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 88, in parse
+    return self.parse_from_state(parser_state)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 111, in parse_from_state
+    raise e
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 102, in parse_from_state
+    state.feed_token(token)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser_state.py", line 80, in feed_token
+    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)
+lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'schedule') at line 79, column 7.
+Expected one of: 
+	* COMMA
+	* NL_OR_COMMENT
+	* BINARY_OP
+	* RBRACE
+	* QMARK
+
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  81%|████████  | 69/85 [00:57<00:04,  3.80it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  82%|████████▏ | 70/85 [00:57<00:03,  4.07it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  84%|████████▎ | 71/85 [00:58<00:04,  3.39it/s]Error: Terraform - Could not parse file: repo/modules/terraform-null-label/examples/complete/context.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 161, in transform
+...
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  86%|████████▌ | 73/85 [00:58<00:02,  4.17it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  87%|████████▋ | 74/85 [00:58<00:02,  4.45it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  88%|████████▊ | 75/85 [00:59<00:03,  3.21it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  89%|████████▉ | 76/85 [00:59<00:03,  2.77it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  91%|█████████ | 77/85 [01:00<00:03,  2.16it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  92%|█████████▏| 78/85 [01:00<00:02,  2.60it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  94%|█████████▍| 80/85 [01:01<00:02,  2.37it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  95%|█████████▌| 81/85 [01:01<00:01,  2.27it/s]Error: Terraform - Could not parse file: repo/modules/terraform-null-label/outputs.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 161, in transform
+...
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  96%|█████████▋| 82/85 [01:02<00:01,  2.80it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  99%|█████████▉| 84/85 [01:02<00:00,  4.06it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 85/85 [01:02<00:00,  3.98it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 85/85 [01:02<00:00,  1.36it/s]

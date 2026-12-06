@@ -1,0 +1,57 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/src/bootstrap/cloud/terraform/service-account.tf,93,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO(rodrigoq): migrate to RBAC and remove roles/container.developer
+repo/src/bootstrap/cloud/terraform/gcs.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'default_kms_key_name'.,robot google_storage_bucket
+repo/src/bootstrap/cloud/terraform/iot_registry.tf,8,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO(b/123619046): remove this dependency. It is here because the cluster
+repo/src/bootstrap/cloud/terraform/iot_registry.tf,10,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# Registry can be safely created without triggering the bug.
+repo/src/bootstrap/cloud/terraform/workload-identity.tf,41,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# cert-manager-google-cas-issuer
+repo/src/bootstrap/cloud/terraform/workload-identity.tf,56,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# Bind IAM policies to the "sa-google-cas-issuer" service account.
+repo/src/bootstrap/cloud/terraform/cluster.tf,7,sec_access_control,Suggestion: check for a required attribute with name 'private_cluster_config.enable_private_nodes' with value in ['true'].,cloud-robotics google_container_cluster
+repo/src/bootstrap/cloud/terraform/cluster.tf,7,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'cidr_blocks'.,cloud-robotics google_container_cluster
+repo/src/bootstrap/cloud/terraform/cluster.tf,7,sec_naming,Suggestion: check for a required attribute with name 'resource_labels'.,cloud-robotics google_container_cluster
+repo/src/bootstrap/cloud/terraform/cluster.tf,7,sec_network_security_rules,Suggestion: check for a required attribute with name 'enabled'.,cloud-robotics google_container_cluster
+repo/src/bootstrap/cloud/terraform/project.tf,8,sec_permission_iam_policies,-,role    = "roles/owner"
+repo/src/bootstrap/cloud/terraform/endpoints.tf,4,sec_https,Use of HTTP without TLS - The developers should always favor the usage of HTTPS. (CWE-319),service_name = "www.endpoints.${var.id}.cloud.goog"
+repo/src/bootstrap/cloud/terraform/dns.tf,1,sec_dnssec,Suggestion: check for a required attribute with name 'dnssec_config.state'.,external-dns google_dns_managed_zone
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 1           | 1.49                       | 7.69                      |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 1           | 1.49                       | 7.69                      |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 0           | 0.0                        | 0.0                       |
+|                      Key Management | 1           | 1.49                       | 7.69                      |
+|                             Logging | 0           | 0.0                        | 0.0                       |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 1           | 1.49                       | 7.69                      |
+|              Network Security Rules | 1           | 1.49                       | 7.69                      |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 1           | 1.49                       | 7.69                      |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 5           | 7.45                       | 23.08                     |
+|           Use of DNS without DNSSEC | 1           | 1.49                       | 7.69                      |
+|             Use of HTTP without TLS | 1           | 1.49                       | 7.69                      |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 13          | 19.369999999999997         | 61.54                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        13       |      671      |
++-----------------+---------------+

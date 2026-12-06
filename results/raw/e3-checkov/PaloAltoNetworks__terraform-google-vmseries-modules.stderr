@@ -1,0 +1,2 @@
+2026-12-06 19:27:32,264 [MainThread  ] [WARNI]  Failed to download module terraform-google-modules/network/google:~> 4.0 (for external modules, the --download-external-modules flag is required)
+2026-12-06 19:27:32,264 [MainThread  ] [WARNI]  Failed to download module terraform-google-modules/cloud-nat/google:=1.2 (for external modules, the --download-external-modules flag is required)

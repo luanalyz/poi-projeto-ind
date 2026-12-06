@@ -1,0 +1,76 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/modules/vmseries/main.tf,53,sec_key_management,Suggestion: check for a required attribute with name 'block-project-ssh-keys'.,this google_compute_instance
+repo/modules/vmseries/main.tf,53,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_self_link'.,this google_compute_instance
+repo/modules/vmseries/main.tf,65,sec_firewall_misconfig,-,can_ip_forward            = true
+repo/examples/common_firewall_with_networks_tags/main.tf,185,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),dest_range   = "0.0.0.0/0"
+repo/examples/common_firewall_with_networks_tags/main.tf,194,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),dest_range   = "0.0.0.0/0"
+repo/examples/lb_http_ext_global/verify.tf,1,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO: unfeasible to have it 3-4 minutes, see README.md
+repo/examples/lb_http_ext_global/verify.tf,10,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "centos"
+repo/examples/lb_http_ext_global/verify.tf,28,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),user        = "centos"
+repo/examples/lb_http_ext_global/vpc.tf,2,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),default = ["0.0.0.0/0"]
+repo/examples/lb_http_ext_global/vpc.tf,27,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,builtin_healthchecks google_compute_firewall
+repo/examples/lb_http_ext_global/vpc.tf,42,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,extlb google_compute_firewall
+repo/examples/lb_http_ext_global/vpc.tf,42,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'source_ranges[0]'.,extlb google_compute_firewall
+repo/examples/lb_http_ext_global/vpc.tf,56,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,ssh google_compute_firewall
+repo/examples/lb_http_ext_global/vpc.tf,56,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'source_ranges[0]'.,ssh google_compute_firewall
+repo/modules/vpc/main.tf,62,sec_logging,Suggestion: check for a required attribute with name 'log_config'.,this google_compute_subnetwork
+repo/modules/vpc/main.tf,72,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'source_ranges[0]'.,this google_compute_firewall
+repo/modules/vpc/main.tf,72,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,this google_compute_firewall
+repo/modules/panorama/main.tf,28,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_self_link'.,this google_compute_disk
+repo/modules/panorama/main.tf,38,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_self_link'.,this google_compute_instance
+repo/modules/panorama/main.tf,38,sec_key_management,Suggestion: check for a required attribute with name 'block-project-ssh-keys'.,this google_compute_instance
+repo/modules/bootstrap/main.tf,7,sec_key_management,Suggestion: check for a required attribute with name 'default_kms_key_name'.,this google_storage_bucket
+repo/examples/hub_spoke_common/main.tf,2,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# Setup providers, pull availability zones, and create name prefix.
+repo/examples/hub_spoke_common/main.tf,244,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),destination_range: "0.0.0.0/0"
+repo/examples/hub_spoke_common/main.tf,286,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),destination_range: "0.0.0.0/0"
+repo/examples/hub_spoke_common/main.tf,345,sec_access_control,Suggestion: check for a required attribute with name 'service_account.email' with value in [None].,spoke1_vm google_compute_instance
+repo/examples/hub_spoke_common/main.tf,345,sec_key_management,Suggestion: check for a required attribute with name 'block-project-ssh-keys'.,spoke1_vm google_compute_instance
+repo/examples/hub_spoke_common/main.tf,345,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_self_link'.,spoke1_vm google_compute_instance
+repo/examples/hub_spoke_common/main.tf,357,sec_network_security_rules,-,serial-port-enable
+repo/examples/hub_spoke_common/main.tf,406,sec_access_control,Suggestion: check for a required attribute with name 'service_account.email' with value in [None].,spoke2_vm1 google_compute_instance
+repo/examples/hub_spoke_common/main.tf,406,sec_key_management,Suggestion: check for a required attribute with name 'block-project-ssh-keys'.,spoke2_vm1 google_compute_instance
+repo/examples/hub_spoke_common/main.tf,406,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_self_link'.,spoke2_vm1 google_compute_instance
+repo/examples/hub_spoke_common/main.tf,417,sec_network_security_rules,-,serial-port-enable
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 8           | 2.77                       | 5.17                      |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 2           | 0.69                       | 1.72                      |
+|             Insecure Access Control | 2           | 0.69                       | 1.72                      |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 5           | 1.73                       | 5.17                      |
+|                      Key Management | 10          | 3.46                       | 6.9                       |
+|                             Logging | 1           | 0.35                       | 1.72                      |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 0           | 0.0                        | 0.0                       |
+|              Network Security Rules | 2           | 0.69                       | 1.72                      |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 2           | 0.69                       | 3.45                      |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 32          | 11.07                      | 13.79                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        58       |      2887     |
++-----------------+---------------+

@@ -1,0 +1,3 @@
+2026-12-06 19:22:17,883 [MainThread  ] [WARNI]  Failed to download module terraform-aws-modules/eks/aws:~> 19.0 (for external modules, the --download-external-modules flag is required)
+2026-12-06 19:22:17,884 [MainThread  ] [WARNI]  Unable to load module (Azure/vnet/azurerm): list index out of range
+2026-12-06 19:22:17,884 [MainThread  ] [WARNI]  Unable to load module (terraform-google-modules/kubernetes-engine/google//modules/auth): list index out of range

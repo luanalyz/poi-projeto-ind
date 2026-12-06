@@ -1,0 +1,76 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/devops/main.tf,3,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,devops_bucket aws_s3_bucket
+repo/devops/main.tf,3,sec_logging,Suggestion: check for a required attribute with name 'logging'.,devops_bucket aws_s3_bucket
+repo/devops/main.tf,3,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,devops_bucket aws_s3_bucket
+repo/devops/main.tf,3,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,devops_bucket aws_s3_bucket
+repo/vault/vault-admin2.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'enable_key_rotation'.,vault_admin2_key aws_kms_key
+repo/vault/vault-admin2.tf,42,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,vault_bucket_admin2 aws_s3_bucket
+repo/vault/vault-admin2.tf,42,sec_logging,Suggestion: check for a required attribute with name 'logging'.,vault_bucket_admin2 aws_s3_bucket
+repo/vault/vault-admin2.tf,42,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,vault_bucket_admin2 aws_s3_bucket
+repo/vault/vault-admin2.tf,42,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,vault_bucket_admin2 aws_s3_bucket
+repo/vault/vault-admin2.tf,149,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),etag   = "${md5(file("${path.module}/keys/${var.vault_pgp_key2}"))}"
+repo/vault/vault-admin1.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'enable_key_rotation'.,vault_admin1_key aws_kms_key
+repo/vault/vault-admin1.tf,42,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,vault_bucket_admin1 aws_s3_bucket
+repo/vault/vault-admin1.tf,42,sec_logging,Suggestion: check for a required attribute with name 'logging'.,vault_bucket_admin1 aws_s3_bucket
+repo/vault/vault-admin1.tf,42,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,vault_bucket_admin1 aws_s3_bucket
+repo/vault/vault-admin1.tf,42,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,vault_bucket_admin1 aws_s3_bucket
+repo/vault/vault-admin1.tf,148,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),etag   = "${md5(file("${path.module}/keys/${var.vault_pgp_key1}"))}"
+repo/vpc/main.tf,40,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,default_sg aws_security_group
+repo/vpc/main.tf,40,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,default_sg aws_security_group
+repo/vpc/main.tf,54,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks     = ["0.0.0.0/0"]
+repo/vault/vault-admin3.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'enable_key_rotation'.,vault_admin3_key aws_kms_key
+repo/vault/vault-admin3.tf,42,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,vault_bucket_admin3 aws_s3_bucket
+repo/vault/vault-admin3.tf,42,sec_logging,Suggestion: check for a required attribute with name 'logging'.,vault_bucket_admin3 aws_s3_bucket
+repo/vault/vault-admin3.tf,42,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,vault_bucket_admin3 aws_s3_bucket
+repo/vault/vault-admin3.tf,42,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,vault_bucket_admin3 aws_s3_bucket
+repo/vault/vault-admin3.tf,148,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),etag   = "${md5(file("${path.module}/keys/${var.vault_pgp_key3}"))}"
+repo/bastionvpn/main.tf,1,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,bastionvpn_sg aws_security_group
+repo/bastionvpn/main.tf,1,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,bastionvpn_sg aws_security_group
+repo/bastionvpn/main.tf,9,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/bastionvpn/main.tf,15,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks     = ["0.0.0.0/0"]
+repo/bastionvpn/main.tf,33,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,bastionvpn aws_launch_configuration
+repo/bastionvpn/main.tf,37,sec_public_ip,-,associate_public_ip_address = true
+repo/bastionvpn/main.tf,41,sec_https,Use of HTTP without TLS - The developers should always favor the usage of HTTPS. (CWE-319),user_data = <<EOF
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 1           | 0.59                       | 3.7                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 0           | 0.0                        | 0.0                       |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 4           | 2.35                       | 14.81                     |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 3           | 1.76                       | 7.41                      |
+|                      Key Management | 3           | 1.76                       | 11.11                     |
+|                             Logging | 4           | 2.35                       | 14.81                     |
+|                  Missing Encryption | 5           | 2.94                       | 18.52                     |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 4           | 2.35                       | 7.41                      |
+|              Network Security Rules | 0           | 0.0                        | 0.0                       |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 0           | 0.0                        | 0.0                       |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 1           | 0.59                       | 3.7                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 4           | 2.35                       | 14.81                     |
+|               Weak Crypto Algorithm | 3           | 1.76                       | 11.11                     |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 32          | 18.8                       | 22.22                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        27       |      1702     |
++-----------------+---------------+

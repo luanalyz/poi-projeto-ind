@@ -1,0 +1,83 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/infra/resources/private-database.tf,24,sec_access_control,Suggestion: check for a required flag 'cross db ownership chaining'.,private_postgres google_sql_database_instance
+repo/infra/resources/private-database.tf,24,sec_authentication,Suggestion: check for a required flag 'contained database authentication'.,private_postgres google_sql_database_instance
+repo/infra/resources/private-database.tf,24,sec_logging,Suggestion: check for a required flag 'log_connections'.,private_postgres google_sql_database_instance
+repo/infra/resources/private-database.tf,24,sec_logging,Suggestion: check for a required flag 'log_checkpoints'.,private_postgres google_sql_database_instance
+repo/infra/resources/private-database.tf,24,sec_logging,Suggestion: check for a required flag 'log_disconnections'.,private_postgres google_sql_database_instance
+repo/infra/resources/private-database.tf,24,sec_logging,Suggestion: check for a required flag 'log_lock_waits'.,private_postgres google_sql_database_instance
+repo/infra/resources/private-database.tf,24,sec_logging,Suggestion: check for a required flag 'log_temp_files'.,private_postgres google_sql_database_instance
+repo/infra/resources/private-database.tf,24,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'require_ssl'.,private_postgres google_sql_database_instance
+repo/infra/resources/gke_cluster.tf,28,sec_access_control,Suggestion: check for a required attribute with name 'private_cluster_config.enable_private_nodes' with value in ['true'].,primary google_container_cluster
+repo/infra/resources/gke_cluster.tf,28,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'cidr_blocks'.,primary google_container_cluster
+repo/infra/resources/gke_cluster.tf,28,sec_network_security_rules,Suggestion: check for a required attribute with name 'enabled'.,primary google_container_cluster
+repo/infra/resources/gke_cluster.tf,28,sec_network_security_rules,Suggestion: check for a required attribute with name 'ip_allocation_policy'.,primary google_container_cluster
+repo/infra/resources/database.tf,26,sec_access_control,Suggestion: check for a required flag 'cross db ownership chaining'.,instance google_sql_database_instance
+repo/infra/resources/database.tf,26,sec_authentication,Suggestion: check for a required flag 'contained database authentication'.,instance google_sql_database_instance
+repo/infra/resources/database.tf,26,sec_logging,Suggestion: check for a required flag 'log_lock_waits'.,instance google_sql_database_instance
+repo/infra/resources/database.tf,26,sec_logging,Suggestion: check for a required flag 'log_temp_files'.,instance google_sql_database_instance
+repo/infra/resources/database.tf,26,sec_logging,Suggestion: check for a required flag 'log_checkpoints'.,instance google_sql_database_instance
+repo/infra/resources/database.tf,26,sec_logging,Suggestion: check for a required flag 'log_disconnections'.,instance google_sql_database_instance
+repo/infra/resources/database.tf,26,sec_logging,Suggestion: check for a required flag 'log_connections'.,instance google_sql_database_instance
+repo/infra/resources/database.tf,26,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'require_ssl'.,instance google_sql_database_instance
+repo/infra/resources/database.tf,46,sec_access_control,Suggestion: check for a required flag 'cross db ownership chaining'.,mysql google_sql_database_instance
+repo/infra/resources/database.tf,46,sec_authentication,Suggestion: check for a required flag 'contained database authentication'.,mysql google_sql_database_instance
+repo/infra/resources/database.tf,46,sec_logging,Suggestion: check for a required flag 'log_temp_files'.,mysql google_sql_database_instance
+repo/infra/resources/database.tf,46,sec_logging,Suggestion: check for a required flag 'log_checkpoints'.,mysql google_sql_database_instance
+repo/infra/resources/database.tf,46,sec_logging,Suggestion: check for a required flag 'log_disconnections'.,mysql google_sql_database_instance
+repo/infra/resources/database.tf,46,sec_logging,Suggestion: check for a required flag 'log_connections'.,mysql google_sql_database_instance
+repo/infra/resources/database.tf,46,sec_logging,Suggestion: check for a required flag 'log_lock_waits'.,mysql google_sql_database_instance
+repo/infra/resources/database.tf,46,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'require_ssl'.,mysql google_sql_database_instance
+repo/infra/resources/database.tf,74,sec_access_control,Suggestion: check for a required flag 'cross db ownership chaining'.,mssql google_sql_database_instance
+repo/infra/resources/database.tf,74,sec_authentication,Suggestion: check for a required flag 'contained database authentication'.,mssql google_sql_database_instance
+repo/infra/resources/database.tf,74,sec_logging,Suggestion: check for a required flag 'log_connections'.,mssql google_sql_database_instance
+repo/infra/resources/database.tf,74,sec_logging,Suggestion: check for a required flag 'log_lock_waits'.,mssql google_sql_database_instance
+repo/infra/resources/database.tf,74,sec_logging,Suggestion: check for a required flag 'log_temp_files'.,mssql google_sql_database_instance
+repo/infra/resources/database.tf,74,sec_logging,Suggestion: check for a required flag 'log_checkpoints'.,mssql google_sql_database_instance
+repo/infra/resources/database.tf,74,sec_logging,Suggestion: check for a required flag 'log_disconnections'.,mssql google_sql_database_instance
+repo/infra/resources/database.tf,74,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'require_ssl'.,mssql google_sql_database_instance
+repo/infra/resources/main.tf,62,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),rootUser: "postgres"
+repo/infra/resources/main.tf,83,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),rootUser: "postgres"
+repo/infra/resources/private-network.tf,24,sec_logging,Suggestion: check for a required attribute with name 'log_config'.,private_k8s_network google_compute_subnetwork
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 4           | 5.58                       | 22.22                     |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 1           | 1.39                       | 11.11                     |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 2           | 2.79                       | 11.11                     |
+|             Insecure Access Control | 5           | 6.97                       | 33.33                     |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 0           | 0.0                        | 0.0                       |
+|                      Key Management | 0           | 0.0                        | 0.0                       |
+|                             Logging | 21          | 29.29                      | 33.33                     |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 0           | 0.0                        | 0.0                       |
+|              Network Security Rules | 2           | 2.79                       | 11.11                     |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 4           | 5.58                       | 22.22                     |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 0           | 0.0                        | 0.0                       |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 39          | 54.39                      | 55.56                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        9        |      717      |
++-----------------+---------------+
