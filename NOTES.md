@@ -33,3 +33,38 @@
 
 ## E1 — conclusão
 - QP1: reproduzido. 0 células divergentes nas Tabelas 8–10; 1 média difere por arredondamento. Resumo: results/e1/resumo.md (gerado por scripts/e1-resumo.py).
+
+## E3 — Terraform: fonte da amostra (2026-12-06)
+- Artigo-base: Verdet, Hamdaqa, Da Silva, Khomh. Publicado na Empirical Software Engineering (2025) 30:74 com o título "Assessing the adoption of security policies by developers in Terraform across different cloud providers" (DOI 10.1007/s10664-024-10610-0). O preprint arXiv 2308.03952 v1 (2023-08-07) tem outro título: "Exploring Security Practices in Infrastructure as Code: An Empirical Study". Volume/número conferido no PDF da versão publicada em publications.polymtl.ca/63257; a página da Springer pede login e não foi lida. O texto usado aqui é o do preprint (refs/, fora do git).
+- Data Availability do preprint: aponta para o pacote github.com/averdet/master-terraform-sec-adoption. Público, sem licença. Fixado no commit 4fd6c747c7fb9d8d4fb2734f4e4da423e128f17d (2024-11-12).
+- Listas: aws/csv/dataset.csv (401 linhas, 394 únicos; artigo: 401), azure/csv/azure_dataset_filtered.csv (136; artigo: 137), google/csv/google_dataset_filtered.csv (274; artigo: 274). Sem hash de commit.
+- Armadilhas: azure/csv/dataset.csv e google/csv/dataset.csv são cópias da lista AWS; o README da Azure é cópia do da AWS (datas erradas). 16 repos aparecem em mais de um provedor.
+- Resultados Checkov do Verdet com data por repo: AWS 369 repos (2022-10-13), Azure 102 (2023-02-20), GCP 213 (2023-04-26). README: análise no commit mais recente disponível na data.
+- Checkov do Verdet: versão 2.1.137 (aws/requirements.txt), rodado com lista fixa de checks por provedor (`--check`, ver checkov_looper.py de cada provedor). Resultado por repo × ID de check (passou/falhou com contagem), sem arquivo/linha. Comparação planejada no mesmo nível: mesma versão, mesma lista, mesmo snapshot.
+- Arquivos usados baixados por scripts/e3-baixar-verdet.sh no commit fixado, para data/verdet/ (fora do git; SHA1SUMS lá dentro).
+
+## E3 — amostra (2026-12-06)
+- Aprovado: 30 repos, 10 por provedor (AWS, Azure, GCP). Sorteio em scripts/e3-sorteio.py, seed 2308.
+- Pool = lista filtrada ∩ repos com resultado Checkov do Verdet, sem duplicados e sem os que aparecem em mais de um provedor: AWS 359, Azure 99, GCP 203.
+- Tercis por total de checks do Checkov do Verdet: 3 pequeno, 4 médio e 3 grande por provedor. Faixas: AWS 3–33 / 33–103 / 107–2997; Azure 1–11 / 11–43 / 44–390; GCP 0–12 / 12–38 / 38–2639.
+- Disponibilidade via `git ls-remote` (sem clonar): 30/30 acessíveis. Na 1ª rodada um timeout de rede foi contado como indisponível; o script passou a tentar de novo em timeout (3x) e a abortar se persistir. A amostra final é a da 2ª rodada.
+- Snapshot a usar: último commit do branch padrão antes da data do Checkov do Verdet (AWS 2022-10-13, Azure 2023-02-20, GCP 2023-04-26). Se não houver, substitui pelo próximo do mesmo tercil em results/e3/sorteio-ordem.csv.
+- Situação atual: 7 arquivados; 3 renomeados (primait/nuvola → notdodo/nuvola; tetrateio/tetrate-service-bridge-sandbox → tetratelabs/...; Sumit016/Cloud_Tasks → Azure-Learnings/Cloud_Tasks).
+- Decisão: manter a amostra mesmo com repos que parecem violar o critério "Content" do Verdet (cursos, demos, CTF). Cada repo recebe um rótulo de tipo e os resultados são reportados também por tipo.
+
+## E3 — critério de tipo (escrito antes da rotulagem; rotulagem manual pela autora)
+- `producao`: usado de verdade por uma organização ou projeto.
+- `exemplo-tutorial`: curso, demo, playground ou exemplo de uso.
+- `ctf-inseguro`: inseguro de propósito (desafios de segurança ou exemplos de scanner).
+- O tipo vale para a data do snapshot: repos arquivados depois, mas em uso na época, contam como `producao`.
+- Rótulos propostos pelo Claude (tipo + justificativa de 1 linha em `observacao`), revisados pela autora (`revisado=sim`). Regras de desempate definidas na revisão (2026-12-06):
+  1. Repo de CTF = `ctf-inseguro` (shellphish/ictf-framework, DragonSecSI/DCTF-2022).
+  2. Projeto pessoal sem evidência de uso real = `exemplo-tutorial` (jeremyhahn/hashkube, kvietmeier/Terraform). Homelab em uso = `producao` (jonpulsifer/infra).
+  3. Feito para certificação, curso ou formação = `exemplo-tutorial` (diavbolo/realtime-costs: certificação AWS Black Belt). ita-social-projects/OoS-Backend: não deu para confirmar que esteve no ar (nem o README do backend nem o do frontend indicam URL de produção; o projeto é da SoftServe IT Academy) → `exemplo-tutorial`.
+  4. snyk/policy-engine e primait/nuvola: pendentes até o clone. Se os .tf forem fixtures de teste, o rótulo passa a ser por arquivo.
+- Resultado (28 revisados + 2 pendentes): AWS 2 produção, 4 exemplo, 2 CTF, 2 pendentes; Azure 2 produção, 8 exemplo; GCP 6 produção, 3 exemplo, 1 CTF.
+- Insumo: results/e3/repos-tipo.md (descrição, tópicos e primeiras linhas do README, **atuais**, não do snapshot; gerado por scripts/e3-metadados-repos.py). Rótulos em results/e3/rotulos-tipo.csv. READMEs completos em data/readmes/ (fora do git). terrascan-example e tf-playground não têm README hoje.
+
+## Ameaças à validade (E3)
+- Tipo de repo confundido com provedor: na amostra, GCP concentra `producao` (6/10) e Azure concentra `exemplo-tutorial` (8/10). Diferenças entre provedores (prevalência de smells, concordância com o Checkov) podem refletir o tipo de repo e não o provedor. Mitigação: reportar os resultados também por tipo e, onde o n permitir, por provedor × tipo.
+- Rotulagem de tipo feita com metadados e README atuais (não do snapshot) e por uma só pessoa (proposta pelo Claude, revisada pela autora).
