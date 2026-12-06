@@ -26,6 +26,7 @@ gcp,medio,LucasPickering/beta-spray,,sim,producao,"app no ar em betaspray.net; p
 gcp,medio,nickjacques/example-gcp-iap-and-hierarchical-fw-terraform,,,exemplo-tutorial,"descrição: ""sample Terraform configurations""",sim
 gcp,medio,googlecloudrobotics/core,,,producao,"plataforma open source Cloud Robotics Core, do Google",sim
 gcp,medio,gfilicetti/gHacks,,sim,exemplo-tutorial,tópico hackathon: desafios de aprendizado de Google Cloud; o README atual só diz que o repo mudou de lugar,sim
-gcp,grande,jonpulsifer/infra,,,producao,"IaC do homelab do autor, em uso (""home ops""); o README atual cita OpenTofu, posterior ao snapshot",sim
+gcp,grande,jonpulsifer/infra,,,producao,"IaC do homelab do autor, em uso (""home ops""); o README atual cita OpenTofu, posterior ao snapshot | SUBSTITUÍDO no clone (sem snapshot reconstruível); não entra na análise",sim
 gcp,grande,GoogleCloudPlatform/cloud-sql-proxy-operator,,,producao,operator oficial do Google Cloud; o Terraform deve ser da infra de testes e2e do projeto,sim
 gcp,grande,ita-social-projects/OoS-Backend,,,exemplo-tutorial,"regra 3: projeto da SoftServe IT Academy (formação); nem o README do backend nem o do frontend indicam URL de produção, então não deu para confirmar que esteve no ar",sim
+gcp,grande,PaloAltoNetworks/terraform-google-vmseries-modules,,sim,producao,substituto de jonpulsifer/infra; módulos oficiais da Palo Alto para o VM-Series no GCP; mas 29 de 68 .tf estão em examples/ (rotular por arquivo?),

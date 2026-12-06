@@ -1,0 +1,33 @@
+ok   aws   pequeno cloud-security-musings/terrascan-example db1dc826d3 2020-01-13T21:30:06-05:00 tf=1 no_dia=0
+ok   aws   pequeno felix-lessoer/elastic-terraform-examples 303df1c92b 2022-10-11T10:15:27+02:00 tf=27 no_dia=0
+ok   aws   pequeno Artemmkin/terraform-statelock 0615c6a0d9 2018-02-27T14:57:35-08:00 tf=7 no_dia=0
+ok   aws   medio   shellphish/ictf-framework c862b9a943 2022-07-29T10:45:22-04:00 tf=18 no_dia=0
+ok   aws   medio   QuiNovas/terraform-aws-cloudfront 50011abf68 2022-02-18T11:57:42-05:00 tf=9 no_dia=0
+ok   aws   medio   primait/nuvola 4770156606 2022-09-26T10:39:21+02:00 tf=25 no_dia=0
+ok   aws   medio   jeremyhahn/hashkube 8c59f555e0 2018-04-23T10:32:37-04:00 tf=27 no_dia=0
+ok   aws   grande  snyk/policy-engine 56c6d2d254 2022-10-11T10:54:45+02:00 tf=172 no_dia=0
+ok   aws   grande  diavbolo/realtime-costs 4a65ee329d 2022-05-24T08:09:25+02:00 tf=85 no_dia=0
+ok   aws   grande  usdigitalresponse/univaf 62dd307c4d 2022-10-12T22:40:43Z tf=53 no_dia=0
+ok   azure pequeno CDCgov/trusted-intermediary dc4181cda9 2023-02-18T08:34:36Z tf=5 no_dia=1
+ok   azure pequeno raedrizk/ansible-terraform-demos ebbba18863 2023-02-16T19:16:17-05:00 tf=4 no_dia=0
+ok   azure pequeno nimbix/jarvice-helm 3f6a0414d3 2023-02-16T12:56:41-05:00 tf=32 no_dia=0
+ok   azure medio   tetrateio/tetrate-service-bridge-sandbox deb8cd9a38 2023-02-16T14:29:58+01:00 tf=105 no_dia=0
+ok   azure medio   Pwd9000-ML/Azure-Terraform-Deployments 11de75351f 2022-10-18T10:53:08+01:00 tf=17 no_dia=0
+ok   azure medio   boxboat/speedboat-terragrunt 18f8c0d64e 2023-02-16T12:29:48-06:00 tf=17 no_dia=0
+ok   azure medio   Sumit016/Cloud_Tasks 71983de4ae 2023-02-13T17:49:48+05:30 tf=14 no_dia=0
+ok   azure grande  kvietmeier/Terraform ca4872643f 2023-02-08T11:00:40-08:00 tf=58 no_dia=0
+ok   azure grande  gogorichie/tf-playground 33f87686d4 2023-02-10T15:13:03-06:00 tf=29 no_dia=0
+ok   azure grande  HoussemDellai/terraform-course 69bc30e0e5 2023-02-08T11:27:38+01:00 tf=130 no_dia=0
+ok   gcp   pequeno canada-ca/accelerators_accelerateurs-gcp a6a568e2b7 2023-03-31T01:21:29-04:00 tf=8 no_dia=0
+ok   gcp   pequeno chainguard-dev/registry-redirect 5230809996 2023-03-23T15:29:37-04:00 tf=16 no_dia=0
+ok   gcp   pequeno DragonSecSI/DCTF-2022 6582f60c9b 2022-04-18T11:39:42+02:00 tf=86 no_dia=0
+ok   gcp   medio   LucasPickering/beta-spray c4ca51ffbe 2023-04-23T17:32:07-04:00 tf=18 no_dia=0
+ok   gcp   medio   nickjacques/example-gcp-iap-and-hierarchical-fw-terraform c7ed11694d 2021-08-18T20:47:15Z tf=15 no_dia=0
+ok   gcp   medio   googlecloudrobotics/core 2fecd7fb3e 2023-04-25T07:04:46Z tf=14 no_dia=1
+ok   gcp   medio   gfilicetti/gHacks e0a7c03768 2023-03-31T17:08:17+02:00 tf=9 no_dia=0
+FALHA gcp   grande  jonpulsifer/infra: sem commit antes de 2023-04-26
+     substituto: PaloAltoNetworks/terraform-google-vmseries-modules
+ok   gcp   grande  PaloAltoNetworks/terraform-google-vmseries-modules 9ce939c4e7 2023-04-20T11:07:41+01:00 tf=68 no_dia=0
+ok   gcp   grande  GoogleCloudPlatform/cloud-sql-proxy-operator 7887220714 2023-04-25T11:56:41-06:00 tf=10 no_dia=2
+ok   gcp   grande  ita-social-projects/OoS-Backend f6a4108d9e 2023-04-25T18:47:39+03:00 tf=85 no_dia=1
+usados=30 substituidos=1

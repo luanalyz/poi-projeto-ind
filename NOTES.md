@@ -68,3 +68,15 @@
 ## Ameaças à validade (E3)
 - Tipo de repo confundido com provedor: na amostra, GCP concentra `producao` (6/10) e Azure concentra `exemplo-tutorial` (8/10). Diferenças entre provedores (prevalência de smells, concordância com o Checkov) podem refletir o tipo de repo e não o provedor. Mitigação: reportar os resultados também por tipo e, onde o n permitir, por provedor × tipo.
 - Rotulagem de tipo feita com metadados e README atuais (não do snapshot) e por uma só pessoa (proposta pelo Claude, revisada pela autora).
+
+## E3 — clone e snapshots
+- Script: scripts/e3-clonar.py. Clone parcial (`--filter=blob:none`) em data/repos/, checkout destacado, sem submódulos. Resultado: results/e3/snapshots.csv (repo, branch padrão, commit, data do commit, nº de .tf); log em results/raw/e3-clonar.log.
+- Snapshot = último commit da linha principal do branch padrão (`git rev-list --first-parent`) com data de committer anterior a 00:00 UTC da data do Checkov do Verdet: AWS 2022-10-13, Azure 2023-02-20, GCP 2023-04-26. `--first-parent` evita pegar commit de outra branch que só entrou no branch padrão depois da data.
+- `commits_no_dia_limite`: commits da linha principal feitos no próprio dia do Checkov, que o Verdet pode ter analisado e nós não. 4 repos têm commits assim: CDCgov/trusted-intermediary (1), googlecloudrobotics/core (1), GoogleCloudPlatform/cloud-sql-proxy-operator (2), ita-social-projects/OoS-Backend (1). Os outros 26 têm 0.
+- Snapshots antigos (último commit bem antes do limite): Artemmkin/terraform-statelock 2018-02-27, jeremyhahn/hashkube 2018-04-23, cloud-security-musings/terrascan-example 2020-01-13, nickjacques/example-gcp-iap… 2021-08-18.
+- Substituição: jonpulsifer/infra (GCP, grande) → PaloAltoNetworks/terraform-google-vmseries-modules (próximo reserva do tercil; snapshot 9ce939c4e7, 2023-04-20). Motivo: o `main` atual junta 12 históricos (12 commits raiz, de 2018 a 2025) e a linha principal começa em 2025-03-21. Sem `--first-parent` existe um commit de 2023-04-25 alcançável, mas não dá para saber qual dos 12 históricos era o repo analisado pelo Verdet; qualquer escolha seria palpite.
+- Tamanho total dos clones: ~800 MB.
+
+## E3 — .tf dos 2 repos pendentes (no snapshot)
+- snyk/policy-engine (56c6d2d254, 172 .tf): 149 em pkg/internal/terraform/configs/**/testdata (fixtures de teste do pacote `configs` do próprio Terraform, copiado para dentro do repo; incluem arquivos inválidos de propósito: invalid-files, error-files…), 22 em pkg/input/golden_test/tf (golden tests do parser da Snyk), 1 em examples/. Nenhum .tf é infraestrutura em uso.
+- primait/nuvola (4770156606, 25 .tf): todos em assets/demos/{demo1,demo2}. O README do demo1 diz que o Terraform "will create and setup a vulnerable environment" para demonstrar escalada de privilégio. Inseguro de propósito.
