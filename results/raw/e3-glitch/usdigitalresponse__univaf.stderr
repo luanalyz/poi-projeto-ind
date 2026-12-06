@@ -1,0 +1,39 @@
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   0%|          | 0/53 [00:00<?, ?it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   2%|▏         | 1/53 [00:00<00:06,  8.57it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   6%|▌         | 3/53 [00:00<00:04, 10.04it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   8%|▊         | 4/53 [00:00<00:07,  6.25it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   9%|▉         | 5/53 [00:00<00:08,  5.85it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  11%|█▏        | 6/53 [00:00<00:07,  6.59it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  13%|█▎        | 7/53 [00:01<00:12,  3.74it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  17%|█▋        | 9/53 [00:02<00:13,  3.32it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  19%|█▉        | 10/53 [00:02<00:12,  3.55it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  21%|██        | 11/53 [00:02<00:12,  3.24it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  23%|██▎       | 12/53 [00:02<00:10,  3.89it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  25%|██▍       | 13/53 [00:02<00:09,  4.25it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  28%|██▊       | 15/53 [00:03<00:07,  4.76it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  30%|███       | 16/53 [00:03<00:08,  4.36it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  34%|███▍      | 18/53 [00:03<00:06,  5.64it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  38%|███▊      | 20/53 [00:04<00:05,  5.57it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  40%|███▉      | 21/53 [00:04<00:07,  4.02it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  43%|████▎     | 23/53 [00:05<00:06,  4.47it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  45%|████▌     | 24/53 [00:05<00:06,  4.52it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  47%|████▋     | 25/53 [00:05<00:06,  4.19it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  49%|████▉     | 26/53 [00:05<00:06,  4.49it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  53%|█████▎    | 28/53 [00:06<00:04,  5.27it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  55%|█████▍    | 29/53 [00:06<00:04,  5.59it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  58%|█████▊    | 31/53 [00:06<00:02,  7.55it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  60%|██████    | 32/53 [00:06<00:02,  7.24it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  62%|██████▏   | 33/53 [00:06<00:04,  4.78it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  66%|██████▌   | 35/53 [00:07<00:02,  6.81it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  68%|██████▊   | 36/53 [00:07<00:04,  4.00it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  70%|██████▉   | 37/53 [00:07<00:03,  4.57it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  72%|███████▏  | 38/53 [00:07<00:03,  4.67it/s]Error: Terraform - Could not parse file: repo/terraform/modules/task/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser_state.py", line 77, in feed_token
+    action, arg = states[state][token.type]
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'QMARK'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 378, in parse_file
+    tree = hcl2.parse(f.read() + "\n")
+  File "/usr/local/lib/python3.14/site-packages/lark/lark.py", line 677, in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parser_frontends.py", line 131, in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 42, in parse
+    return self.parser.parse(lexer, start)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 88, in parse
+    return self.parse_from_state(parser_state)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 111, in parse_from_state
+    raise e
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 102, in parse_from_state
+    state.feed_token(token)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser_state.py", line 80, in feed_token
+    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)
+lark.exceptions.UnexpectedToken: Unexpected token Token('QMARK', '?') at line 71, column 5.
+Expected one of: 
+	* RPAR
+
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  75%|███████▌  | 40/53 [00:09<00:04,  2.69it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  79%|███████▉  | 42/53 [00:09<00:03,  3.59it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  81%|████████  | 43/53 [00:11<00:06,  1.61it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  83%|████████▎ | 44/53 [00:11<00:04,  1.99it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  85%|████████▍ | 45/53 [00:11<00:04,  1.97it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  87%|████████▋ | 46/53 [00:12<00:02,  2.48it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  89%|████████▊ | 47/53 [00:12<00:02,  2.76it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  92%|█████████▏| 49/53 [00:12<00:00,  4.36it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  94%|█████████▍| 50/53 [00:12<00:00,  4.84it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  96%|█████████▌| 51/53 [00:13<00:01,  1.98it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  98%|█████████▊| 52/53 [00:14<00:00,  2.07it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 53/53 [00:14<00:00,  2.06it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 53/53 [00:14<00:00,  3.58it/s]

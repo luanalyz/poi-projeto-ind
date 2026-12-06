@@ -1,0 +1,86 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/infra/gcp/main.tf,2,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),/* https://github.com/hashicorp/terraform-provider-google/issues/7325
+repo/infra/gcp/main.tf,14,sec_network_security_rules,Suggestion: check for a required attribute with name 'auto_create_network'.,tsb google_project
+repo/modules/tsb/cp/main.tf,57,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# file-remote is not supported yet, https://github.com/hashicorp/terraform/issues/3379
+repo/modules/azure/k8s/main.tf,1,sec_access_control,Suggestion: check for a required attribute with name 'api_server_access_profile.authorized_ip_ranges' with value in ['non_empty_list'].,k8s azurerm_kubernetes_cluster
+repo/modules/azure/k8s/main.tf,1,sec_logging,Suggestion: check for a required attribute with name 'log_analytics_workspace_id'.,k8s azurerm_kubernetes_cluster
+repo/modules/azure/k8s/main.tf,1,sec_network_security_rules,Suggestion: check for a required attribute with name 'network_policy'.,k8s azurerm_kubernetes_cluster
+repo/modules/gcp/k8s/main.tf,10,sec_access_control,Suggestion: check for a required attribute with name 'private_cluster_config.enable_private_nodes' with value in ['true'].,tsb google_container_cluster
+repo/modules/gcp/k8s/main.tf,10,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'cidr_blocks'.,tsb google_container_cluster
+repo/modules/gcp/k8s/main.tf,10,sec_network_security_rules,Suggestion: check for a required attribute with name 'ip_allocation_policy'.,tsb google_container_cluster
+repo/modules/gcp/k8s/main.tf,10,sec_network_security_rules,Suggestion: check for a required attribute with name 'enabled'.,tsb google_container_cluster
+repo/modules/azure/jumpbox/main.tf,15,sec_network_security_rules,-,source_address_prefix      = "*"
+repo/modules/tsb/mp/main.tf,97,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),db_username: "tsb"
+repo/modules/tsb/mp/main.tf,98,sec_hard_pass,Hard-coded password - Developers should not reveal sensitive information in the source code. (CWE-259),db_password: "ts…(21)"
+repo/modules/tsb/mp/main.tf,101,sec_hard_pass,Hard-coded password - Developers should not reveal sensitive information in the source code. (CWE-259),ldap_bindpassword: "ad…(5)"
+repo/modules/gcp/base/main.tf,50,sec_logging,Suggestion: check for a required attribute with name 'log_config'.,tsb google_compute_subnetwork
+repo/modules/gcp/base/main.tf,73,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,tsb google_compute_firewall
+repo/modules/gcp/base/main.tf,80,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),source_ranges = ["0.0.0.0/0"]
+repo/modules/aws/register_fqdn/main.tf,10,sec_attached_resource,-,tsb_fqdn aws_route53_record
+repo/modules/gcp/jumpbox/main.tf,31,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_self_link'.,jumpbox google_compute_instance
+repo/modules/gcp/jumpbox/main.tf,31,sec_key_management,Suggestion: check for a required attribute with name 'block-project-ssh-keys'.,jumpbox google_compute_instance
+repo/modules/gcp/jumpbox/main.tf,46,sec_public_ip,-,access_config
+repo/modules/gcp/jumpbox/main.tf,62,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),docker_login: "gcloud auth configure-docker -q"
+repo/modules/aws/jumpbox/main.tf,1,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,jumpbox_sg aws_security_group
+repo/modules/aws/jumpbox/main.tf,1,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,jumpbox_sg aws_security_group
+repo/modules/aws/jumpbox/main.tf,13,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/modules/aws/jumpbox/main.tf,20,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/modules/aws/jumpbox/main.tf,27,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/modules/aws/jumpbox/main.tf,34,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/modules/aws/jumpbox/main.tf,41,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/modules/aws/jumpbox/main.tf,48,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/modules/aws/jumpbox/main.tf,62,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/modules/aws/jumpbox/main.tf,235,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,jumpbox aws_instance
+repo/modules/aws/jumpbox/main.tf,243,sec_public_ip,-,associate_public_ip_address = true
+repo/modules/gcp/register_fqdn/main.tf,26,sec_dnssec,Suggestion: check for a required attribute with name 'dnssec_config.state'.,public google_dns_managed_zone
+repo/modules/gcp/register_fqdn/main.tf,52,sec_dnssec,Suggestion: check for a required attribute with name 'dnssec_config.state'.,private google_dns_managed_zone
+repo/infra/azure/main.tf,4,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),#https://github.com/hashicorp/terraform-provider-azurerm/issues/13776
+repo/modules/aws/base/main.tf,1,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,tsb aws_vpc
+repo/modules/aws/base/main.tf,16,sec_public_ip,-,map_public_ip_on_launch = "true"
+repo/modules/aws/base/main.tf,34,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_block = "0.0.0.0/0"
+repo/modules/aws/base/main.tf,57,sec_integrity_policy,Suggestion: check for a required attribute with name 'image_tag_mutability'.,tsb aws_ecr_repository
+repo/modules/aws/base/main.tf,57,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,tsb aws_ecr_repository
+repo/modules/aws/base/main.tf,57,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,tsb aws_ecr_repository
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 3           | 0.68                       | 2.88                      |
+|                   Attached Resource | 1           | 0.23                       | 0.96                      |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 2           | 0.45                       | 1.92                      |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 2           | 0.45                       | 0.96                      |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 2           | 0.45                       | 1.92                      |
+|             Insecure Access Control | 2           | 0.45                       | 1.92                      |
+|                    Integrity Policy | 1           | 0.23                       | 0.96                      |
+|          Invalid IP address binding | 9           | 2.03                       | 2.88                      |
+|                      Key Management | 3           | 0.68                       | 1.92                      |
+|                             Logging | 3           | 0.68                       | 2.88                      |
+|                  Missing Encryption | 2           | 0.45                       | 1.92                      |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 2           | 0.45                       | 0.96                      |
+|              Network Security Rules | 5           | 1.13                       | 3.85                      |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 3           | 0.68                       | 2.88                      |
+|           Use of DNS without DNSSEC | 2           | 0.45                       | 0.96                      |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 42          | 9.489999999999998          | 12.5                      |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|       104       |      4444     |
++-----------------+---------------+

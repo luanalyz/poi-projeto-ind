@@ -1,0 +1,155 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/terraform/deprecated/bastion.tf,5,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,bastion_security_group aws_security_group
+repo/terraform/deprecated/bastion.tf,12,sec_naming,-,description = ""
+repo/terraform/deprecated/bastion.tf,16,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/deprecated/bastion.tf,23,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/networks.tf,11,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,main aws_vpc
+repo/terraform/networks.tf,27,sec_public_ip,-,map_public_ip_on_launch = true
+repo/terraform/networks.tf,41,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),destination_cidr_block = "0.0.0.0/0"
+repo/terraform/networks.tf,79,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_block     = "0.0.0.0/0"
+repo/terraform/deprecated/s3.tf,3,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,data_snapshots aws_s3_bucket
+repo/terraform/deprecated/s3.tf,3,sec_logging,Suggestion: check for a required attribute with name 'logging'.,data_snapshots aws_s3_bucket
+repo/terraform/deprecated/s3.tf,3,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,data_snapshots aws_s3_bucket
+repo/terraform/deprecated/s3.tf,3,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,data_snapshots aws_s3_bucket
+repo/terraform/deprecated/s3.tf,27,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,render_test_data_snapshots aws_s3_bucket
+repo/terraform/deprecated/s3.tf,27,sec_logging,Suggestion: check for a required attribute with name 'logging'.,render_test_data_snapshots aws_s3_bucket
+repo/terraform/deprecated/s3.tf,27,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,render_test_data_snapshots aws_s3_bucket
+repo/terraform/deprecated/s3.tf,27,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,render_test_data_snapshots aws_s3_bucket
+repo/terraform/ecs.tf,4,sec_logging,Suggestion: check for a required attribute with name 'setting.name' and value 'containerInsights'.,main aws_ecs_cluster
+repo/terraform/security.tf,4,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,lb aws_security_group
+repo/terraform/security.tf,4,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,lb aws_security_group
+repo/terraform/security.tf,13,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/security.tf,20,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/security.tf,27,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/security.tf,32,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,ecs_tasks aws_security_group
+repo/terraform/security.tf,32,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,ecs_tasks aws_security_group
+repo/terraform/security.tf,48,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/ecr.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,server_repository aws_ecr_repository
+repo/terraform/ecr.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,server_repository aws_ecr_repository
+repo/terraform/ecr.tf,6,sec_threats_detection_alerts,-,scan_on_push = false
+repo/terraform/ecr.tf,10,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,loader_repository aws_ecr_repository
+repo/terraform/ecr.tf,10,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,loader_repository aws_ecr_repository
+repo/terraform/ecr.tf,15,sec_threats_detection_alerts,-,scan_on_push = false
+repo/terraform/ecr.tf,21,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,seed_repository aws_ecr_repository
+repo/terraform/ecr.tf,21,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,seed_repository aws_ecr_repository
+repo/terraform/ecr.tf,26,sec_threats_detection_alerts,-,scan_on_push = false
+repo/terraform/modules/loader/main.tf,30,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,log_group aws_cloudwatch_log_group
+repo/terraform/deprecated/iam.tf,22,sec_sensitive_iam_action,-,resources = [
+repo/terraform/deprecated/iam.tf,23,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# todo lock this down
+repo/terraform/deprecated/ecs.tf,3,sec_logging,Suggestion: check for a required attribute with name 'setting.name' and value 'containerInsights'.,main aws_ecs_cluster
+repo/terraform/iam.tf,5,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO: consider using jsonencode and/or `inline_policy` blocks to put policy
+repo/terraform/iam.tf,48,sec_sensitive_iam_action,-,resources = [
+repo/terraform/iam.tf,49,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO: lock this down
+repo/terraform/deprecated/security.tf,4,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,lb aws_security_group
+repo/terraform/deprecated/security.tf,4,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,lb aws_security_group
+repo/terraform/deprecated/security.tf,13,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/deprecated/security.tf,20,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/deprecated/security.tf,27,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/deprecated/security.tf,32,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,ecs_tasks aws_security_group
+repo/terraform/deprecated/security.tf,32,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,ecs_tasks aws_security_group
+repo/terraform/deprecated/security.tf,48,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/deprecated/private_network.tf,30,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_block     = "0.0.0.0/0"
+repo/terraform/bastion.tf,8,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,bastion_security_group aws_security_group
+repo/terraform/bastion.tf,15,sec_naming,-,description = ""
+repo/terraform/bastion.tf,19,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/bastion.tf,26,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/modules/rds/main.tf,2,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,main aws_security_group
+repo/terraform/modules/rds/main.tf,2,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,main aws_security_group
+repo/terraform/modules/rds/main.tf,25,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/modules/rds/main.tf,39,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,main aws_db_instance
+repo/terraform/modules/rds/main.tf,39,sec_key_management,Suggestion: check for a required attribute with name 'performance_insights_kms_key_id'.,main aws_db_instance
+repo/terraform/modules/rds/main.tf,39,sec_missing_encryption,Suggestion: check for a required attribute with name 'storage_encrypted'.,main aws_db_instance
+repo/terraform/modules/rds/main.tf,69,sec_access_control,Suggestion: check for a required attribute with name 'publicly_accessible' with value in ['false'].,publicly_accessible    = var.publicly_accessible
+repo/terraform/modules/rds/main.tf,87,sec_key_management,Suggestion: check for a required attribute with name 'kms_master_key_id'.,alarms_sns aws_sns_topic
+repo/terraform/deprecated/public_network.tf,7,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,main aws_vpc
+repo/terraform/deprecated/public_network.tf,17,sec_public_ip,-,map_public_ip_on_launch = true
+repo/terraform/deprecated/public_network.tf,28,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),destination_cidr_block = "0.0.0.0/0"
+repo/terraform/s3.tf,3,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,data_snapshots aws_s3_bucket
+repo/terraform/s3.tf,3,sec_logging,Suggestion: check for a required attribute with name 'logging'.,data_snapshots aws_s3_bucket
+repo/terraform/s3.tf,3,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,data_snapshots aws_s3_bucket
+repo/terraform/s3.tf,3,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,data_snapshots aws_s3_bucket
+repo/terraform/s3.tf,27,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,render_test_data_snapshots aws_s3_bucket
+repo/terraform/s3.tf,27,sec_logging,Suggestion: check for a required attribute with name 'logging'.,render_test_data_snapshots aws_s3_bucket
+repo/terraform/s3.tf,27,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,render_test_data_snapshots aws_s3_bucket
+repo/terraform/s3.tf,27,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,render_test_data_snapshots aws_s3_bucket
+repo/terraform/deprecated/modules/loader/main.tf,21,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,log_group aws_cloudwatch_log_group
+repo/terraform/api.tf,7,sec_attached_resource,-,api_domain_record aws_route53_record
+repo/terraform/api.tf,44,sec_attached_resource,-,api_ecs_domain_record aws_route53_record
+repo/terraform/api.tf,93,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,data_snapshot_log_group aws_cloudwatch_log_group
+repo/terraform/api.tf,109,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'internal'.,main aws_alb
+repo/terraform/api.tf,138,sec_https,-,protocol          = "HTTP"
+repo/terraform/api.tf,198,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,api_log_group aws_cloudwatch_log_group
+repo/terraform/api.tf,243,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'web_acl_id'.,univaf_api aws_cloudfront_distribution
+repo/terraform/api.tf,243,sec_logging,Suggestion: check for a required attribute with name 'bucket'.,univaf_api aws_cloudfront_distribution
+repo/terraform/api.tf,243,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'minimum_protocol_version'.,univaf_api aws_cloudfront_distribution
+repo/terraform/api.tf,302,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'web_acl_id'.,univaf_api_ecs aws_cloudfront_distribution
+repo/terraform/api.tf,302,sec_logging,Suggestion: check for a required attribute with name 'bucket'.,univaf_api_ecs aws_cloudfront_distribution
+repo/terraform/api.tf,302,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'minimum_protocol_version'.,univaf_api_ecs aws_cloudfront_distribution
+repo/terraform/deprecated/ecr.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,server_repository aws_ecr_repository
+repo/terraform/deprecated/ecr.tf,1,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,server_repository aws_ecr_repository
+repo/terraform/deprecated/ecr.tf,6,sec_threats_detection_alerts,-,scan_on_push = false
+repo/terraform/deprecated/ecr.tf,10,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,loader_repository aws_ecr_repository
+repo/terraform/deprecated/ecr.tf,10,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,loader_repository aws_ecr_repository
+repo/terraform/deprecated/ecr.tf,15,sec_threats_detection_alerts,-,scan_on_push = false
+repo/terraform/deprecated/ecr.tf,21,sec_key_management,Suggestion: check for a required attribute with name 'kms_key'.,seed_repository aws_ecr_repository
+repo/terraform/deprecated/ecr.tf,21,sec_missing_encryption,Suggestion: check for a required attribute with name 'encryption_type'.,seed_repository aws_ecr_repository
+repo/terraform/deprecated/ecr.tf,26,sec_threats_detection_alerts,-,scan_on_push = false
+repo/terraform/deprecated/api.tf,3,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'internal'.,main aws_alb
+repo/terraform/deprecated/api.tf,32,sec_https,-,protocol          = "HTTP"
+repo/terraform/deprecated/api.tf,67,sec_attached_resource,-,api_domain_record aws_route53_record
+repo/terraform/deprecated/api.tf,154,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,data_snapshot_log_group aws_cloudwatch_log_group
+repo/terraform/deprecated/api.tf,196,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,api_log_group aws_cloudwatch_log_group
+repo/terraform/deprecated/api.tf,212,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'web_acl_id'.,univaf_api aws_cloudfront_distribution
+repo/terraform/deprecated/api.tf,212,sec_logging,Suggestion: check for a required attribute with name 'bucket'.,univaf_api aws_cloudfront_distribution
+repo/terraform/deprecated/api.tf,212,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'minimum_protocol_version'.,univaf_api aws_cloudfront_distribution
+repo/terraform/deprecated/modules/rds/main.tf,2,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,main aws_security_group
+repo/terraform/deprecated/modules/rds/main.tf,2,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,main aws_security_group
+repo/terraform/deprecated/modules/rds/main.tf,25,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/terraform/deprecated/modules/rds/main.tf,39,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,main aws_db_instance
+repo/terraform/deprecated/modules/rds/main.tf,39,sec_key_management,Suggestion: check for a required attribute with name 'performance_insights_kms_key_id'.,main aws_db_instance
+repo/terraform/deprecated/modules/rds/main.tf,39,sec_missing_encryption,Suggestion: check for a required attribute with name 'storage_encrypted'.,main aws_db_instance
+repo/terraform/deprecated/modules/rds/main.tf,69,sec_access_control,Suggestion: check for a required attribute with name 'publicly_accessible' with value in ['false'].,publicly_accessible    = var.publicly_accessible
+repo/terraform/deprecated/modules/rds/main.tf,87,sec_key_management,Suggestion: check for a required attribute with name 'kms_master_key_id'.,alarms_sns aws_sns_topic
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 2           | 0.65                       | 3.85                      |
+|                   Attached Resource | 3           | 0.98                       | 3.85                      |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 5           | 1.63                       | 3.85                      |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 6           | 1.95                       | 7.69                      |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 18          | 5.86                       | 17.31                     |
+|                      Key Management | 18          | 5.86                       | 15.38                     |
+|                             Logging | 11          | 3.58                       | 15.38                     |
+|                  Missing Encryption | 12          | 3.91                       | 11.54                     |
+|    Missing Threats Detection/Alerts | 6           | 1.95                       | 3.85                      |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 16          | 5.21                       | 11.54                     |
+|              Network Security Rules | 0           | 0.0                        | 0.0                       |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 3           | 0.98                       | 3.85                      |
+|             Sensitive Action by IAM | 2           | 0.65                       | 3.85                      |
+|                  Suspicious comment | 3           | 0.98                       | 3.85                      |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 2           | 0.65                       | 3.85                      |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 4           | 1.3                        | 3.85                      |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 111         | 36.14                      | 40.38                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        52       |      3071     |
++-----------------+---------------+

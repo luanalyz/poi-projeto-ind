@@ -1,0 +1,52 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/deploy/terraform/env/github.tf,15,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# Special characters seem to cause issues in helm. It's easier to avoid than fix
+repo/deploy/terraform/env/providers.tf,29,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# https://github.com/cloudflare/terraform-provider-cloudflare/issues/1919#issuecomment-1270722657
+repo/deploy/terraform/env/storage.tf,6,sec_key_management,Suggestion: check for a required attribute with name 'default_kms_key_name'.,media google_storage_bucket
+repo/deploy/terraform/env/storage.tf,12,sec_access_control,Suggestion: check for a required attribute with name 'uniform_bucket_level_access' with value in ['true'].,uniform_bucket_level_access = false
+repo/deploy/terraform/env/storage.tf,19,sec_access_control,-,members = ["allUsers"]
+repo/deploy/terraform/env/storage.tf,33,sec_key_management,Suggestion: check for a required attribute with name 'default_kms_key_name'.,database_backup google_storage_bucket
+repo/deploy/terraform/core/storage.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'default_kms_key_name'.,static_assets google_storage_bucket
+repo/deploy/terraform/core/storage.tf,12,sec_access_control,-,members = ["allUsers"]
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 0           | 0.0                        | 0.0                       |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 3           | 4.77                       | 11.11                     |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 0           | 0.0                        | 0.0                       |
+|                      Key Management | 3           | 4.77                       | 11.11                     |
+|                             Logging | 0           | 0.0                        | 0.0                       |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 0           | 0.0                        | 0.0                       |
+|              Network Security Rules | 0           | 0.0                        | 0.0                       |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 2           | 3.18                       | 11.11                     |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 8           | 12.719999999999999         | 22.22                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        18       |      629      |
++-----------------+---------------+

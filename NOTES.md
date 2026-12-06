@@ -80,3 +80,60 @@
 ## E3 — .tf dos 2 repos pendentes (no snapshot)
 - snyk/policy-engine (56c6d2d254, 172 .tf): 149 em pkg/internal/terraform/configs/**/testdata (fixtures de teste do pacote `configs` do próprio Terraform, copiado para dentro do repo; incluem arquivos inválidos de propósito: invalid-files, error-files…), 22 em pkg/input/golden_test/tf (golden tests do parser da Snyk), 1 em examples/. Nenhum .tf é infraestrutura em uso.
 - primait/nuvola (4770156606, 25 .tf): todos em assets/demos/{demo1,demo2}. O README do demo1 diz que o Terraform "will create and setup a vulnerable environment" para demonstrar escalada de privilégio. Inseguro de propósito.
+
+## E3 — decisões sobre os pendentes e substitutos
+- primait/nuvola = `ctf-inseguro` (todos os .tf em assets/demos/, ambiente vulnerável de propósito).
+- PaloAltoNetworks/terraform-google-vmseries-modules (substituto de jonpulsifer/infra) = `producao`; 29 de 68 .tf em examples/.
+- Regra nova: repo sem IaC real (só fixtures de teste) → substitui pelo próximo reserva do mesmo tercil. Implementada como lista `EXCLUIR` em scripts/e3-clonar.py.
+  - snyk/policy-engine → excluído. 1º reserva do tercil grande da AWS: iriusrisk/startleft (snapshot 00976510bc), também sem IaC real (17 .tf em tests/resources, 2 em examples/) → excluído pela mesma regra. 2º reserva: heldersepu/hs-scripts (usado; rótulo proposto `exemplo-tutorial`, a revisar).
+
+## Escopo revisado (E2 e E3)
+- E3 sem comparação com o Checkov do Verdet. Checkov na versão atual, rodado por nós. Mapeamento Checkov → GLITCH só nas categorias com correspondência direta. Validação manual de até 10 alertas por smell do GLITCH.
+- E2 só com contagens de detecções por smell nos oráculos (sem adaptador para precisão e recall).
+- Consequência: `data_limite`/`commits_no_dia_limite` do snapshots.csv continuam documentando a escolha do snapshot (mesma época da amostra do Verdet), mas não são mais usados para comparar com o Checkov dele.
+
+## E3 — ferramentas
+- GLITCH atual: sr-lab/GLITCH commit 21db8c43a57b9606b12c980f3895c1210bd3af10 (versão 2.0.0 no pyproject), Python 3.14.10. Imagem `e3-glitch` (scripts/docker/glitch.Dockerfile).
+  - Dependências git apontam para branches no pyproject; as pontas usadas conferem com o poetry.lock: python-hcl2 (fork Nfsaavedra, branch feature/hcl2-reverse-transformer) 986d879aa65e800322221d61169d52d5111ce7e6; Jinja2 (fork Nfsaavedra, branch tok_loc) ab3be80906494926ab47da0b103af6fa2c6ca544. pip freeze em results/raw/e3-ferramentas/.
+  - Parte das checagens do GLITCH é em Rego e precisa da lib nativa `librego-linux-amd64.so`. O Dockerfile oficial do GLITCH NÃO a inclui (as checagens Rego ficariam de fora). Compilamos a lib do código Go do mesmo commit (go 1.24, OPA v1.12.3 pelo go.mod); sha1 a14bcbef5822a0e888634ff13f57c6dc4b739e05. O build verifica o import do Rego.
+- Checkov 3.4.14 (versão atual no PyPI na execução), Python 3.12.16. Imagem `e3-checkov`.
+- Digests das imagens, versões e pip freeze: results/raw/e3-ferramentas/ (scripts/e3-build-ferramentas.sh).
+
+## E3 — execução (scripts/e3-rodar-ferramentas.sh)
+- Containers com `--network none` e repo montado só leitura; o script confere que cada clone está no commit do snapshot antes de rodar.
+- GLITCH: `lint --tech terraform --smell-types security --csv --folder-strategy include-all` (cada .tf analisado isoladamente). Com `project` e `module` o parser quebra (57 e 7 tracebacks do lark no repo QuiNovas/terraform-aws-cloudfront) e não sai nenhum alerta; `include-all` não teve erro nesse repo.
+- Checkov: `-d repo --framework terraform -o json --skip-download`. Exit 1 = há checks falhando (normal). JSON completo (~46 MB) guardado em .json.gz (1,3 MB).
+- Tempo total: GLITCH 472 s, Checkov 343 s (results/raw/e3-tempos.csv).
+- 1109 .tf nos 30 snapshots (8 em pastas de teste, 97 em pastas de exemplo).
+- Arquivos que o GLITCH não analisou: 79 de 1109 (7,1%), em 15 repos (27 só no DCTF-2022). 25 erros de parse (`Could not parse file`; causas: AttributeError 'Tree' object has no attribute 'type' ×20, KeyError de token ×5) + 54 exceções durante a análise (`Unknown Error`: AttributeError 'Token' object has no attribute 'as_dict' ×47, 'NoneType' object has no attribute 'strip' ×7). Nos dois casos o arquivo sai sem alertas e o CSV do GLITCH não avisa; só o stderr diz. Lista em results/e3/falhas-parse.csv. Checkov: 0 erros de parse.
+
+## E3 — normalização (scripts/e3-normalizar.py)
+- results/e3/alertas.csv: 898 alertas do GLITCH (27 smells) + 2150 do Checkov (328 regras; só failed_checks).
+- O CSV do GLITCH não usa aspas e descrição/código podem ter vírgula: o parser separa por posição (caminho, linha, regra) e divide o resto por heurística (sugestão "Suggestion: ….", ou descrição genérica "Nome - texto (CWE-n)"). Funcionou em 898/898. O trecho de código da validação vem do arquivo, não do CSV.
+- "Duplicados" por (repo, arquivo, linha, regra): GLITCH 103 alertas extras = atributos diferentes faltando no mesmo bloco (alertas distintos, mantidos); Checkov 221 extras = mesmo código reportado por instância de count/for_each/módulo. Na sobreposição, a unidade é o local distinto (repo, arquivo, linha, regra).
+- pasta_exemplo_teste: por nome de diretório no caminho (teste: test/tests/testdata/fixtures/golden_test/e2e/testing/spec; exemplo: example(s)/sample(s)/demo(s)).
+- tipo_repo vem de rotulos-tipo.csv (todos revisados; heldersepu/hs-scripts = exemplo-tutorial, revisado pela autora).
+
+## E3 — mapeamento e sobreposição (scripts/e3-mapeamento.py)
+- Mapeamento Checkov → GLITCH por palavra-chave no nome do check, em ordem, só com correspondência direta; PROPOSTA a revisar (results/e3/mapeamento-checkov-glitch.csv, coluna `criterio`). 128 de 328 regras mapeadas, cobrindo 840 de 2150 alertas do Checkov.
+- Ajustes depois da 1ª revisão do mapeamento: "rotation" sozinho saiu de KMS (pegava rotação de segredos do CSI); TLS/SSL antes de "encrypt" (CKV_AZURE_44); logging antes de HTTPS e HTTPS só com a palavra "https" (CKV_AZURE_63/18/160); "project-wide ssh keys" → sec_key_management porque o GLITCH reporta esse mesmo atributo nesse smell.
+- Checks de 0.0.0.0/0 mapeiam para dois smells do GLITCH (sec_network_security_rules e sec_invalid_bind).
+- Coincidência: mesmo repo e arquivo, linha do GLITCH dentro do intervalo do recurso do Checkov, regra mapeada para o smell. Escopos: todos e sem pastas de exemplo/teste. results/e3/sobreposicao.{csv,md}.
+
+## E3 — amostra de validação (scripts/e3-amostra-validacao.py)
+- Só os smells que existem no artigo original: sec_hard_secr, sec_hard_pass, sec_hard_user, sec_susp_comm, sec_https, sec_invalid_bind, sec_weak_crypt, sec_def_admin, sec_empty_pass, sec_integrity_policy. Os smells específicos de Terraform (logging, key_management, missing_encryption, access_control etc.) ficam só na tabela de sobreposição, sem validação manual.
+  - Obs.: o smell do artigo é "No integrity check" (sec_no_int_check), que deu 0 alertas em Terraform; sec_integrity_policy (tag de imagem mutável/monitoramento de integridade) é do conjunto Terraform. Incluído por decisão da autora.
+- Até 10 alertas por smell, sorteio simples com seed 2205; smells com ≤ 10 alertas entram inteiros (5 de 10: def_admin 5, empty_pass 1, hard_pass 5, hard_secr 5, integrity_policy 10). Total 76. Ordem embaralhada.
+- (Uma versão anterior com os 27 smells e 230 alertas foi substituída antes da rotulagem.)
+- Trecho = linhas L-3..L+6 do arquivo no snapshot. A coincidência com o Checkov fica de fora de propósito (evitar viés).
+- Composição: exemplo-tutorial 55, ctf-inseguro 15, producao 6.
+
+## E3 — versão do Python do GLITCH
+- pyproject do GLITCH (21db8c4): `python = "^3.10"` (>= 3.10, < 4.0). O Dockerfile oficial usa python:3.14-slim-trixie; usamos o mesmo.
+- Teste (scripts/e3-teste-python-falhas.sh): os 79 .tf que falharam rodados de novo em Python 3.14.10 (e3-glitch) e 3.11.18 (e3-glitch-py311, mesma imagem com PY_IMAGE=python:3.11-slim-bookworm). Resultado idêntico: 79 falhas nas duas, mesmas causas (47 'Token'.as_dict, 20 'Tree'.type, 7 'NoneType'.strip, 3 KeyError NAME, 1 QMARK, 1 NL_OR_COMMENT). As falhas são bugs do parser/análise do GLITCH, não da versão do Python. Execução mantida em 3.14. Saídas em results/raw/e3-teste-python/.
+
+## E3 — mascaramento de credenciais (scripts/e3-mascarar.py)
+- Alguns repos têm credenciais hard-coded com cara de reais (ex.: client_secret do Azure, token no formato de chave do PagerDuty). São públicas na origem, mas não as redistribuímos.
+- Máscara: 2 primeiros caracteres + "…(tamanho)". Valores = literal à direita de = ou : nos alertas de sec_hard_secr, sec_hard_pass e sec_empty_pass. Na linha do próprio alerta mascara qualquer tamanho; no resto dos arquivos versionados (alertas.csv, validacao-glitch.*, CSVs brutos do GLITCH, JSONs do Checkov) só valores com ≥ 8 caracteres que não pareçam identificador snake_case (para não corromper "admin" em outros alertas nem nomes de recurso como aws_efs_file_system, que é um falso positivo do GLITCH).
+- Originais sem máscara em data/sem-mascara/ (fora do git). Pipeline: e3-normalizar → e3-amostra-validacao → e3-mascarar (idempotente).
+- 1ª versão do script mascarava também chaves (ex.: "client_certificate") e identificadores em todos os arquivos; foi desfeita a partir do backup e corrigida antes de versionar.

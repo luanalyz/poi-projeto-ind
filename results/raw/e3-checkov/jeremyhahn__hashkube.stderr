@@ -1,0 +1,7 @@
+2026-12-06 19:17:15,744 [MainThread  ] [WARNI]  Unable to load module (github.com/hashicorp/terraform-aws-consul.git//modules/consul-cluster?ref=v0.3.3): list index out of range
+2026-12-06 19:17:15,744 [MainThread  ] [WARNI]  Failed to download module coreos/kubernetes/aws:1.8.9-tectonic.1 (for external modules, the --download-external-modules flag is required)
+2026-12-06 19:17:15,745 [MainThread  ] [WARNI]  Unable to load module (github.com/hashicorp/terraform-aws-vault.git//modules/private-tls-cert?ref=v0.6.0): list index out of range
+2026-12-06 19:17:15,745 [MainThread  ] [WARNI]  Unable to load module (github.com/hashicorp/terraform-aws-vault.git//modules/vault-cluster?ref=v0.6.0): list index out of range
+2026-12-06 19:17:15,745 [MainThread  ] [WARNI]  Unable to load module (github.com/hashicorp/terraform-aws-consul.git//modules/consul-iam-policies?ref=v0.3.3): list index out of range
+2026-12-06 19:17:15,746 [MainThread  ] [WARNI]  Unable to load module (github.com/hashicorp/terraform-aws-consul.git//modules/consul-client-security-group-rules?ref=v0.3.3): list index out of range
+2026-12-06 19:17:15,746 [MainThread  ] [WARNI]  Unable to load module (terraform-aws-modules/vpc/aws): list index out of range

@@ -1,0 +1,7 @@
+e3-glitch  sha256:ad07a0bad2967917b64b17b3a4639dff2f0d2cb2df3628767ce737944f236220
+e3-checkov sha256:f17b0dfe703dafda00ba323cd99d4fdda858d8c040b0d1c76f96c3613d915a91
+glitch commit: 21db8c43a57b9606b12c980f3895c1210bd3af10
+checkov: 3.4.14
+python glitch: Python 3.14.10
+python checkov: Python 3.12.16
+librego sha1: a14bcbef5822a0e888634ff13f57c6dc4b739e05

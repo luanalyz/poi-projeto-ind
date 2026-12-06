@@ -1,0 +1,1 @@
+2026-12-06 19:25:42,410 [MainThread  ] [WARNI]  Failed to download module terraform-iaac/nginx-controller/helm:2.0.1 (for external modules, the --download-external-modules flag is required)

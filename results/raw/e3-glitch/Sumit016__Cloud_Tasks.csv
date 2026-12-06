@@ -1,0 +1,49 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/Challenge1/modules/compute/main.tf,59,sec_authentication,-,disable_password_authentication = false
+repo/Challenge1/modules/compute/main.tf,112,sec_authentication,-,disable_password_authentication = false
+repo/Challenge1/modules/database/main.tf,1,sec_access_control,Suggestion: check for a required attribute with name 'public_network_access_enabled' with value in ['false'].,primary azurerm_mssql_server
+repo/Challenge1/modules/database/main.tf,1,sec_logging,Suggestion: check for a required resource 'azurerm_mssql_server_extended_auditing_policy' associated to an 'azurerm_mssql_server' resource.,primary azurerm_mssql_server
+repo/Challenge1/modules/securitygroup/main.tf,12,sec_network_security_rules,-,source_address_prefix      = "*"
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 2           | 4.42                       | 7.14                      |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 0           | 0.0                        | 0.0                       |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 1           | 2.21                       | 7.14                      |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 0           | 0.0                        | 0.0                       |
+|                      Key Management | 0           | 0.0                        | 0.0                       |
+|                             Logging | 1           | 2.21                       | 7.14                      |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 0           | 0.0                        | 0.0                       |
+|              Network Security Rules | 1           | 2.21                       | 7.14                      |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 0           | 0.0                        | 0.0                       |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 5           | 11.05                      | 21.43                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        14       |      452      |
++-----------------+---------------+

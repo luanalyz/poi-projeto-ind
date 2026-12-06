@@ -1,0 +1,6 @@
+2026-12-06 19:19:13,196 [MainThread  ] [WARNI]  Failed to download module lgallard/elasticsearch/aws:0.12.2 (for external modules, the --download-external-modules flag is required)
+2026-12-06 19:19:13,196 [MainThread  ] [WARNI]  Unable to load module (lgallard/backup/aws): list index out of range
+2026-12-06 19:19:13,197 [MainThread  ] [WARNI]  Failed to download module git::https://github.com/slalompdx/terraform-aws-codecommit-cicd.git?ref=master (for external modules, the --download-external-modules flag is required)
+2026-12-06 19:19:13,197 [MainThread  ] [WARNI]  Failed to download module cloudposse/label/null:0.22.1 (for external modules, the --download-external-modules flag is required)
+2026-12-06 19:19:13,197 [MainThread  ] [WARNI]  Failed to download module cloudposse/label/null:0.24.1 (for external modules, the --download-external-modules flag is required)
+2026-12-06 19:19:13,198 [MainThread  ] [WARNI]  Failed to download module cloudposse/label/null:0.25.0 (for external modules, the --download-external-modules flag is required)

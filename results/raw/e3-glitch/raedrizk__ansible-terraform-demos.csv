@@ -1,0 +1,58 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_aws_resources.tf,41,sec_naming,Suggestion: check for a required attribute with name 'description'.,Terraform_Demo_SG aws_security_group
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_aws_resources.tf,41,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,Terraform_Demo_SG aws_security_group
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_aws_resources.tf,41,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,Terraform_Demo_SG aws_security_group
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_aws_resources.tf,48,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_aws_resources.tf,55,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_aws_resources.tf,62,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_aws_resources.tf,69,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks     = ["0.0.0.0/0"]
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_aws_resources.tf,78,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,Terraform_Demo_EC2 aws_instance
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_s3bucket_backend.tf,27,sec_logging,Suggestion: check for a required attribute with name 'logging'.,terraform-state aws_s3_bucket
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_s3bucket_backend.tf,27,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,terraform-state aws_s3_bucket
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_s3bucket_backend.tf,55,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_arn'.,terraform-state aws_dynamodb_table
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_s3bucket_backend.tf,55,sec_missing_encryption,Suggestion: check for a required attribute with name 'enabled'.,terraform-state aws_dynamodb_table
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_azure_resources.tf,124,sec_network_security_rules,-,source_address_prefix      = "*"
+repo/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_azure_resources.tf,183,sec_authentication,-,disable_password_authentication = false
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 1           | 2.79                       | 33.33                     |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 0           | 0.0                        | 0.0                       |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 0           | 0.0                        | 0.0                       |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 4           | 11.14                      | 33.33                     |
+|                      Key Management | 1           | 2.79                       | 33.33                     |
+|                             Logging | 1           | 2.79                       | 33.33                     |
+|                  Missing Encryption | 3           | 8.36                       | 66.67                     |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 3           | 8.36                       | 33.33                     |
+|              Network Security Rules | 1           | 2.79                       | 33.33                     |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 0           | 0.0                        | 0.0                       |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 14          | 39.019999999999996         | 100.0                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        3        |      359      |
++-----------------+---------------+

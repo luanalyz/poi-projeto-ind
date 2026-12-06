@@ -1,0 +1,301 @@
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   0%|          | 0/32 [00:00<?, ?it/s]Error: Unknown Error: repo/terraform/modules/gke/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+    errors += self.check_unitblock(ub, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   6%|▋         | 2/32 [00:00<00:02, 14.66it/s]Error: Unknown Error: repo/terraform/modules/gke/locals.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 645, in as_dict
+    "variables": [v.as_dict() for v in self.variables],
+                  ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in as_dict
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ~~~~~~~~~~~~~~~~~^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  12%|█▎        | 4/32 [00:00<00:02, 10.94it/s]Error: Terraform - Could not parse file: repo/terraform/modules/eks/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser_state.py", line 77, in feed_token
+    action, arg = states[state][token.type]
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'NAME'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 378, in parse_file
+    tree = hcl2.parse(f.read() + "\n")
+  File "/usr/local/lib/python3.14/site-packages/lark/lark.py", line 677, in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parser_frontends.py", line 131, in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 42, in parse
+    return self.parser.parse(lexer, start)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 88, in parse
+    return self.parse_from_state(parser_state)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 111, in parse_from_state
+    raise e
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser.py", line 102, in parse_from_state
+    state.feed_token(token)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/parsers/lalr_parser_state.py", line 80, in feed_token
+    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)
+lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'ami_id') at line 357, column 13.
+Expected one of: 
+	* RBRACE
+	* COMMA
+	* QMARK
+	* NL_OR_COMMENT
+	* BINARY_OP
+
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  19%|█▉        | 6/32 [00:00<00:02, 11.43it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  25%|██▌       | 8/32 [00:02<00:09,  2.49it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  28%|██▊       | 9/32 [00:02<00:08,  2.73it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  34%|███▍      | 11/32 [00:03<00:07,  2.95it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  38%|███▊      | 12/32 [00:03<00:05,  3.42it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  41%|████      | 13/32 [00:03<00:04,  3.95it/s]Error: Unknown Error: repo/terraform/modules/aks/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+    errors += self.check_unitblock(ub, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  47%|████▋     | 15/32 [00:03<00:03,  4.72it/s]Error: Unknown Error: repo/terraform/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+    errors += self.check_unitblock(ub, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  53%|█████▎    | 17/32 [00:04<00:03,  4.91it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  56%|█████▋    | 18/32 [00:04<00:02,  5.13it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  62%|██████▎   | 20/32 [00:04<00:01,  6.81it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  66%|██████▌   | 21/32 [00:04<00:01,  6.72it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  69%|██████▉   | 22/32 [00:04<00:01,  7.22it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  72%|███████▏  | 23/32 [00:04<00:01,  7.03it/s]Error: Terraform - Could not parse file: repo/terraform/modules/eks/deploy.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 161, in transform
+...
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  78%|███████▊  | 25/32 [00:04<00:00,  9.06it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  84%|████████▍ | 27/32 [00:05<00:00,  5.91it/s]Error: Unknown Error: repo/terraform/modules/k8s/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/local/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+    errors += self.check_unitblock(ub, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  91%|█████████ | 29/32 [00:05<00:00,  4.91it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  94%|█████████▍| 30/32 [00:06<00:00,  4.50it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  97%|█████████▋| 31/32 [00:07<00:00,  1.83it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 32/32 [00:08<00:00,  2.18it/s]ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 32/32 [00:08<00:00,  3.94it/s]

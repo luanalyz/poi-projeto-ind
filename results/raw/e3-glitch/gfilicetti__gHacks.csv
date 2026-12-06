@@ -1,0 +1,53 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/hacks/realtime-analytics/artifacts/main.tf,4,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),datastream_user = "datastream"
+repo/hacks/realtime-analytics/artifacts/main.tf,35,sec_permission_iam_policies,-,role    = "roles/editor"
+repo/hacks/realtime-analytics/artifacts/main.tf,48,sec_logging,Suggestion: check for a required attribute with name 'log_config'.,subnet google_compute_subnetwork
+repo/hacks/realtime-analytics/artifacts/main.tf,55,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,allow_internal google_compute_firewall
+repo/hacks/realtime-analytics/artifacts/main.tf,72,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,allow_iap google_compute_firewall
+repo/hacks/realtime-analytics/artifacts/main.tf,95,sec_access_control,Suggestion: check for a required attribute with name 'service_account.email' with value in [None].,oracle_vm google_compute_instance
+repo/hacks/realtime-analytics/artifacts/main.tf,95,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_self_link'.,oracle_vm google_compute_instance
+repo/hacks/realtime-analytics/artifacts/main.tf,95,sec_key_management,Suggestion: check for a required attribute with name 'block-project-ssh-keys'.,oracle_vm google_compute_instance
+repo/hacks/realtime-analytics/artifacts/main.tf,113,sec_public_ip,-,access_config
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 1           | 3.13                       | 11.11                     |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 2           | 6.27                       | 11.11                     |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 1           | 3.13                       | 11.11                     |
+|             Insecure Access Control | 1           | 3.13                       | 11.11                     |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 0           | 0.0                        | 0.0                       |
+|                      Key Management | 2           | 6.27                       | 11.11                     |
+|                             Logging | 1           | 3.13                       | 11.11                     |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 0           | 0.0                        | 0.0                       |
+|              Network Security Rules | 0           | 0.0                        | 0.0                       |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 1           | 3.13                       | 11.11                     |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 0           | 0.0                        | 0.0                       |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 9           | 28.189999999999998         | 11.11                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        9        |      319      |
++-----------------+---------------+

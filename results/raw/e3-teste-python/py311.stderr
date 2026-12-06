@@ -1,0 +1,3407 @@
+Error: Terraform - Could not parse file: repo/diavbolo__realtime-costs/modules/terraform-null-label/outputs.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Terraform - Could not parse file: repo/diavbolo__realtime-costs/modules/terraform-null-label/examples/autoscalinggroup/context.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Terraform - Could not parse file: repo/PaloAltoNetworks__terraform-google-vmseries-modules/modules/vpc/outputs.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser_state.py", line 77, in feed_token
+    action, arg = states[state][token.type]
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'NL_OR_COMMENT'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 378, in parse_file
+    tree = hcl2.parse(f.read() + "\n")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/lark.py", line 677, in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parser_frontends.py", line 131, in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 42, in parse
+    return self.parser.parse(lexer, start)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 88, in parse
+    return self.parse_from_state(parser_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 111, in parse_from_state
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 102, in parse_from_state
+    state.feed_token(token)
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser_state.py", line 80, in feed_token
+    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)
+lark.exceptions.UnexpectedToken: Unexpected token Token('NL_OR_COMMENT', '\n    ') at line 2, column 46.
+Expected one of: 
+	* BINARY_OP
+	* FOR_OBJECT_ARROW
+	* QMARK
+
+
+===================================================
+Error: Terraform - Could not parse file: repo/nimbix__jarvice-helm/terraform/modules/eks/deploy.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Terraform - Could not parse file: repo/diavbolo__realtime-costs/modules/terraform-null-label/main.tf
+==================== Traceback ====================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:   0%|          | 0/79 [00:00<?, ?it/s]Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/ctfd/dns.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser_state.py", line 77, in feed_token
+    action, arg = states[state][token.type]
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'NAME'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 378, in parse_file
+    tree = hcl2.parse(f.read() + "\n")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/lark.py", line 677, in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parser_frontends.py", line 131, in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 42, in parse
+    return self.parser.parse(lexer, start)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 88, in parse
+    return self.parse_from_state(parser_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 111, in parse_from_state
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 102, in parse_from_state
+    state.feed_token(token)
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser_state.py", line 80, in feed_token
+    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)
+lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'namespace') at line 49, column 5.
+Expected one of: 
+	* BINARY_OP
+	* QMARK
+	* NL_OR_COMMENT
+	* COMMA
+	* RBRACE
+
+
+===================================================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/gcp/web/dns.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/gcp/pwn_root/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/HoussemDellai__terraform-course/100_kubernetes_provider/kubernetes_service.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 453, in __as_dict_statement
+    return stat.as_dict()
+           ^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/azure/web_mongo/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  10%|█         | 8/79 [00:00<00:00, 77.53it/s]Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/redis/outputs.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/nimbix__jarvice-helm/terraform/modules/aks/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+Error: Unknown Error: repo/kvietmeier__Terraform/azure/AKS/aks-billrun/aksbillrun-outputs.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/nimbix__jarvice-helm/terraform/modules/gke/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/challs_web_db.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/azure/web/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/azure/web_raw/main.tf
+==================== Traceback ====================
+Error: Terraform - Could not parse file: repo/ita-social-projects__OoS-Backend/Terraform/GCP/k8s/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/azure/pwn/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/providers.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Terraform - Could not parse file: repo/diavbolo__realtime-costs/mysql.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  27%|██▋       | 21/79 [00:00<00:00, 104.45it/s]Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/challs_web.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/postgresql/outputs.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/azure/web_mongo/dns.tf
+==================== Traceback ====================
+Error: Terraform - Could not parse file: repo/usdigitalresponse__univaf/terraform/modules/task/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser_state.py", line 77, in feed_token
+    action, arg = states[state][token.type]
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'QMARK'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 378, in parse_file
+    tree = hcl2.parse(f.read() + "\n")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/lark.py", line 677, in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parser_frontends.py", line 131, in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 42, in parse
+    return self.parser.parse(lexer, start)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 88, in parse
+    return self.parse_from_state(parser_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 111, in parse_from_state
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 102, in parse_from_state
+    state.feed_token(token)
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser_state.py", line 80, in feed_token
+    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)
+lark.exceptions.UnexpectedToken: Unexpected token Token('QMARK', '?') at line 71, column 5.
+Expected one of: 
+	* RPAR
+
+
+===================================================
+Error: Unknown Error: repo/kvietmeier__Terraform/azure/AKS/aks-2/aks2-outputs.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Terraform - Could not parse file: repo/diavbolo__realtime-costs/modules/terraform-null-label/variables.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/azure/web_mongo/mongo.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Terraform - Could not parse file: repo/ita-social-projects__OoS-Backend/Terraform/GCP/k8s/issuers.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/gcp/web_mysql/dns.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/HoussemDellai__terraform-course/100_kubernetes_provider/providers.tf
+==================== Traceback ====================
+Error: Terraform - Could not parse file: repo/PaloAltoNetworks__terraform-google-vmseries-modules/examples/autoscale/variables.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/azure/web/dns.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  41%|████      | 32/79 [00:00<00:00, 99.59it/s] Error: Unknown Error: repo/HoussemDellai__terraform-course/100_kubernetes_provider/kubernetes_pod.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 453, in __as_dict_statement
+    return stat.as_dict()
+           ^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Terraform - Could not parse file: repo/diavbolo__realtime-costs/modules/terraform-aws-backup/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser_state.py", line 77, in feed_token
+    action, arg = states[state][token.type]
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'NAME'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 378, in parse_file
+    tree = hcl2.parse(f.read() + "\n")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/lark.py", line 677, in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parser_frontends.py", line 131, in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 42, in parse
+    return self.parser.parse(lexer, start)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 88, in parse
+    return self.parse_from_state(parser_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 111, in parse_from_state
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 102, in parse_from_state
+    state.feed_token(token)
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser_state.py", line 80, in feed_token
+    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)
+lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'schedule') at line 79, column 7.
+Expected one of: 
+	* BINARY_OP
+	* QMARK
+	* NL_OR_COMMENT
+	* COMMA
+	* RBRACE
+
+
+===================================================
+Error: Terraform - Could not parse file: repo/ita-social-projects__OoS-Backend/Terraform/GCP/k8s/csi.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/HoussemDellai__terraform-course/08_aks_app_gateway/output.tf
+==================== Traceback ====================
+Error: Terraform - Could not parse file: repo/PaloAltoNetworks__terraform-google-vmseries-modules/modules/lb_external/variables.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/ctfd/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/boxboat__speedboat-terragrunt/terraform/templates/azure_kubernetes_cluster/main.tf
+==================== Traceback ====================
+Error: Terraform - Could not parse file: repo/PaloAltoNetworks__terraform-google-vmseries-modules/modules/panorama/variables.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                     ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 577, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 577, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/nimbix__jarvice-helm/terraform/modules/k8s/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  53%|█████▎    | 42/79 [00:00<00:00, 73.10it/s]Error: Unknown Error: repo/raedrizk__ansible-terraform-demos/collections/ansible_collections/rsoliman/terraform_demos/roles/terraform_manage_resources/files/provision_gcp_resources.tf
+==================== Traceback ====================
+Error: Terraform - Could not parse file: repo/PaloAltoNetworks__terraform-google-vmseries-modules/modules/bootstrap/variables.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/kvietmeier__Terraform/azure/CoreInfra/azure_ad/add_users.main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 645, in as_dict
+    "variables": [v.as_dict() for v in self.variables],
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 645, in <listcomp>
+    "variables": [v.as_dict() for v in self.variables],
+                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/gcp/web_mysql/mysql.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Terraform - Could not parse file: repo/diavbolo__realtime-costs/modules/terraform-null-label/exports/context.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/tetrateio__tetrate-service-bridge-sandbox/modules/azure/k8s/outputs.tf
+==================== Traceback ====================
+Error: Terraform - Could not parse file: repo/PaloAltoNetworks__terraform-google-vmseries-modules/modules/vpc/variables.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Terraform - Could not parse file: repo/diavbolo__realtime-costs/modules/terraform-null-label/examples/complete/context.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/kvietmeier__Terraform/azure/AKS/aks-deploy/aksdeploy-provider.tf
+==================== Traceback ====================
+Error: Terraform - Could not parse file: repo/primait__nuvola/assets/demos/demo1/ec2/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  65%|██████▍   | 51/79 [00:00<00:00, 71.20it/s]Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/PaloAltoNetworks__terraform-google-vmseries-modules/examples/lb_http_ext_global/versions.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/gcp/pwn_mem/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/HoussemDellai__terraform-course/20_tf_features/main.tf
+==================== Traceback ====================
+Error: Terraform - Could not parse file: repo/ita-social-projects__OoS-Backend/Terraform/GCP/k8s/elastic.tf
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 499, in as_dict
+    **super().as_dict(),
+      ^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 466, in as_dict
+    "statements": [
+                  ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 467, in <listcomp>
+    Block.__as_dict_statement(s) for s in self.statements  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 453, in __as_dict_statement
+    return stat.as_dict()
+           ^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+==================== Traceback ====================
+===================================================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/postgresql/azure_storage.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 453, in __as_dict_statement
+    return stat.as_dict()
+           ^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/HoussemDellai__terraform-course/110_helm_provider/providers.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/gcp/web/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  75%|███████▍  | 59/79 [00:00<00:00, 70.14it/s]Error: Unknown Error: repo/diavbolo__realtime-costs/provider.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/redis/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Terraform - Could not parse file: repo/PaloAltoNetworks__terraform-google-vmseries-modules/modules/vmseries/variables.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/PaloAltoNetworks__terraform-google-vmseries-modules/modules/vmseries/versions.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+Error: Terraform - Could not parse file: repo/PaloAltoNetworks__terraform-google-vmseries-modules/modules/autoscale/variables.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/kvietmeier__Terraform/azure/AKS/aks-1/aks1-outputs.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/gcp/pwn/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/challs_pwn.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  85%|████████▍ | 67/79 [00:00<00:00, 56.95it/s]Error: Unknown Error: repo/HoussemDellai__terraform-course/08_aks_acr/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                     ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 577, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 577, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Terraform - Could not parse file: repo/nimbix__jarvice-helm/terraform/modules/eks/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser_state.py", line 77, in feed_token
+    action, arg = states[state][token.type]
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'NAME'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 378, in parse_file
+    tree = hcl2.parse(f.read() + "\n")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/lark.py", line 677, in parse
+    return self.parser.parse(text, start=start, on_error=on_error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parser_frontends.py", line 131, in parse
+    return self.parser.parse(stream, chosen_start, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 42, in parse
+    return self.parser.parse(lexer, start)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 88, in parse
+    return self.parse_from_state(parser_state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 111, in parse_from_state
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser.py", line 102, in parse_from_state
+    state.feed_token(token)
+  File "/usr/local/lib/python3.11/site-packages/lark/parsers/lalr_parser_state.py", line 80, in feed_token
+    raise UnexpectedToken(token, expected, state=self, interactive_parser=None)
+lark.exceptions.UnexpectedToken: Unexpected token Token('NAME', 'ami_id') at line 357, column 13.
+Expected one of: 
+	* BINARY_OP
+	* QMARK
+	* NL_OR_COMMENT
+	* COMMA
+	* RBRACE
+
+
+===================================================
+Error: Terraform - Could not parse file: repo/googlecloudrobotics__core/src/bootstrap/cloud/terraform/input.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 122, in _call_userfunc
+    return f.visit_wrapper(f, tree.data, children, tree.meta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 508, in _vargs_meta
+    return f(meta, children)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 482, in __call__
+    return self.base_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 215, in expr_term
+    if args[0].type == "STRING_LIT":
+       ^^^^^^^^^^^^
+AttributeError: 'Tree' object has no attribute 'type'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/parsers/terraform.py", line 382, in parse_file
+    elements = transformer.transform(tree)
+...
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 156, in _transform_tree
+    children = list(self._transform_children(tree.children))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 146, in _transform_children
+    res = self._transform_tree(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 157, in _transform_tree
+    return self._call_userfunc(tree, children)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/lark/visitors.py", line 128, in _call_userfunc
+    raise VisitError(tree.data, tree, e)
+lark.exceptions.VisitError: Error trying to process rule "expr_term":
+
+'Tree' object has no attribute 'type'
+
+===================================================
+Error: Unknown Error: repo/HoussemDellai__terraform-course/100_kubernetes_provider/kubernetes_deployment.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 453, in __as_dict_statement
+    return stat.as_dict()
+           ^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/nimbix__jarvice-helm/terraform/modules/gke/locals.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 645, in <listcomp>
+    "variables": [v.as_dict() for v in self.variables],
+                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 186, in as_dict
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/gcp/web_raw/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/HoussemDellai__terraform-course/43_terratest_aks/output.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in as_dict
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']:  94%|█████████▎| 74/79 [00:01<00:00, 56.51it/s]Error: Unknown Error: repo/GoogleCloudPlatform__cloud-sql-proxy-operator/infra/resources/private_gke_cluster.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 453, in __as_dict_statement
+    return stat.as_dict()
+           ^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/Pwd9000-ML__Azure-Terraform-Deployments/04_App_Acr/acr.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                     ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 577, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 577, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/nimbix__jarvice-helm/terraform/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 57, in __parse_and_check
+    errors.update(analysis.check(inter))
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 275, in check
+    return self.check_unitblock(code, code.path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+...
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 333, in check_unitblock
+    errors += self.check_unitblock(ub, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 278, in check_unitblock
+    errors = super().check_unitblock(u, file)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/rules.py", line 335, in check_unitblock
+    errors += self.check_attribute(a, file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 264, in check_attribute
+    return self.__check_keyvalue(a, file)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/analysis/security/visitor.py", line 255, in __check_keyvalue
+    c.name = c.name.strip().lower()
+             ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/postgresql/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+    "value": [
+             ^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 187, in <listcomp>
+    {"key": k.as_dict(), "value": v.as_dict()}
+                                  ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 3 more times]
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+Error: Unknown Error: repo/DragonSecSI__DCTF-2022/infra/modules/challs/gcp/web_mysql/main.tf
+==================== Traceback ====================
+Traceback (most recent call last):
+  File "/usr/src/glitch/glitch/__main__.py", line 335, in lint
+    new_errors = future.result()
+                 ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/__main__.py", line 59, in __parse_and_check
+    inputRego = json.dumps(inter.as_dict(), indent=2)
+                           ^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in as_dict
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 646, in <listcomp>
+    "atomic_units": [a.as_dict() for a in self.atomic_units],
+...
+  File "/usr/src/glitch/glitch/repr/inter.py", line 647, in <listcomp>
+    "unit_blocks": [u.as_dict() for u in self.unit_blocks],
+                    ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in as_dict
+    "attributes": [a.as_dict() for a in self.attributes],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 648, in <listcomp>
+    "attributes": [a.as_dict() for a in self.attributes],
+                   ^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 538, in as_dict
+    "value": self.value.as_dict(),
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 317, in as_dict
+    "left": self.left.as_dict(),
+            ^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/glitch/glitch/repr/inter.py", line 318, in as_dict
+    "right": self.right.as_dict(),
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Token' object has no attribute 'as_dict'
+
+===================================================
+ANALYZING ALL FILES WITH EXTENSIONS ['tf']: 100%|██████████| 79/79 [00:01<00:00, 66.19it/s]

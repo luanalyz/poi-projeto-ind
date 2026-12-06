@@ -1,0 +1,84 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/Terraform/GCP/iam/group.tf,1,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO: maybe change to roles/cloudbuild.builds.editor
+repo/Terraform/GCP/sql/db.tf,15,sec_access_control,Suggestion: check for a required flag 'cross db ownership chaining'.,storage google_sql_database_instance
+repo/Terraform/GCP/sql/db.tf,15,sec_authentication,Suggestion: check for a required flag 'contained database authentication'.,storage google_sql_database_instance
+repo/Terraform/GCP/sql/db.tf,15,sec_logging,Suggestion: check for a required flag 'log_temp_files'.,storage google_sql_database_instance
+repo/Terraform/GCP/sql/db.tf,15,sec_logging,Suggestion: check for a required flag 'log_connections'.,storage google_sql_database_instance
+repo/Terraform/GCP/sql/db.tf,15,sec_logging,Suggestion: check for a required flag 'log_lock_waits'.,storage google_sql_database_instance
+repo/Terraform/GCP/sql/db.tf,15,sec_logging,Suggestion: check for a required flag 'log_disconnections'.,storage google_sql_database_instance
+repo/Terraform/GCP/sql/db.tf,15,sec_logging,Suggestion: check for a required flag 'log_checkpoints'.,storage google_sql_database_instance
+repo/Terraform/GCP/sql/db.tf,15,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'require_ssl'.,storage google_sql_database_instance
+repo/Terraform/GCP/iam/gke.tf,24,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO: Check if needed for GCP CCM
+repo/Terraform/GCP/iam/gke.tf,29,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO: Check if needed for GCP CCM
+repo/Terraform/GCP/iam/gke.tf,44,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO: Check if needed for GCP CCM
+repo/Terraform/Azure/storage/main.tf,1,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,images azurerm_storage_account
+repo/Terraform/Azure/storage/main.tf,1,sec_logging,Suggestion: check for a required resource 'azurerm_log_analytics_storage_insights' associated to an 'azurerm_storage_account' resource.,images azurerm_storage_account
+repo/Terraform/Azure/storage/main.tf,1,sec_logging,Suggestion: check for a required attribute with name 'delete'.,images azurerm_storage_account
+repo/Terraform/Azure/storage/main.tf,1,sec_logging,Suggestion: check for a required attribute with name 'write'.,images azurerm_storage_account
+repo/Terraform/Azure/storage/main.tf,1,sec_logging,Suggestion: check for a required attribute with name 'read'.,images azurerm_storage_account
+repo/Terraform/Azure/storage/main.tf,1,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,images azurerm_storage_account
+repo/Terraform/Azure/storage/main.tf,23,sec_access_control,Suggestion: check for a required attribute with name 'container_access_type' with value in ['private'].,container_access_type = "blob"
+repo/Terraform/GCP/main.tf,221,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO: Move to variables
+repo/Terraform/GCP/k8s/secrets.tf,32,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),username: "elastic"
+repo/Terraform/GCP/cluster/nodes/main.tf,34,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),enable-oslogin: "TRUE"
+repo/Terraform/GCP/storage/logs.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'default_kms_key_name'.,logs google_storage_bucket
+repo/Terraform/GCP/extralb/cr_lb.tf,9,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# TODO: this works if services were already deployed by CD in the build module :(
+repo/Terraform/GCP/cluster/firewall.tf,1,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,health google_compute_firewall
+repo/Terraform/GCP/cluster/firewall.tf,17,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,ccm-lb-health google_compute_firewall
+repo/Terraform/GCP/cluster/firewall.tf,33,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,iap_ssh google_compute_firewall
+repo/Terraform/GCP/cluster/firewall.tf,49,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'source_ranges[0]'.,admin google_compute_firewall
+repo/Terraform/GCP/cluster/firewall.tf,49,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'destination_ranges[0]'.,admin google_compute_firewall
+repo/Terraform/GCP/iam/devops.tf,38,sec_permission_iam_policies,-,member   = "user:${each.value.devops}"
+repo/Terraform/GCP/k8s/variables.tf,86,sec_https,Use of HTTP without TLS - The developers should always favor the usage of HTTPS. (CWE-319),default = "http://elasticsearch-master.default.svc.cluster.local:9200"
+repo/Terraform/GCP/storage/main.tf,1,sec_key_management,Suggestion: check for a required attribute with name 'default_kms_key_name'.,images google_storage_bucket
+repo/Terraform/GCP/ops/main.tf,4,sec_hard_user,Hard-coded user - Developers should not reveal sensitive information in the source code. (CWE-798),enable-oslogin: "TRUE"
+repo/Terraform/Azure/asql/main.tf,18,sec_logging,Suggestion: check for a required resource 'azurerm_mssql_database_extended_auditing_policy' associated to an 'azurerm_mssql_database' resource.,db azurerm_mssql_database
+repo/Terraform/Azure/asql/main.tf,36,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),start_ip_address    = "0.0.0.0"
+repo/Terraform/Azure/asql/main.tf,37,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),end_ip_address      = "0.0.0.0"
+repo/Terraform/GCP/iam/bucket.tf,4,sec_access_control,-,member = "allUsers"
+repo/Terraform/Azure/webapp/main.tf,1,sec_authentication,Suggestion: check for a required attribute with name 'auth_settings.enabled'.,dev azurerm_app_service
+repo/Terraform/Azure/webapp/main.tf,1,sec_https,Suggestion: check for a required attribute with name 'https_only'.,dev azurerm_app_service
+repo/Terraform/Azure/webapp/main.tf,1,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'client_cert_enabled'.,dev azurerm_app_service
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 2           | 0.64                       | 2.47                      |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 5           | 1.59                       | 1.23                      |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 3           | 0.96                       | 3.7                       |
+|             Insecure Access Control | 3           | 0.96                       | 3.7                       |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 2           | 0.64                       | 1.23                      |
+|                      Key Management | 3           | 0.96                       | 3.7                       |
+|                             Logging | 10          | 3.19                       | 3.7                       |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 0           | 0.0                        | 0.0                       |
+|              Network Security Rules | 1           | 0.32                       | 1.23                      |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 1           | 0.32                       | 1.23                      |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 2           | 0.64                       | 2.47                      |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 6           | 1.91                       | 4.94                      |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 2           | 0.64                       | 2.47                      |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 40          | 12.769999999999998         | 20.99                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        81       |      3138     |
++-----------------+---------------+

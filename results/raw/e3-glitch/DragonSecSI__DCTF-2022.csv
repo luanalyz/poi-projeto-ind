@@ -1,0 +1,72 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/infra/azure.tf,6,sec_access_control,Suggestion: check for a required attribute with name 'api_server_access_profile.authorized_ip_ranges' with value in ['non_empty_list'].,k8s azurerm_kubernetes_cluster
+repo/infra/azure.tf,6,sec_logging,Suggestion: check for a required attribute with name 'log_analytics_workspace_id'.,k8s azurerm_kubernetes_cluster
+repo/infra/azure.tf,6,sec_network_security_rules,Suggestion: check for a required attribute with name 'network_policy'.,k8s azurerm_kubernetes_cluster
+repo/infra/modules/challs/gcp/web_mysql/network.tf,50,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr = "0.0.0.0/0"
+repo/infra/modules/challs/gcp/web_mysql/network.tf,51,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),except = [
+repo/infra/modules/challs/azure/pwn/network.tf,17,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr = "0.0.0.0/0"
+repo/infra/modules/challs/azure/pwn/network.tf,18,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),except = [
+repo/infra/modules/challs/azure/web/network.tf,17,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr = "0.0.0.0/0"
+repo/infra/modules/challs/azure/web/network.tf,18,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),except = [
+repo/infra/modules/challs/azure/web_mongo/network.tf,48,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr = "0.0.0.0/0"
+repo/infra/modules/challs/azure/web_mongo/network.tf,49,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),except = [
+repo/infra/modules/challs/gcp/pwn_mem/network.tf,17,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr = "0.0.0.0/0"
+repo/infra/modules/challs/gcp/pwn_mem/network.tf,18,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),except = [
+repo/infra/gcp.tf,8,sec_access_control,Suggestion: check for a required attribute with name 'private_cluster_config.enable_private_nodes' with value in ['true'].,dctf google_container_cluster
+repo/infra/gcp.tf,8,sec_firewall_misconfig,Suggestion: check for a required attribute with name 'cidr_blocks'.,dctf google_container_cluster
+repo/infra/gcp.tf,8,sec_naming,Suggestion: check for a required attribute with name 'resource_labels'.,dctf google_container_cluster
+repo/infra/gcp.tf,8,sec_network_security_rules,Suggestion: check for a required attribute with name 'ip_allocation_policy'.,dctf google_container_cluster
+repo/infra/gcp.tf,8,sec_network_security_rules,Suggestion: check for a required attribute with name 'enabled'.,dctf google_container_cluster
+repo/infra/modules/challs/gcp/web_raw/network.tf,17,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr = "0.0.0.0/0"
+repo/infra/modules/challs/gcp/web_raw/network.tf,18,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),except = [
+repo/infra/modules/challs/gcp/web/network.tf,17,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr = "0.0.0.0/0"
+repo/infra/modules/challs/gcp/web/network.tf,18,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),except = [
+repo/infra/modules/challs/gcp/pwn_root/network.tf,17,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr = "0.0.0.0/0"
+repo/infra/modules/challs/gcp/pwn_root/network.tf,18,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),except = [
+repo/infra/modules/challs/azure/web_raw/network.tf,17,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr = "0.0.0.0/0"
+repo/infra/modules/challs/azure/web_raw/network.tf,18,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),except = [
+repo/infra/modules/challs/gcp/pwn/network.tf,17,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr = "0.0.0.0/0"
+repo/infra/modules/challs/gcp/pwn/network.tf,18,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),except = [
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 1           | 0.55                       | 1.69                      |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 2           | 1.1                        | 3.39                      |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 20          | 11.03                      | 16.95                     |
+|                      Key Management | 0           | 0.0                        | 0.0                       |
+|                             Logging | 1           | 0.55                       | 1.69                      |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 1           | 0.55                       | 1.69                      |
+|              Network Security Rules | 3           | 1.65                       | 3.39                      |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 0           | 0.0                        | 0.0                       |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 28          | 15.430000000000001         | 20.34                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        59       |      1813     |
++-----------------+---------------+

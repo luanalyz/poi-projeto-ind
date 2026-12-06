@@ -1,0 +1,101 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/azure/AKS/aks-2/aks2-network.tf,35,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# for_each = { for subnet in var.subnets : subnet.name => subnet.address_prefixes }
+repo/azure/VMs/vmtesting/vmtesting.main.tf,5,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),/*
+repo/azure/VMs/vmtesting/vmtesting.main.tf,102,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/vmtesting/vmtesting.main.tf,102,sec_logging,Suggestion: check for a required attribute with name 'delete'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/vmtesting/vmtesting.main.tf,102,sec_logging,Suggestion: check for a required attribute with name 'read'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/vmtesting/vmtesting.main.tf,102,sec_logging,Suggestion: check for a required attribute with name 'write'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/vmtesting/vmtesting.main.tf,102,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/linuxvm/linuxvm.main.tf,14,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),/*
+repo/azure/VMs/linuxvm/linuxvm.main.tf,82,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/linuxvm/linuxvm.main.tf,82,sec_logging,Suggestion: check for a required attribute with name 'write'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/linuxvm/linuxvm.main.tf,82,sec_logging,Suggestion: check for a required attribute with name 'delete'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/linuxvm/linuxvm.main.tf,82,sec_logging,Suggestion: check for a required attribute with name 'read'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/linuxvm/linuxvm.main.tf,82,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/linuxvm/linuxvm.main.tf,141,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# Enable/Disable hyperthreading (requires support ticket to enable feature)
+repo/azure/VMs/linuxvm/linuxvm.main.tf,183,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),/* https://github.com/hashicorp/terraform-provider-aws/issues/10977
+repo/azure/AKS/aks-2/aks2-storage.tf,32,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,storage_acct azurerm_storage_account
+repo/azure/AKS/aks-2/aks2-storage.tf,32,sec_logging,Suggestion: check for a required attribute with name 'write'.,storage_acct azurerm_storage_account
+repo/azure/AKS/aks-2/aks2-storage.tf,32,sec_logging,Suggestion: check for a required attribute with name 'read'.,storage_acct azurerm_storage_account
+repo/azure/AKS/aks-2/aks2-storage.tf,32,sec_logging,Suggestion: check for a required attribute with name 'delete'.,storage_acct azurerm_storage_account
+repo/azure/AKS/aks-2/aks2-storage.tf,32,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,storage_acct azurerm_storage_account
+repo/azure/AKS/aks-2/aks2-storage.tf,34,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# In later references to the Storage Accounts you use the "name" of the key in the lookup
+repo/azure/AKS/aks-2/aks2-storage.tf,62,sec_logging,Suggestion: 'azurerm_storage_container' resource has to be associated to an 'azurerm_storage_account' resource in order to enable logging.,blobcontainer azurerm_storage_container
+repo/azure/AKS/aks-2/aks2-storage.tf,65,sec_access_control,Suggestion: check for a required attribute with name 'container_access_type' with value in ['private'].,container_access_type = "blob"
+repo/azure/CoreInfra/vnets/hub_spoke_peer.tf,97,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),###--- Output the values for debugging
+repo/azure/VMs/multivm/multivm.network.tf,45,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),#--- Note - I am using "${var.vm_prefix}-${format("%02d", count.index)}" throughout
+repo/azure/testing/storage/main_storage.tf,48,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,storage_acct azurerm_storage_account
+repo/azure/testing/storage/main_storage.tf,48,sec_logging,Suggestion: check for a required attribute with name 'write'.,storage_acct azurerm_storage_account
+repo/azure/testing/storage/main_storage.tf,48,sec_logging,Suggestion: check for a required attribute with name 'read'.,storage_acct azurerm_storage_account
+repo/azure/testing/storage/main_storage.tf,48,sec_logging,Suggestion: check for a required attribute with name 'delete'.,storage_acct azurerm_storage_account
+repo/azure/testing/storage/main_storage.tf,48,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,storage_acct azurerm_storage_account
+repo/azure/testing/storage/main_storage.tf,50,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# In later references to the Storage Accounts you use the "name" of the key in the lookup
+repo/azure/testing/storage/main_storage.tf,78,sec_logging,Suggestion: 'azurerm_storage_container' resource has to be associated to an 'azurerm_storage_account' resource in order to enable logging.,blobcontainer azurerm_storage_container
+repo/azure/testing/storage/main_storage.tf,81,sec_access_control,Suggestion: check for a required attribute with name 'container_access_type' with value in ['private'].,container_access_type = "blob"
+repo/azure/AKS/aks-billrun/aksbillrun-network.tf,35,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# for_each = { for subnet in var.subnets : subnet.name => subnet.address_prefixes }
+repo/azure/VMs/winvm/main.windows_vm.tf,198,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/winvm/main.windows_vm.tf,198,sec_logging,Suggestion: check for a required attribute with name 'delete'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/winvm/main.windows_vm.tf,198,sec_logging,Suggestion: check for a required attribute with name 'write'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/winvm/main.windows_vm.tf,198,sec_logging,Suggestion: check for a required attribute with name 'read'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/winvm/main.windows_vm.tf,198,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,diagstorageaccount azurerm_storage_account
+repo/azure/AKS/aks-deploy/aksdeploy-helm.tf,14,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),/*
+repo/azure/VMs/vmtesting/vmtesting.network.tf,45,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),#--- Note - I am using "${var.vm_prefix}-${format("%02d", count.index)}" throughout
+repo/azure/AKS/aks-1/aks1-main.tf,105,sec_access_control,Suggestion: check for a required attribute with name 'api_server_access_profile.authorized_ip_ranges' with value in ['non_empty_list'].,k8s azurerm_kubernetes_cluster
+repo/azure/AKS/aks-1/aks1-main.tf,105,sec_network_security_rules,Suggestion: check for a required attribute with name 'network_policy'.,k8s azurerm_kubernetes_cluster
+repo/azure/CoreInfra/aadds/aadds.main.tf,7,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),#  https://github.com/hashicorp/terraform-provider-azuread/issues/657
+repo/azure/CoreInfra/aadds/aadds.main.tf,70,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),###    An AAD DS Instance needs a vnet and subnet that you later peer to.
+repo/azure/VMs/linuxvm/linuxvm.provider.tf,34,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# Go ahead and whack anything in the RG
+repo/azure/VMs/linuxvm/linuxvm.network.tf,13,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),/* Put Usage Documentation here
+repo/azure/VMs/linuxvm/linuxvm.network.tf,50,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# for_each = { for subnet in var.subnets : subnet.name => subnet.address_prefixes }
+repo/azure/VMs/multivm/multivm.main.tf,5,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),/*
+repo/azure/VMs/multivm/multivm.main.tf,102,sec_key_management,Suggestion: check for a required resource 'azurerm_storage_account_customer_managed_key' associated to an 'azurerm_storage_account' resource.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/multivm/multivm.main.tf,102,sec_logging,Suggestion: check for a required attribute with name 'delete'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/multivm/multivm.main.tf,102,sec_logging,Suggestion: check for a required attribute with name 'write'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/multivm/multivm.main.tf,102,sec_logging,Suggestion: check for a required attribute with name 'read'.,diagstorageaccount azurerm_storage_account
+repo/azure/VMs/multivm/multivm.main.tf,102,sec_network_security_rules,Suggestion: check for a required attribute with name 'default_action'.,diagstorageaccount azurerm_storage_account
+repo/azure/AKS/aks-billrun/aksbillrun-main.tf,110,sec_access_control,Suggestion: check for a required attribute with name 'api_server_access_profile.authorized_ip_ranges' with value in ['non_empty_list'].,k8s azurerm_kubernetes_cluster
+repo/azure/AKS/aks-2/aks2-main.tf,101,sec_access_control,Suggestion: check for a required attribute with name 'api_server_access_profile.authorized_ip_ranges' with value in ['non_empty_list'].,k8s azurerm_kubernetes_cluster
+repo/azure/AKS/aks-2/aks2-main.tf,101,sec_network_security_rules,Suggestion: check for a required attribute with name 'network_policy'.,k8s azurerm_kubernetes_cluster
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 0           | 0.0                        | 0.0                       |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 0           | 0.0                        | 0.0                       |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 5           | 0.95                       | 9.43                      |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 0           | 0.0                        | 0.0                       |
+|                      Key Management | 6           | 1.14                       | 11.32                     |
+|                             Logging | 20          | 3.8                        | 11.32                     |
+|                  Missing Encryption | 0           | 0.0                        | 0.0                       |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 0           | 0.0                        | 0.0                       |
+|              Network Security Rules | 8           | 1.52                       | 15.09                     |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 18          | 3.42                       | 26.42                     |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 0           | 0.0                        | 0.0                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 57          | 10.829999999999998         | 33.96                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        53       |      5261     |
++-----------------+---------------+

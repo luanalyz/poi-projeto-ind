@@ -1,0 +1,74 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/GoogleCloud/terraform/elastic_agent.tf,17,sec_access_control,Suggestion: check for a required attribute with name 'service_account.email' with value in [None].,vm_instance google_compute_instance
+repo/GoogleCloud/terraform/elastic_agent.tf,17,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_self_link'.,vm_instance google_compute_instance
+repo/GoogleCloud/terraform/elastic_agent.tf,17,sec_key_management,Suggestion: check for a required attribute with name 'block-project-ssh-keys'.,vm_instance google_compute_instance
+repo/GoogleCloud/terraform/elastic_agent.tf,34,sec_public_ip,-,access_config
+repo/AWS/terraform/elastic_agent.tf,17,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,elastic-agent aws_security_group
+repo/AWS/terraform/elastic_agent.tf,26,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks      = ["0.0.0.0/0"]
+repo/AWS/terraform/elastic_agent.tf,35,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks      = ["0.0.0.0/0"]
+repo/AWS/terraform/elastic_agent.tf,44,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks      = ["0.0.0.0/0"]
+repo/AWS/terraform/elastic_agent.tf,53,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks      = ["0.0.0.0/0"]
+repo/AWS/terraform/elastic_agent.tf,62,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks      = ["0.0.0.0/0"]
+repo/AWS/terraform/elastic_agent.tf,70,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks      = ["0.0.0.0/0"]
+repo/AWS/terraform/elastic_agent.tf,79,sec_missing_encryption,Suggestion: check for a required attribute with name 'encrypted'.,elastic-agent aws_instance
+repo/AWS/terraform/elastic_agent.tf,82,sec_public_ip,-,associate_public_ip_address = true
+repo/AWS/terraform/s3_bucket.tf,1,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,elastic_bucket aws_s3_bucket
+repo/AWS/terraform/s3_bucket.tf,1,sec_logging,Suggestion: check for a required attribute with name 'logging'.,elastic_bucket aws_s3_bucket
+repo/AWS/terraform/s3_bucket.tf,1,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,elastic_bucket aws_s3_bucket
+repo/AWS/terraform/s3_bucket.tf,1,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,elastic_bucket aws_s3_bucket
+repo/AWS/terraform/cloud_formation.tf,14,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),#     QSS3KeyPrefix = "saas-elastic-cloud/"
+repo/AWS/terraform/logs_s3.tf,12,sec_key_management,Suggestion: check for a required attribute with name 'kms_master_key_id'.,s3-events aws_sqs_queue
+repo/AWS/terraform/logs_s3.tf,15,sec_access_control,-,policy = <<POLICY
+repo/AWS/terraform/logs-cloudwatch.tf,20,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),#     "name_suffix": each.key,
+repo/AWS/terraform/logs_vpcflow.tf,68,sec_key_management,Suggestion: check for a required attribute with name 'kms_master_key_id'.,vpc-events aws_sqs_queue
+repo/AWS/terraform/logs_vpcflow.tf,71,sec_access_control,-,policy = <<POLICY
+repo/AWS/terraform/logs_cloudtrail.tf,3,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,management aws_cloudtrail
+repo/AWS/terraform/logs_cloudtrail.tf,3,sec_logging,Suggestion: check for a required attribute with name 'enable_log_file_validation'.,management aws_cloudtrail
+repo/AWS/terraform/logs_cloudtrail.tf,3,sec_logging,Suggestion: check for a required attribute with name 'cloud_watch_logs_group_arn'.,management aws_cloudtrail
+repo/AWS/terraform/logs_cloudtrail.tf,32,sec_key_management,Suggestion: check for a required attribute with name 'kms_master_key_id'.,cloudtrail-events aws_sqs_queue
+repo/AWS/terraform/logs_cloudtrail.tf,35,sec_access_control,-,policy = <<POLICY
+repo/AWS/terraform/logs_elb.tf,5,sec_key_management,Suggestion: check for a required attribute with name 'kms_master_key_id'.,elb-events aws_sqs_queue
+repo/AWS/terraform/logs_elb.tf,8,sec_access_control,-,policy = <<POLICY
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 2           | 1.21                       | 7.41                      |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 0           | 0.0                        | 0.0                       |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 6           | 3.62                       | 22.22                     |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 6           | 3.62                       | 3.7                       |
+|                      Key Management | 7           | 4.22                       | 18.52                     |
+|                             Logging | 3           | 1.81                       | 7.41                      |
+|                  Missing Encryption | 2           | 1.21                       | 7.41                      |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 1           | 0.6                        | 3.7                       |
+|              Network Security Rules | 0           | 0.0                        | 0.0                       |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 2           | 1.21                       | 7.41                      |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 0           | 0.0                        | 0.0                       |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 1           | 0.6                        | 3.7                       |
+|               Weak Crypto Algorithm | 0           | 0.0                        | 0.0                       |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 30          | 18.1                       | 33.33                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        27       |      1657     |
++-----------------+---------------+

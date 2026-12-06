@@ -1,0 +1,137 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/opensearch.tf,91,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,search_slow_logs aws_cloudwatch_log_group
+repo/opensearch.tf,91,sec_logging,Suggestion: check for a required attribute with name 'retention_in_days'.,search_slow_logs aws_cloudwatch_log_group
+repo/opensearch.tf,95,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,log_publishing_options aws_cloudwatch_log_group
+repo/opensearch.tf,95,sec_logging,Suggestion: check for a required attribute with name 'retention_in_days'.,log_publishing_options aws_cloudwatch_log_group
+repo/opensearch.tf,109,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,es_creds aws_secretsmanager_secret
+repo/modules/terraform-aws-codecommit-cicd/main.tf,24,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,build_artifact_bucket aws_s3_bucket
+repo/modules/terraform-aws-codecommit-cicd/main.tf,24,sec_logging,Suggestion: check for a required attribute with name 'logging'.,build_artifact_bucket aws_s3_bucket
+repo/modules/terraform-aws-codecommit-cicd/main.tf,24,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,build_artifact_bucket aws_s3_bucket
+repo/modules/terraform-aws-codecommit-cicd/main.tf,24,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,build_artifact_bucket aws_s3_bucket
+repo/modules/terraform-aws-codecommit-cicd/main.tf,65,sec_key_management,Suggestion: check for a required attribute with name 'enable_key_rotation'.,artifact_encryption_key aws_kms_key
+repo/modules/terraform-null-label/examples/autoscalinggroup/main.tf,14,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# terraform-null-label example used here: Set template name prefix
+repo/modules/terraform-null-label/examples/autoscalinggroup/main.tf,47,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# terraform-null-label example used here: Set ASG name prefix
+repo/modules/terraform-null-label/examples/complete/compatibility.tf,9,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# then the delimiter would be removed from the attributes portion of the id. This was not a problem
+repo/modules/terraform-null-label/examples/complete/compatibility.tf,101,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# Need to add "+" to the regex in v0.22.1 due to a known issue:
+repo/modules/terraform-null-label/examples/complete/compatibility.tf,104,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# This was fixed in v0.24.1
+repo/modules/terraform-null-label/examples/complete/compatibility.tf,149,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# Known issue, additional_tag_map not taken from context
+repo/modules/terraform-null-label/examples/complete/compatibility.tf,159,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# Known issue, additional_tag_map not taken from context
+repo/data.tf,5,sec_https,Use of HTTP without TLS - The developers should always favor the usage of HTTPS. (CWE-319),url = "http://ipv4.icanhazip.com"
+repo/variables.tf,2,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# This is the main variable name and used as a prefix for all assets (see locals.tf)
+repo/kinesis.tf,25,sec_sensitive_iam_action,-,actions = [
+repo/kinesis.tf,42,sec_sensitive_iam_action,-,actions = [
+repo/kinesis.tf,63,sec_sensitive_iam_action,-,actions = [
+repo/kinesis.tf,87,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,kinesis aws_kinesis_stream
+repo/kinesis.tf,90,sec_missing_encryption,-,encryption_type           = "NONE"
+repo/kinesis.tf,100,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,kinesis_enriched aws_kinesis_stream
+repo/kinesis.tf,103,sec_missing_encryption,-,encryption_type           = "NONE"
+repo/kinesis.tf,364,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),md5: md5(local_file.kinesis_firehose.content)
+repo/kinesis.tf,473,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),md5: md5(local_file.kinesis_studio.content)
+repo/kinesis.tf,606,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,kinesis_studio aws_cloudwatch_log_group
+repo/kinesis.tf,606,sec_logging,Suggestion: check for a required attribute with name 'retention_in_days'.,kinesis_studio aws_cloudwatch_log_group
+repo/kinesis.tf,657,sec_sensitive_iam_action,-,actions = [
+repo/kinesis.tf,675,sec_sensitive_iam_action,-,actions = [
+repo/kinesis.tf,696,sec_sensitive_iam_action,-,actions   = ["kinesisanalytics:*"]
+repo/kinesis.tf,697,sec_sensitive_iam_action,-,resources = ["*"]
+repo/kinesis.tf,703,sec_sensitive_iam_action,-,resources = ["*"]
+repo/kinesis.tf,723,sec_sensitive_iam_action,-,actions = [
+repo/kinesis.tf,729,sec_sensitive_iam_action,-,resources = ["*"]
+repo/kinesis.tf,734,sec_sensitive_iam_action,-,actions = [
+repo/kinesis.tf,747,sec_sensitive_iam_action,-,actions = [
+repo/kinesis.tf,763,sec_sensitive_iam_action,-,actions = [
+repo/kinesis.tf,774,sec_sensitive_iam_action,-,resources = ["*"]
+repo/kinesis.tf,791,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,kinesis_studio aws_security_group
+repo/kinesis.tf,791,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,kinesis_studio aws_security_group
+repo/kinesis.tf,800,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/kinesis.tf,807,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/mwaa.tf,138,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),md5: filemd5("${path.module}/resources/mwaa/requirements.txt")
+repo/modules/terraform-null-label/examples/complete/label8u.tf,31,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),// debug
+repo/networking.tf,4,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,main aws_vpc
+repo/networking.tf,17,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_block = "0.0.0.0/0"
+repo/networking.tf,55,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_block = "0.0.0.0/0"
+repo/networking.tf,90,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_block     = "0.0.0.0/0"
+repo/modules/terraform-null-label/descriptors.tf,1,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# It would be nice to have a fixed array of arguments passed into
+repo/modules/terraform-null-label/descriptors.tf,4,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# due to https://github.com/hashicorp/terraform/issues/28558
+repo/modules/terraform-null-label/descriptors.tf,6,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# We could hack around it by adding then removing a trailing arg, like
+repo/modules/terraform-null-label/descriptors.tf,8,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),#   trimsuffix(format("${var.format_string}%[${length(local.labels)+1}]v", concat(local.labels, ["x"])...), "x")
+repo/modules/terraform-null-label/descriptors.tf,10,sec_susp_comm,Suspicious comment - Comments with keywords such as TODO HACK or FIXME may reveal problems possibly exploitable. (CWE-546),# but that is kind of a hack, and overlooks the fact that local.labels
+repo/dynamodb.tf,2,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_arn'.,logging aws_dynamodb_table
+repo/dynamodb.tf,2,sec_missing_encryption,Suggestion: check for a required attribute with name 'enabled'.,logging aws_dynamodb_table
+repo/dynamodb.tf,14,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_arn'.,status aws_dynamodb_table
+repo/dynamodb.tf,14,sec_missing_encryption,Suggestion: check for a required attribute with name 'enabled'.,status aws_dynamodb_table
+repo/dynamodb.tf,26,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_arn'.,config aws_dynamodb_table
+repo/dynamodb.tf,26,sec_missing_encryption,Suggestion: check for a required attribute with name 'enabled'.,config aws_dynamodb_table
+repo/modules/terraform-aws-mwaa/iam.tf,43,sec_sensitive_iam_action,-,actions = [
+repo/modules/terraform-aws-mwaa/iam.tf,73,sec_sensitive_iam_action,-,resources = [
+repo/modules/terraform-aws-mwaa/iam.tf,83,sec_sensitive_iam_action,-,resources = [
+repo/modules/terraform-aws-mwaa/iam.tf,103,sec_sensitive_iam_action,-,actions = [
+repo/sns.tf,44,sec_key_management,Suggestion: check for a required attribute with name 'kms_master_key_id'.,sns_alert aws_sns_topic
+repo/dns.tf,8,sec_ssl_tls_policy,Suggestion: check for a required attribute with name 'security_policy'.,api_subdomain aws_api_gateway_domain_name
+repo/dns.tf,93,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,mwaa aws_s3_bucket
+repo/dns.tf,93,sec_logging,Suggestion: check for a required attribute with name 'logging'.,mwaa aws_s3_bucket
+repo/dns.tf,93,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,mwaa aws_s3_bucket
+repo/dns.tf,93,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,mwaa aws_s3_bucket
+repo/modules/terraform-aws-mwaa/vpc.tf,12,sec_public_ip,-,map_public_ip_on_launch = true
+repo/modules/terraform-aws-mwaa/vpc.tf,51,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_block = "0.0.0.0/0"
+repo/modules/terraform-aws-mwaa/vpc.tf,69,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_block = "0.0.0.0/0"
+repo/modules/terraform-aws-mwaa/vpc.tf,83,sec_naming,Suggestion: check for a required attribute with name 'egress.description'.,this aws_security_group
+repo/modules/terraform-aws-mwaa/vpc.tf,83,sec_naming,Suggestion: check for a required attribute with name 'ingress.description'.,this aws_security_group
+repo/modules/terraform-aws-mwaa/vpc.tf,83,sec_naming,Suggestion: check for a required attribute with name 'description'.,this aws_security_group
+repo/modules/terraform-aws-mwaa/vpc.tf,99,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = [
+repo/modules/terraform-aws-backup/examples/complete_plan/main.tf,2,sec_key_management,Suggestion: check for a required attribute with name 'kms_master_key_id'.,backup_vault_notifications aws_sns_topic
+repo/s3.tf,2,sec_logging,Suggestion: check for a required attribute with name 'logging'.,cloudtrail aws_s3_bucket
+repo/s3.tf,2,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,cloudtrail aws_s3_bucket
+repo/s3.tf,72,sec_logging,Suggestion: check for a required attribute with name 'logging'.,data_replica aws_s3_bucket
+repo/s3.tf,72,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,data_replica aws_s3_bucket
+repo/s3.tf,111,sec_logging,Suggestion: check for a required attribute with name 'logging'.,data aws_s3_bucket
+repo/s3.tf,111,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,data aws_s3_bucket
+repo/s3.tf,214,sec_logging,Suggestion: check for a required attribute with name 'logging'.,s3_bucket_airflow aws_s3_bucket
+repo/s3.tf,214,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,s3_bucket_airflow aws_s3_bucket
+repo/apigateway.tf,70,sec_logging,Suggestion: check for a required attribute with name 'mode'.,readwriteLambda aws_lambda_function
+repo/glue.tf,71,sec_sensitive_iam_action,-,actions = [
+repo/cloudtrail.tf,2,sec_key_management,Suggestion: check for a required attribute with name 'kms_key_id'.,cloudtrail aws_cloudtrail
+repo/cloudtrail.tf,2,sec_logging,Suggestion: check for a required attribute with name 'cloud_watch_logs_group_arn'.,cloudtrail aws_cloudtrail
+repo/cloudtrail.tf,2,sec_logging,Suggestion: check for a required attribute with name 'enable_log_file_validation'.,cloudtrail aws_cloudtrail
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 1           | 0.16                       | 1.32                      |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 0           | 0.0                        | 0.0                       |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 2           | 0.32                       | 2.63                      |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 8           | 1.27                       | 3.95                      |
+|                      Key Management | 13          | 2.06                       | 9.21                      |
+|                             Logging | 13          | 2.06                       | 10.53                     |
+|                  Missing Encryption | 11          | 1.74                       | 6.58                      |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 5           | 0.79                       | 2.63                      |
+|              Network Security Rules | 0           | 0.0                        | 0.0                       |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 1           | 0.16                       | 1.32                      |
+|             Sensitive Action by IAM | 19          | 3.01                       | 3.95                      |
+|                  Suspicious comment | 14          | 2.22                       | 6.58                      |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 1           | 0.16                       | 1.32                      |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 2           | 0.32                       | 2.63                      |
+|               Weak Crypto Algorithm | 3           | 0.47                       | 2.63                      |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 93          | 14.740000000000002         | 27.63                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        76       |      6320     |
++-----------------+---------------+

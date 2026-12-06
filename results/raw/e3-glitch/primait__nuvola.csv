@@ -1,0 +1,63 @@
+PATH,LINE,ERROR,DESCRIPTION,CODE
+repo/assets/demos/demo2/s3/main.tf,1,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,bucket aws_s3_bucket
+repo/assets/demos/demo2/s3/main.tf,1,sec_logging,Suggestion: check for a required attribute with name 'logging'.,bucket aws_s3_bucket
+repo/assets/demos/demo2/s3/main.tf,1,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,bucket aws_s3_bucket
+repo/assets/demos/demo2/s3/main.tf,1,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,bucket aws_s3_bucket
+repo/assets/demos/demo2/s3/main.tf,18,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),etag   = filemd5("${path.module}/flag.txt")
+repo/assets/demos/demo1/s3/main.tf,1,sec_access_control,Suggestion: check for a required resource 'aws_s3_bucket_public_access_block' associated to an 'aws_s3_bucket' resource.,bucket aws_s3_bucket
+repo/assets/demos/demo1/s3/main.tf,1,sec_logging,Suggestion: check for a required attribute with name 'logging'.,bucket aws_s3_bucket
+repo/assets/demos/demo1/s3/main.tf,1,sec_missing_encryption,Suggestion: check for a required resource 'aws_s3_bucket_server_side_encryption_configuration' associated to an 'aws_s3_bucket' resource.,bucket aws_s3_bucket
+repo/assets/demos/demo1/s3/main.tf,1,sec_versioning,Suggestion: check for a required attribute with name 'versioning.enabled'.,bucket aws_s3_bucket
+repo/assets/demos/demo1/s3/main.tf,18,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),etag   = filemd5("${path.module}/flag.txt")
+repo/assets/demos/demo1/vpc/main.tf,2,sec_https,Use of HTTP without TLS - The developers should always favor the usage of HTTPS. (CWE-319),url = "http://ipv4.icanhazip.com"
+repo/assets/demos/demo1/vpc/main.tf,5,sec_logging,Suggestion: check for a required resource 'aws_flow_log' associated to an 'aws_vpc' resource.,vpc aws_vpc
+repo/assets/demos/demo1/vpc/main.tf,26,sec_public_ip,-,map_public_ip_on_launch = true
+repo/assets/demos/demo1/vpc/main.tf,36,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_block = "0.0.0.0/0"
+repo/assets/demos/demo1/vpc/main.tf,69,sec_invalid_bind,Invalid IP address binding - Binding to the address 0.0.0.0 allows connections from every possible network which might be a security issues. (CWE-284),cidr_blocks = ["0.0.0.0/0"]
+repo/assets/demos/demo1/lambda/main.tf,2,sec_https,Use of HTTP without TLS - The developers should always favor the usage of HTTPS. (CWE-319),url = "http://ipv4.icanhazip.com"
+repo/assets/demos/demo1/lambda/main.tf,7,sec_weak_crypt,Weak Crypto Algorithm - Weak crypto algorithms should be avoided since they are susceptible to security issues. (CWE-326 | CWE-327),main_sha1: sha1(file("${path.module}/../${path.module}-code/main.go"))
+repo/assets/demos/demo1/lambda/main.tf,32,sec_logging,Suggestion: check for a required attribute with name 'mode'.,vulnerable_lambda aws_lambda_function
+repo/assets/demos/demo1/lambda/main.tf,64,sec_logging,Suggestion: check for a required attribute with name 'mode'.,dummy_lambda aws_lambda_function
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                               Smell | Occurrences | Smell density (Smell/KLoC) | Proportion of scripts (%) |
++-------------------------------------+-------------+----------------------------+---------------------------+
+|                    Admin by default | 0           | 0.0                        | 0.0                       |
+|        Associated Public IP address | 1           | 1.41                       | 4.17                      |
+|                   Attached Resource | 0           | 0.0                        | 0.0                       |
+|        Disabled/Weak Authentication | 0           | 0.0                        | 0.0                       |
+|                      Empty password | 0           | 0.0                        | 0.0                       |
+|           Firewall Misconfiguration | 0           | 0.0                        | 0.0                       |
+|   Full permission to the filesystem | 0           | 0.0                        | 0.0                       |
+|                 Hard-coded password | 0           | 0.0                        | 0.0                       |
+|                   Hard-coded secret | 0           | 0.0                        | 0.0                       |
+|                     Hard-coded user | 0           | 0.0                        | 0.0                       |
+|             Insecure Access Control | 2           | 2.82                       | 8.33                      |
+|                    Integrity Policy | 0           | 0.0                        | 0.0                       |
+|          Invalid IP address binding | 2           | 2.82                       | 4.17                      |
+|                      Key Management | 0           | 0.0                        | 0.0                       |
+|                             Logging | 5           | 7.05                       | 16.67                     |
+|                  Missing Encryption | 2           | 2.82                       | 8.33                      |
+|    Missing Threats Detection/Alerts | 0           | 0.0                        | 0.0                       |
+|      Missing default case statement | 0           | 0.0                        | 0.0                       |
+|                              Naming | 0           | 0.0                        | 0.0                       |
+|              Network Security Rules | 0           | 0.0                        | 0.0                       |
+|                  No integrity check | 0           | 0.0                        | 0.0                       |
+|          Permission of IAM Policies | 0           | 0.0                        | 0.0                       |
+|                         Replication | 0           | 0.0                        | 0.0                       |
+|                 SSL/TLS/mTLS Policy | 0           | 0.0                        | 0.0                       |
+|             Sensitive Action by IAM | 0           | 0.0                        | 0.0                       |
+|                  Suspicious comment | 0           | 0.0                        | 0.0                       |
+|           Use of DNS without DNSSEC | 0           | 0.0                        | 0.0                       |
+|             Use of HTTP without TLS | 2           | 2.82                       | 8.33                      |
+| Use of obsolete command or function | 0           | 0.0                        | 0.0                       |
+|                          Versioning | 2           | 2.82                       | 8.33                      |
+|               Weak Crypto Algorithm | 3           | 4.23                       | 12.5                      |
+|            Weak Password/Key Policy | 0           | 0.0                        | 0.0                       |
+| ----------------------------------- | ----------- | -------------------------- | ------------------------- |
+|                            Combined | 19          | 26.790000000000003         | 16.67                     |
++-------------------------------------+-------------+----------------------------+---------------------------+
++-----------------+---------------+
+| Total IaC files | Lines of Code |
++-----------------+---------------+
+|        24       |      709      |
++-----------------+---------------+
