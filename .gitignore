@@ -1,9 +1,12 @@
 # Imagem Docker do pacote de replicação (1,8 GB; SHA1 no NOTES.md)
 glitch-latest.tar
 
-# Repositórios clonados para o E3 (Terraform)
-data/repos/
+# Dados de terceiros, recriáveis pelos scripts (não redistribuir):
+#   data/repos/   clones dos repos Terraform do E3
+#   data/verdet/  arquivos do pacote do Verdet et al. (sem licença) — scripts/e3-baixar-verdet.sh
+#   data/readmes/ READMEs completos dos repos da amostra — scripts/e3-metadados-repos.py
+data/
 
-# PDFs de referência (direitos dos autores/editoras)
-refs/*.pdf
+# Artigos de referência e textos extraídos (direitos dos autores/editoras)
 refs/
+.~lock.*#
