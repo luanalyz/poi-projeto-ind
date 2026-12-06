@@ -1,0 +1,31 @@
+provedor,tercil,repo,nome_atual,arquivado,tipo,observacao,revisado
+aws,pequeno,cloud-security-musings/terrascan-example,,,ctf-inseguro,"descrição ""terrascan usage example"": exemplo de scanner (critério explícito); sem README, só a descrição",sim
+aws,pequeno,felix-lessoer/elastic-terraform-examples,,,exemplo-tutorial,"descrição ""Examples for creating Elastic Environments""; README fala em montar uma PoC",sim
+aws,pequeno,Artemmkin/terraform-statelock,,,exemplo-tutorial,"descrição ""A quick demo"" do state locking do Terraform na AWS",sim
+aws,medio,shellphish/ictf-framework,,,ctf-inseguro,regra 1: repo de CTF (framework que a Shellphish usa para hospedar o iCTF),sim
+aws,medio,QuiNovas/terraform-aws-cloudfront,,,producao,módulo Terraform mantido pela empresa QuiNovas para reuso,sim
+aws,medio,primait/nuvola,notdodo/nuvola,,,"pendente (regra 4): ferramenta real da Prima; se os .tf forem fixtures/ambiente de teste, rotular por arquivo após o clone",
+aws,medio,jeremyhahn/hashkube,,,exemplo-tutorial,regra 2: projeto pessoal (arquitetura de referência) sem evidência de uso real,sim
+aws,grande,snyk/policy-engine,,,,"pendente (regra 4): projeto real da Snyk; se os .tf forem fixtures de teste, rotular por arquivo após o clone",
+aws,grande,diavbolo/realtime-costs,,,exemplo-tutorial,regra 3: o README diz que foi feito para um requisito da certificação AWS Black Belt,sim
+aws,grande,usdigitalresponse/univaf,,sim,producao,API da USDR para agendamento de vacinas; o README diz que esteve em produção (arquivada depois),sim
+azure,pequeno,CDCgov/trusted-intermediary,,sim,producao,aplicação do CDC em desenvolvimento ativo no snapshot (descontinuada e arquivada depois),sim
+azure,pequeno,raedrizk/ansible-terraform-demos,,,exemplo-tutorial,"coleção Ansible com roles ""to demonstrate"" o uso de Terraform; nome ""demos""",sim
+azure,pequeno,nimbix/jarvice-helm,,,producao,chart Helm e módulos Terraform oficiais da plataforma comercial JARVICE (Nimbix),sim
+azure,medio,tetrateio/tetrate-service-bridge-sandbox,tetratelabs/tetrate-service-bridge-sandbox,,exemplo-tutorial,"descrição ""Deploy Tetrate Service Bridge Demo""; README: ""go-to demo""",sim
+azure,medio,Pwd9000-ML/Azure-Terraform-Deployments,,,exemplo-tutorial,"README: ""Template/demo repository"", objetivos ""Learn about..."" e tutorial no blog",sim
+azure,medio,boxboat/speedboat-terragrunt,,,exemplo-tutorial,"README: ""Showcasing a method of deploying"" AKS com Terragrunt",sim
+azure,medio,Sumit016/Cloud_Tasks,Azure-Learnings/Cloud_Tasks,,exemplo-tutorial,"README: desafios de seleção (""Challenge #1… not be judged on the outcome""); org atual Azure-Learnings",sim
+azure,grande,kvietmeier/Terraform,,,exemplo-tutorial,regra 2: coleção pessoal de stacks/POCs sem evidência de uso real,sim
+azure,grande,gogorichie/tf-playground,,sim,exemplo-tutorial,"descrição ""Playground Environment For Learning""; sem README",sim
+azure,grande,HoussemDellai/terraform-course,,,exemplo-tutorial,README: curso disponível na Udemy,sim
+gcp,pequeno,canada-ca/accelerators_accelerateurs-gcp,,,producao,ferramental do Governo do Canadá para ambientes GCP conformes ao Cloud Guardrails,sim
+gcp,pequeno,chainguard-dev/registry-redirect,,sim,producao,serviço da Chainguard usado para servir distroless.dev (arquivado depois),sim
+gcp,pequeno,DragonSecSI/DCTF-2022,,sim,ctf-inseguro,repositório de desafios e infraestrutura do CTF DCTF 2022,sim
+gcp,medio,LucasPickering/beta-spray,,sim,producao,"app no ar em betaspray.net; projeto pessoal, mas em uso real (arquivado depois)",sim
+gcp,medio,nickjacques/example-gcp-iap-and-hierarchical-fw-terraform,,,exemplo-tutorial,"descrição: ""sample Terraform configurations""",sim
+gcp,medio,googlecloudrobotics/core,,,producao,"plataforma open source Cloud Robotics Core, do Google",sim
+gcp,medio,gfilicetti/gHacks,,sim,exemplo-tutorial,tópico hackathon: desafios de aprendizado de Google Cloud; o README atual só diz que o repo mudou de lugar,sim
+gcp,grande,jonpulsifer/infra,,,producao,"IaC do homelab do autor, em uso (""home ops""); o README atual cita OpenTofu, posterior ao snapshot",sim
+gcp,grande,GoogleCloudPlatform/cloud-sql-proxy-operator,,,producao,operator oficial do Google Cloud; o Terraform deve ser da infra de testes e2e do projeto,sim
+gcp,grande,ita-social-projects/OoS-Backend,,,exemplo-tutorial,"regra 3: projeto da SoftServe IT Academy (formação); nem o README do backend nem o do frontend indicam URL de produção, então não deu para confirmar que esteve no ar",sim
