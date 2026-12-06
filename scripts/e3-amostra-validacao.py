@@ -19,8 +19,36 @@ from collections import defaultdict
 
 SEED = 2205
 # smells de segurança do artigo original (Saavedra; Ferreira, 2022) presentes na saída do GLITCH
+# (sec_integrity_policy saiu: o smell do artigo é No integrity check = sec_no_int_check, com 0 alertas em Terraform)
 SMELLS_ARTIGO = ['sec_hard_secr', 'sec_hard_pass', 'sec_hard_user', 'sec_susp_comm', 'sec_https', 'sec_invalid_bind',
-                 'sec_weak_crypt', 'sec_def_admin', 'sec_empty_pass', 'sec_integrity_policy']
+                 'sec_weak_crypt', 'sec_def_admin', 'sec_empty_pass']
+
+# Definições do artigo original (Saavedra; Ferreira, ASE 2022, arXiv 2205.14371, seção 2), transcritas de
+# refs/glitch-arxiv-2205.14371.txt. O artigo tem um só smell "Hard-coded secret" (usuários e senhas incluídos);
+# o GLITCH atual o divide em sec_hard_secr, sec_hard_pass e sec_hard_user.
+DEFINICOES = [
+    (['sec_def_admin'], 'Admin by default (CWE-250)',
+     'This smell is the recurring pattern of specifying default users. The smell can violate the '
+     '"principle of least privilege" property.'),
+    (['sec_empty_pass'], 'Empty password (CWE-258)',
+     'The smell is the recurring pattern of using a string of length zero for a password.'),
+    (['sec_hard_secr', 'sec_hard_pass', 'sec_hard_user'], 'Hard-coded secret (CWE-259, CWE-798)',
+     'This smell is the recurring pattern of revealing sensitive information, such as user name and passwords '
+     'in IaC scripts.'),
+    (['sec_invalid_bind'], 'Unrestricted IP Address (CWE-284)',
+     'This smell is the recurring pattern of assigning the address 0.0.0.0 for a database server or a cloud '
+     'service/instance. Binding to the address 0.0.0.0 may cause security concerns as this address can allow '
+     'connections from every possible network.'),
+    (['sec_susp_comm'], 'Suspicious comment (CWE-546)',
+     'This smell is the recurring pattern of putting information in comments about the presence of defects, '
+     'missing functionality, or weakness of the system (e.g., "TODO" and "FIXME").'),
+    (['sec_https'], 'Use of HTTP without SSL/TLS (CWE-319)',
+     'This smell is the recurring pattern of using HTTP without the Transport Layer Security (TLS) or Secure '
+     'Sockets Layer (SSL). Such use makes the communication between two entities less secure.'),
+    (['sec_weak_crypt'], 'Use of weak cryptography algorithms (CWE-326, CWE-327)',
+     'This smell is the recurring pattern of using weak cryptography algorithms, namely, MD5 and SHA-1, '
+     'for encryption purposes.'),
+]
 N = 10
 ANTES, DEPOIS = 3, 6
 
@@ -61,7 +89,16 @@ def main():
 
     md = ['# E3 — validação manual dos alertas do GLITCH', '',
           f'{len(rows)} alertas (até {N} por smell, seed {SEED}). Rotular em `validacao-glitch.csv` '
-          '(colunas `vp_fp` = VP|FP e `justificativa`). Este .md é só para leitura.', '']
+          '(colunas `vp_fp` = VP|FP e `justificativa`). Este .md é só para leitura.', '',
+          '## Critério: definições do artigo original do GLITCH', '',
+          'Saavedra; Ferreira, ASE 2022 (arXiv 2205.14371), seção 2 (adaptadas de Rahman et al.). '
+          'VP = o trecho é uma ocorrência do padrão descrito; FP = não é.', '',
+          '| Smell(s) no GLITCH atual | Smell no artigo | Definição (texto do artigo) |', '|---|---|---|']
+    for codigos, nome, texto in DEFINICOES:
+        md.append(f"| {', '.join(f'`{c}`' for c in codigos)} | {nome} | {texto} |")
+    md += ['', 'O artigo tem um só smell *Hard-coded secret* (usuários e senhas incluídos); o GLITCH atual o divide '
+           'em `sec_hard_secr`, `sec_hard_pass` e `sec_hard_user`, e os três usam a mesma definição.', '',
+           '---', '']
     for r in rows:
         md += [f"## {r['id_validacao']}. `{r['smell']}` — {r['repo']} : `{r['arquivo']}`:{r['linha']}",
                f"provedor {r['provedor']} · tipo {r['tipo_repo'] or '—'}"
