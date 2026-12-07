@@ -128,6 +128,13 @@
 - Trecho = linhas L-3..L+6 do arquivo no snapshot. A coincidência com o Checkov fica de fora de propósito (evitar viés).
 - Critério de VP/FP: definições do artigo original (seção 2), no topo de results/e3/validacao-glitch.md. O artigo tem um só smell "Hard-coded secret" (usuários e senhas incluídos); o GLITCH atual o divide em sec_hard_secr, sec_hard_pass e sec_hard_user, e os três usam essa definição.
 - Composição: exemplo-tutorial 54, ctf-inseguro 6, producao 6.
+- Rótulos VP/FP propostos pelo Claude (scripts/e3-propor-rotulos.py) e revisados pela autora (coluna revisado). Critério: definições do artigo ao pé da letra, mais as regras extras da autora: hard_secr/hard_pass VP se o valor literal é segredo/senha (mesmo de exemplo), FP se variável, string vazia ou nome de recurso; hard_user VP se há nome de usuário literal; susp_comm VP só com indicação de defeito/pendência (TODO, FIXME, HACK, bug), FP se só link ou comentário comum; weak_crypt FP quando MD5/SHA-1 não é usado para segurança (ex.: filemd5 para etag); invalid_bind VP quando 0.0.0.0 é atribuído a serviço ou regra de rede. Dúvida real: justificativa "dúvida: …" e vp_fp vazio.
+- Regras decididas na revisão da autora (aplicadas em scripts/e3-propor-rotulos.py):
+  - https: recurso web sem https_only = VP ("configuração aceita HTTP sem TLS (https_only ausente)"). São 5 (ids 3, 26, 30, 40, 61), marcados com criterio_https=atributo_ausente; a precisão do https é reportada com e sem eles, porque a definição do artigo fala em "using HTTP" e esses alertas são omissão de atributo, não uso de URL http://.
+  - invalid_bind em regra de egress = FP ("regra de saída, não expõe o serviço"): ids 36, 52, 57. Ingress, firewall do GCP e firewall do Azure SQL (0.0.0.0–0.0.0.0) = VP. Rotas 0.0.0.0/0 em route table = FP (não é serviço nem regra de acesso).
+  - #63 = FP: a linha apontada é a lista except da network policy do K8s (exceção de bloqueio).
+  - def_admin com leitura estrita de "specifying default users": só usuário padrão do sistema é VP (Administrator do Windows); nomes escolhidos pelo autor que contêm "admin" (psqladmin, adminuser, sqladmin) = FP.
+- Precisão: scripts/e3-precisao.py → results/e3/precisao.{csv,md}, por smell (mais a linha "Hard-coded secret" do artigo = hard_secr+hard_pass+hard_user), por tipo de repo, https com/sem atributo ausente e geral; IC 95% de Wilson. O script só roda com todas as linhas revisado=sim. A precisão é da amostra (até 10 por smell), sem ponderar pelo total de alertas de cada smell.
 
 ## E3 — versão do Python do GLITCH
 - pyproject do GLITCH (21db8c4): `python = "^3.10"` (>= 3.10, < 4.0). O Dockerfile oficial usa python:3.14-slim-trixie; usamos o mesmo.
