@@ -1,0 +1,4 @@
+tech,n_arquivos,segundos,exit
+ansible,81,42,0
+chef,80,278,0
+puppet,80,36,0

@@ -1,0 +1,36 @@
+tech,smell,nome_artigo,nome_csv_artigo,n_artigo,n_atual,diferenca
+ansible,sec_def_admin,Admin by default,admin-by-default,7,7,0
+ansible,sec_empty_pass,Empty password,empty-password,1,1,0
+ansible,sec_hard_pass,Hard-coded secret (password),hardcoded-password,5,4,-1
+ansible,sec_hard_secr,Hard-coded secret,hardcoded-secret,19,3,-16
+ansible,sec_hard_user,Hard-coded secret (user),hardcoded-username,11,11,0
+ansible,sec_https,Use of HTTP without SSL/TLS,use of http,21,21,0
+ansible,sec_invalid_bind,Unrestricted IP Address,improper ip address binding,1,1,0
+ansible,sec_no_int_check,No integrity check,no-integrity-check,1,1,0
+ansible,sec_susp_comm,Suspicious comment,suspicious comment,8,8,0
+ansible,sec_weak_crypt,Use of weak cryptography algorithms,weak cryptography algorithms,0,1,1
+ansible,TOTAL,,,74,58,-16
+chef,sec_def_admin,Admin by default,admin-by-default,16,15,-1
+chef,sec_empty_pass,Empty password,empty-password,3,3,0
+chef,sec_hard_pass,Hard-coded secret (password),hardcoded-password,5,2,-3
+chef,sec_hard_secr,Hard-coded secret,hardcoded-secret,46,5,-41
+chef,sec_hard_user,Hard-coded secret (user),hardcoded-username,35,35,0
+chef,sec_https,Use of HTTP without SSL/TLS,use of http,17,17,0
+chef,sec_invalid_bind,Unrestricted IP Address,improper ip address binding,7,7,0
+chef,sec_no_default_switch,Missing Default in Case Statement,missing default case statement,19,20,1
+chef,sec_no_int_check,No integrity check,no-integrity-check,6,6,0
+chef,sec_susp_comm,Suspicious comment,suspicious comment,10,10,0
+chef,sec_weak_crypt,Use of weak cryptography algorithms,weak cryptography algorithms,2,2,0
+chef,TOTAL,,,166,122,-44
+puppet,sec_def_admin,Admin by default,admin-by-default,16,14,-2
+puppet,sec_empty_pass,Empty password,empty-password,5,5,0
+puppet,sec_hard_pass,Hard-coded secret (password),hardcoded-password,14,8,-6
+puppet,sec_hard_secr,Hard-coded secret,hardcoded-secret,66,14,-52
+puppet,sec_hard_user,Hard-coded secret (user),hardcoded-username,37,29,-8
+puppet,sec_https,Use of HTTP without SSL/TLS,use of http,11,11,0
+puppet,sec_invalid_bind,Unrestricted IP Address,improper ip address binding,6,6,0
+puppet,sec_no_default_switch,Missing Default in Case Statement,missing default case statement,12,12,0
+puppet,sec_no_int_check,No integrity check,no-integrity-check,0,0,0
+puppet,sec_susp_comm,Suspicious comment,suspicious comment,23,23,0
+puppet,sec_weak_crypt,Use of weak cryptography algorithms,weak cryptography algorithms,7,7,0
+puppet,TOTAL,,,197,129,-68
