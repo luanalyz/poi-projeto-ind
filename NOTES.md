@@ -148,6 +148,30 @@
 - Originais sem máscara em data/sem-mascara/ (fora do git). Pipeline: e3-normalizar → e3-amostra-validacao → e3-mascarar (idempotente).
 - 1ª versão do script mascarava também chaves (ex.: "client_certificate") e identificadores em todos os arquivos; foi desfeita a partir do backup e corrigida antes de versionar.
 
+## E2 — contagens de detecções, GLITCH do artigo × atual (scripts/e2-*.sh, e2-contagens.py)
+- Oráculos copiados do container glitch-replication-package (/RESULTS/<tech>/oracle-dataset) para data/e2/<tech>/ (fora do git; SHA1 em results/raw/e2-glitch/SHA1SUMS-oraculos.txt). Ansible 81 arquivos (.yml/.yaml), Chef 80 (.rb, em recipes/), Puppet 80 (.pp).
+- Versão atual: imagem e3-glitch (sha256:ad07a0ba…, commit 21db8c4, v2.0.0, Python 3.14). `glitch lint --tech <tech> --smell-types security --csv --folder-strategy include-all`, sem --config (config padrão configs/default.ini), rede desligada. include-all analisa cada arquivo individualmente, como a unidade do oráculo. Tempos: Ansible 42 s, Chef 278 s, Puppet 36 s.
+- Versão do artigo: CSVs GLITCH-<tech>-oracle.csv do pacote (config improved.ini; /GLITCH no container, commit 91831ed97abc1379d8c3db9dacb86b40d09508f9). Contagem conferida contra a saída bruta do E1 (results/e1/glitch-improved-<tech>-raw.csv): bate nos três.
+- Diferença de config (confundidor): a comparação mistura mudança de código e de config. improved.ini (artigo) × default.ini (atual), seção security: a atual acrescenta null_values = ["nil", ""], "tgz" em download_extensions, "issues" em suspicious_words e chaves para os smells novos (file_commands, obsolete_commands, shell_resources, ip_binding_commands, profile, secrets_white_list etc.).
+
+### Nomes dos smells entre as versões
+- Os códigos dos 11 smells do artigo são os mesmos nas duas versões (sec_def_admin, sec_empty_pass, sec_hard_secr, sec_hard_pass, sec_hard_user, sec_invalid_bind, sec_susp_comm, sec_https, sec_no_int_check, sec_weak_crypt, sec_no_default_switch). As descrições em rules.py também.
+- Os CSVs do artigo usam os nomes do fix_glitch_dataset.py: hardcoded-secret, hardcoded-password, hardcoded-username, empty-password, use of http, improper ip address binding, no-integrity-check, suspicious comment, admin-by-default, missing default case statement, weak cryptography algorithms.
+- O texto do artigo usa outros nomes: "Unrestricted IP Address" (= sec_invalid_bind, "Invalid IP address binding" no GLITCH), "Use of HTTP without SSL/TLS" (= sec_https), e um só "Hard-coded secret" que o GLITCH divide em hard_secr/hard_pass/hard_user.
+- Novos na versão atual para todas as techs: sec_full_permission_filesystem (CWE-732) e sec_obsolete_command (CWE-477); não apareceram nos oráculos. Os demais smells novos são só de Terraform.
+
+### Arquivos que a versão atual não analisou
+- Ansible: o stderr tem 5 tracebacks sem nome de arquivo; scripts/e2-diagnostico-ansible.sh roda arquivo por arquivo (results/raw/e2-glitch/ansible-por-arquivo.csv). 4 são YAML vazios (só "---"; "NoneType: None", sem perda de conteúdo): bifrost-…-bifrost-test-dhcp-defaults-main.yml, bifrost-…-bifrost-test-inspection-handlers-main.yml, bifrost-…-bifrost-test-vm-handlers-main.yml, tripleo-quickstart-roles-virtbmc-defaults-main.yml. 1 não analisado de fato: ansible-role-container-registry-vars-main.yml (vars com uma expressão Jinja; "ValueError: No Jinja nodes found"); a versão do artigo também não detectou nada nele, e ele tem 1 linha no oráculo.
+- Chef: nenhum. (No E1, a versão do artigo não conseguiu parsear 2: cookbooks_ic-hadoop_cluster-roles-cassandra_client.rb e cookbooks_ic-snappy-roles-statsd_server.rb; a atual parseia.)
+- Puppet: 2, ambos não são Puppet: mikeedwards83@Glass.Mapper-…-GlassMapperUmb.cs.pp (C#) e thiagoarrais@gtk2hs-…-PixbufData.hs.pp (Haskell), arquivos com extensão .pp no oráculo. A versão do artigo não registrou erro neles (E1, 0 linhas de erro).
+- Os erros só aparecem no stderr; o exit code é 0 nos três.
+
+### Resultado (results/e2/contagens.{csv,md})
+- Totais: Ansible 74 → 58, Chef 166 → 122, Puppet 197 → 129.
+- Quase toda a queda é sec_hard_secr (Ansible 19 → 3, Chef 46 → 5, Puppet 66 → 14): a versão do artigo emitia hard_secr também em cada local com hard_pass/hard_user (Ansible 16 de 19, Chef 40 de 46, Puppet 51 de 66); a atual não duplica (0 locais com hard_secr junto de pass/user).
+- Outras quedas: valores vazios ('') deixaram de ser hard_pass (coerente com null_values); valores booleanos/expressões ('True', pick(...)) deixaram de ser hard_user/def_admin (Puppet hard_user 37 → 29, hard_pass 14 → 8).
+- Diferenças pequenas: Chef def_admin 16 → 15, no_default_switch 19 → 20, hard_user com 2 locais novos e 2 a menos; weak_crypt Ansible 0 → 1 (lista images em vars com md5sum de imagem baixada; a versão atual reporta na linha do bloco images, 19), Chef 2 → 2 com locais diferentes (sai um SQL com "md5" na linha 125; entram "md5" na linha 129 e require 'digest/sha1'). Puppet invalid_bind mesmo número, mas linha 81 → 84 no mesmo arquivo (mudança na linha reportada).
+- Sem precisão e recall (fora do escopo do E2). A comparação de locais por arquivo+linha foi só diagnóstica, para explicar as diferenças.
 ## E3 — achado: No integrity check desativado em Terraform
 - O smell do artigo "No integrity check" é o sec_no_int_check do GLITCH, e deu 0 alertas nos 30 repos. Não é ausência de ocorrências: o smell é implementado em Rego (rego/queries/security/sec_no_int_check.rego) e usa as listas `download_extensions` e `checksum` da configuração. Em configs/terraform.ini as duas são vazias (`download_extensions = []`, `checksum = []`), enquanto configs/default.ini tem extensões (iso, tar, zip…) e checksums (gpg, checksum). Ou seja, na versão atual (21db8c4) o smell fica desativado para Terraform pela própria configuração.
 - Consequência: dos 9 smells de segurança do artigo, a extensão Terraform não cobre No integrity check (e não teve alertas de Missing default case statement). O sec_integrity_policy de Terraform é outro smell (tag de imagem mutável, monitoramento de integridade de VM).
