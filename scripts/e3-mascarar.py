@@ -67,9 +67,20 @@ def write_if_changed(path, new, old, gz=False):
 def main():
     alertas = list(csv.DictReader(open('results/e3/alertas.csv', encoding='utf-8')))
     alvo = [a for a in alertas if a['ferramenta'] == 'glitch' and a['regra'] in SMELLS]
+    # Fontes dos valores (sem máscara): o alertas.csv original guardado em data/sem-mascara/ (se o atual já
+    # estiver mascarado) e as linhas '>>' da validação, que é regerada a partir dos arquivos do snapshot.
+    codigos = [a['codigo'] for a in alvo]
+    orig = os.path.join(BACKUP, 'results/e3/alertas.csv')
+    if os.path.exists(orig):
+        codigos += [a['codigo'] for a in csv.DictReader(open(orig, encoding='utf-8'))
+                    if a['ferramenta'] == 'glitch' and a['regra'] in SMELLS]
+    if os.path.exists('results/e3/validacao-glitch.csv'):
+        for r in csv.DictReader(open('results/e3/validacao-glitch.csv', encoding='utf-8')):
+            if r['smell'] in SMELLS:
+                codigos += [r['codigo_glitch']] + [l for l in r['trecho'].split('\n') if l.startswith('>>')]
     valores = set()
-    for a in alvo:
-        for m in VALOR.finditer(a['codigo']):
+    for c in codigos:
+        for m in VALOR.finditer(c):
             v = m.group(1) if m.group(1) is not None else m.group(2)
             if v and '…(' not in v:
                 valores.add(v)
@@ -138,6 +149,18 @@ def main():
         old = gzip.open(path, 'rt', encoding='utf-8').read()
         if write_if_changed(path, mask_global(old), old, gz=True):
             alterados.append(path)
+
+    # verificação final: nenhum valor global pode sobrar nos arquivos versionados
+    restos = []
+    for path in (['results/e3/alertas.csv', 'results/e3/validacao-glitch.csv', 'results/e3/validacao-glitch.md']
+                 + glob.glob('results/raw/e3-glitch/*.csv') + glob.glob('results/raw/e3-checkov/*.json.gz')):
+        if not os.path.exists(path):
+            continue
+        txt = gzip.open(path, 'rt', encoding='utf-8').read() if path.endswith('.gz') else \
+            open(path, encoding='utf-8', errors='replace').read()
+        restos += [path for v in globais if v in txt]
+    if restos:
+        raise SystemExit(f'ERRO: valores sem máscara em: {sorted(set(restos))}')
 
     print(f'valores: {len(valores)} (>= {MIN_GLOBAL} chars, mascarados em todo lugar: {len(globais)})')
     print('arquivos alterados:', *alterados, sep='\n  ')

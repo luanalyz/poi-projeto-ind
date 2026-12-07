@@ -10,3 +10,4 @@ data/
 # Artigos de referência e textos extraídos (direitos dos autores/editoras)
 refs/
 .~lock.*#
+__pycache__/

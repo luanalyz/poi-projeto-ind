@@ -54,6 +54,19 @@ REGRAS = [
     (r'iam polic.*(write access|permissions management|exfiltration|privilege escalation|credentials exposure|'
      r'resource exposure|wildcard)', ['sec_sensitive_iam_action'], 'ação IAM sensível sem restrição'),
 ]
+# Decisões da revisão das 20 regras com mais alertas (regra: mantém se a configuração do GLITCH,
+# configs/terraform.ini, verifica o mesmo atributo que o check do Checkov). Sobrescrevem as palavras-chave.
+REVISAO = {
+    'CKV_AWS_338': (['sec_logging'], 'revisão: GLITCH verifica retention_in_days de aws_cloudwatch_log_group em sec_logging'),
+    'CKV_AWS_163': ([], 'revisão: GLITCH verifica scan_on_push em missing_threats_detection_alerts, não em integrity_policy'),
+    'CKV_AWS_382': (['sec_invalid_bind'], 'revisão: egress 0.0.0.0/0 só com sec_invalid_bind'),
+    'CKV_AZURE_206': ([], 'revisão: replicação do Azure (tipo de redundância) não corresponde ao sec_replication (S3 entre regiões)'),
+    'CKV_K8S_14': ([], 'revisão: sec_integrity_policy do GLITCH só verifica image_tag_mutability (ECR) e shielded VM (GCE), não a tag de imagem de container K8s'),
+}
+# As 20 regras mapeadas com mais alertas, revisadas pela autora (as demais seguem como proposta).
+REVISADOS = {'CKV_K8S_14', 'CKV_AWS_23', 'CKV_AWS_144', 'CKV_AWS_158', 'CKV_AWS_18', 'CKV_AWS_338', 'CKV_AWS_145',
+             'CKV_AWS_382', 'CKV2_AWS_6', 'CKV2_AZURE_1', 'CKV2_AZURE_47', 'CKV_AWS_21', 'CKV_AZURE_227',
+             'CKV_AZURE_190', 'CKV_AZURE_206', 'CKV_AZURE_44', 'CKV_AZURE_59', 'CKV_AWS_136', 'CKV_AWS_163', 'CKV_AWS_8'}
 NOMES = {}  # nome legível dos smells do GLITCH (preenchido a partir da descrição dos alertas)
 
 
@@ -81,12 +94,13 @@ def main():
     mapa = {}
     linhas_map = []
     for rid in sorted(nomes_ck, key=lambda r: (-cont_ck[r], r)):
-        smells, crit = mapear(nomes_ck[rid])
+        smells, crit = REVISAO.get(rid) or mapear(nomes_ck[rid])
         mapa[rid] = smells
         linhas_map.append({'check_id': rid, 'check_name': nomes_ck[rid], 'n_alertas': cont_ck[rid],
-                           'smells_glitch': '|'.join(smells), 'criterio': crit})
+                           'smells_glitch': '|'.join(smells), 'criterio': crit,
+                           'revisado': 'sim' if rid in REVISADOS else ''})
     with open('results/e3/mapeamento-checkov-glitch.csv', 'w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=['check_id', 'check_name', 'n_alertas', 'smells_glitch', 'criterio'])
+        w = csv.DictWriter(f, fieldnames=['check_id', 'check_name', 'n_alertas', 'smells_glitch', 'criterio', 'revisado'])
         w.writeheader()
         w.writerows(linhas_map)
 
@@ -134,8 +148,9 @@ def main():
     nmap = sum(1 for r in linhas_map if r['smells_glitch'])
     amap = sum(r['n_alertas'] for r in linhas_map if r['smells_glitch'])
     md = ['# E3 — sobreposição GLITCH × Checkov', '',
-          f'Mapeamento (proposta, a revisar): {nmap} de {len(linhas_map)} regras do Checkov com correspondência '
-          f'direta, cobrindo {amap} de {len(ck)} alertas do Checkov. Ver mapeamento-checkov-glitch.csv.',
+          f'Mapeamento: {nmap} de {len(linhas_map)} regras do Checkov com correspondência '
+          f'direta, cobrindo {amap} de {len(ck)} alertas do Checkov. As 20 regras com mais alertas foram revisadas '
+          f'(coluna revisado); as demais são proposta. Ver mapeamento-checkov-glitch.csv.',
           'Local = (repo, arquivo, linha, regra) distintos. Coincide = mesmo repo e arquivo, linha do GLITCH dentro '
           'do intervalo do recurso do Checkov, regra do Checkov mapeada para o smell.', '']
     for escopo in ['todos', 'sem_exemplo_teste']:

@@ -68,6 +68,7 @@
 ## Ameaças à validade (E3)
 - Tipo de repo confundido com provedor: na amostra, GCP concentra `producao` (6/10) e Azure concentra `exemplo-tutorial` (8/10). Diferenças entre provedores (prevalência de smells, concordância com o Checkov) podem refletir o tipo de repo e não o provedor. Mitigação: reportar os resultados também por tipo e, onde o n permitir, por provedor × tipo.
 - Rotulagem de tipo feita com metadados e README atuais (não do snapshot) e por uma só pessoa (proposta pelo Claude, revisada pela autora).
+- Validação manual concentrada em repos de exemplo: dos 66 alertas validados, só 6 são de repos de produção (54 exemplo-tutorial, 6 ctf-inseguro). A precisão estimada reflete sobretudo código de exemplo/tutorial e pode não generalizar para IaC de produção. Reportar a precisão também por tipo de repo, com o n de cada estrato.
 
 ## E3 — clone e snapshots
 - Script: scripts/e3-clonar.py. Clone parcial (`--filter=blob:none`) em data/repos/, checkout destacado, sem submódulos. Resultado: results/e3/snapshots.csv (repo, branch padrão, commit, data do commit, nº de .tf); log em results/raw/e3-clonar.log.
@@ -121,12 +122,21 @@
 - Coincidência: mesmo repo e arquivo, linha do GLITCH dentro do intervalo do recurso do Checkov, regra mapeada para o smell. Escopos: todos e sem pastas de exemplo/teste. results/e3/sobreposicao.{csv,md}.
 
 ## E3 — amostra de validação (scripts/e3-amostra-validacao.py)
-- Só os smells que existem no artigo original: sec_hard_secr, sec_hard_pass, sec_hard_user, sec_susp_comm, sec_https, sec_invalid_bind, sec_weak_crypt, sec_def_admin, sec_empty_pass, sec_integrity_policy. Os smells específicos de Terraform (logging, key_management, missing_encryption, access_control etc.) ficam só na tabela de sobreposição, sem validação manual.
-  - Obs.: o smell do artigo é "No integrity check" (sec_no_int_check), que deu 0 alertas em Terraform; sec_integrity_policy (tag de imagem mutável/monitoramento de integridade) é do conjunto Terraform. Incluído por decisão da autora.
-- Até 10 alertas por smell, sorteio simples com seed 2205; smells com ≤ 10 alertas entram inteiros (5 de 10: def_admin 5, empty_pass 1, hard_pass 5, hard_secr 5, integrity_policy 10). Total 76. Ordem embaralhada.
-- (Uma versão anterior com os 27 smells e 230 alertas foi substituída antes da rotulagem.)
+- Só os smells que existem no artigo original e têm alertas em Terraform: sec_hard_secr, sec_hard_pass, sec_hard_user, sec_susp_comm, sec_https, sec_invalid_bind, sec_weak_crypt, sec_def_admin, sec_empty_pass. Os smells específicos de Terraform (logging, key_management, missing_encryption, access_control, integrity_policy etc.) ficam só na tabela de sobreposição, sem validação manual.
+- Até 10 alertas por smell, sorteio simples com seed 2205; smells com ≤ 10 alertas entram inteiros (4 de 9: def_admin 5, empty_pass 1, hard_pass 5, hard_secr 5). Total 66. Ordem embaralhada.
+- Versões anteriores, substituídas antes da rotulagem: 27 smells/230 alertas; depois 10 smells/76 alertas (com sec_integrity_policy, retirado porque não é o smell do artigo).
 - Trecho = linhas L-3..L+6 do arquivo no snapshot. A coincidência com o Checkov fica de fora de propósito (evitar viés).
-- Composição: exemplo-tutorial 55, ctf-inseguro 15, producao 6.
+- Critério de VP/FP: definições do artigo original (seção 2), no topo de results/e3/validacao-glitch.md. O artigo tem um só smell "Hard-coded secret" (usuários e senhas incluídos); o GLITCH atual o divide em sec_hard_secr, sec_hard_pass e sec_hard_user, e os três usam essa definição.
+- Composição: exemplo-tutorial 54, ctf-inseguro 6, producao 6.
+- Rótulos VP/FP propostos pelo Claude (scripts/e3-propor-rotulos.py) e revisados pela autora (coluna revisado). Critério: definições do artigo ao pé da letra, mais as regras extras da autora: hard_secr/hard_pass VP se o valor literal é segredo/senha (mesmo de exemplo), FP se variável, string vazia ou nome de recurso; hard_user VP se há nome de usuário literal; susp_comm VP só com indicação de defeito/pendência (TODO, FIXME, HACK, bug), FP se só link ou comentário comum; weak_crypt FP quando MD5/SHA-1 não é usado para segurança (ex.: filemd5 para etag); invalid_bind VP quando 0.0.0.0 é atribuído a serviço ou regra de rede. Dúvida real: justificativa "dúvida: …" e vp_fp vazio.
+- Regras decididas na revisão da autora (aplicadas em scripts/e3-propor-rotulos.py):
+  - https: recurso web sem https_only = VP ("configuração aceita HTTP sem TLS (https_only ausente)"). São 5 (ids 3, 26, 30, 40, 61), marcados com criterio_https=atributo_ausente; a precisão do https é reportada com e sem eles, porque a definição do artigo fala em "using HTTP" e esses alertas são omissão de atributo, não uso de URL http://.
+  - invalid_bind em regra de egress = FP ("regra de saída, não expõe o serviço"): ids 36, 52, 57. Ingress, firewall do GCP e firewall do Azure SQL (0.0.0.0–0.0.0.0) = VP. Rotas 0.0.0.0/0 em route table = FP (não é serviço nem regra de acesso).
+  - #63 = FP: a linha apontada é a lista except da network policy do K8s (exceção de bloqueio).
+  - def_admin com leitura estrita de "specifying default users": só usuário padrão do sistema é VP (Administrator do Windows); nomes escolhidos pelo autor que contêm "admin" (psqladmin, adminuser, sqladmin) = FP.
+  - hard_user com usuário padrão de SO (ubuntu, ec2-user, Administrator) = VP (há nome de usuário literal). São 6 (ids 15, 27, 28, 50, 51, 55), marcados com criterio_user=usuario_padrao, para citar na discussão a precisão do hard_user sem eles (usuário padrão de SO não é segredo no sentido usual).
+- Revisão da autora: as 66 linhas com revisado=sim, sem mudança de rótulo em relação à proposta com as regras acima.
+- Precisão: scripts/e3-precisao.py → results/e3/precisao.{csv,md}, por smell (mais a linha "Hard-coded secret" do artigo = hard_secr+hard_pass+hard_user), por tipo de repo, https com/sem atributo ausente, hard_user com/sem usuário padrão de SO e geral; IC 95% de Wilson. O script só roda com todas as linhas revisado=sim. A precisão é da amostra (até 10 por smell), sem ponderar pelo total de alertas de cada smell.
 
 ## E3 — versão do Python do GLITCH
 - pyproject do GLITCH (21db8c4): `python = "^3.10"` (>= 3.10, < 4.0). O Dockerfile oficial usa python:3.14-slim-trixie; usamos o mesmo.
@@ -162,3 +172,19 @@
 - Outras quedas: valores vazios ('') deixaram de ser hard_pass (coerente com null_values); valores booleanos/expressões ('True', pick(...)) deixaram de ser hard_user/def_admin (Puppet hard_user 37 → 29, hard_pass 14 → 8).
 - Diferenças pequenas: Chef def_admin 16 → 15, no_default_switch 19 → 20, hard_user com 2 locais novos e 2 a menos; weak_crypt Ansible 0 → 1 (lista images em vars com md5sum de imagem baixada; a versão atual reporta na linha do bloco images, 19), Chef 2 → 2 com locais diferentes (sai um SQL com "md5" na linha 125; entram "md5" na linha 129 e require 'digest/sha1'). Puppet invalid_bind mesmo número, mas linha 81 → 84 no mesmo arquivo (mudança na linha reportada).
 - Sem precisão e recall (fora do escopo do E2). A comparação de locais por arquivo+linha foi só diagnóstica, para explicar as diferenças.
+## E3 — achado: No integrity check desativado em Terraform
+- O smell do artigo "No integrity check" é o sec_no_int_check do GLITCH, e deu 0 alertas nos 30 repos. Não é ausência de ocorrências: o smell é implementado em Rego (rego/queries/security/sec_no_int_check.rego) e usa as listas `download_extensions` e `checksum` da configuração. Em configs/terraform.ini as duas são vazias (`download_extensions = []`, `checksum = []`), enquanto configs/default.ini tem extensões (iso, tar, zip…) e checksums (gpg, checksum). Ou seja, na versão atual (21db8c4) o smell fica desativado para Terraform pela própria configuração.
+- Consequência: dos 9 smells de segurança do artigo, a extensão Terraform não cobre No integrity check (e não teve alertas de Missing default case statement). O sec_integrity_policy de Terraform é outro smell (tag de imagem mutável, monitoramento de integridade de VM).
+- Observação relacionada: como sec_no_int_check é em Rego, ele também não rodaria com o Dockerfile oficial (sem a lib Rego).
+
+## E3 — revisão do mapeamento Checkov → GLITCH
+- Regra da revisão: mantém o mapeamento se a configuração do GLITCH (configs/terraform.ini) verifica o mesmo atributo que o check do Checkov.
+  - CKV_AWS_338 (retenção de logs ≥ 1 ano): sec_logging verifica retention_in_days de aws_cloudwatch_log_group → mantido. (A semântica difere: o GLITCH aceita qualquer valor da lista de 1 a 3653 dias; o Checkov exige ≥ 365.)
+  - CKV_AWS_163 (ECR scan_on_push): o GLITCH verifica scan_on_push em missing_threats_detection_alerts, não em integrity_policy → retirado de sec_integrity_policy.
+- Decisões diretas: CKV_AWS_382 (egress 0.0.0.0/0) só com sec_invalid_bind; CKV_AZURE_206 (replicação do Storage do Azure) sem mapeamento.
+- Implementado como exceções por ID (REVISAO em scripts/e3-mapeamento.py); as 20 regras com mais alertas têm revisado=sim no CSV, as demais seguem como proposta.
+- Resultado: 125 de 328 regras mapeadas, 781 de 2150 alertas do Checkov. Mudanças na sobreposição (escopo todos): integrity_policy Checkov 39 → 10 locais (coincidem 48,7% → 100%; sobra só o CKV_AWS_51, ECR com tag imutável, o mesmo atributo do GLITCH); network_security_rules Checkov 58 → 38 (10,3% → 15,8%); replication Checkov 46 → 28.
+- CKV_K8S_14 (tag de imagem de container K8s fixa, não latest): pela mesma regra, sem correspondência. O sec_integrity_policy do GLITCH só verifica image_tag_mutability (aws_ecr_repository) e enable_integrity_monitoring/enable_vtpm (google_compute_instance) → retirado de sec_integrity_policy.
+
+## E3 — correção no mascaramento
+- Ao refazer a amostra, o e3-mascarar.py não encontrou valores porque os buscava no alertas.csv já mascarado, e os trechos novos (lidos dos arquivos do snapshot) saíram com credenciais. Corrigido: os valores agora vêm também do alertas.csv sem máscara em data/sem-mascara/ e das linhas '>>' da validação; o script aborta se sobrar algum valor nos arquivos versionados.
