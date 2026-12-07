@@ -1,329 +1,329 @@
-check_id,check_name,n_alertas,smells_glitch,criterio
-CKV_K8S_21,The default namespace should not be used,65,,
-CKV_TF_1,Ensure Terraform module sources use a commit hash,58,,
-CKV_K8S_28,Minimize the admission of containers with the NET_RAW capability,29,,
-CKV_K8S_43,Image should use digest,29,,
-CKV_K8S_9,Readiness Probe Should be Configured,29,,
-CKV_AWS_79,Ensure Instance Metadata Service Version 1 is not enabled,27,,
-CKV_K8S_8,Liveness Probe Should be Configured,27,,
-CKV2_AWS_41,Ensure an IAM role is attached to EC2 instance,26,,
-CKV_AWS_126,Ensure that detailed monitoring is enabled for EC2 instances,26,,
-CKV_AWS_135,Ensure that EC2 is EBS optimized,26,,
-CKV_K8S_14,Image Tag should be fixed - not latest or blank,26,sec_integrity_policy,integridade de imagem (tag imutável/scan)
-CKV_AWS_23,Ensure every security group and rule has a description,25,sec_naming,descrição em grupo/regra de segurança
-CKV2_AWS_62,Ensure S3 buckets should have event notifications enabled,24,,
-CKV_AWS_144,Ensure that S3 bucket has cross-region replication enabled,23,sec_replication,replicação entre regiões
-CKV2_AWS_61,Ensure that an S3 bucket has a lifecycle configuration,22,,
-CKV_AWS_158,Ensure that CloudWatch Log Group is encrypted by KMS,22,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_AWS_18,Ensure the S3 bucket has access logging enabled,22,sec_logging,logging
-CKV_AWS_338,Ensure CloudWatch log groups retains logs for at least 1 year,21,sec_logging,logging
-CKV_AWS_145,Ensure that S3 buckets are encrypted with KMS by default,20,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_AWS_382,Ensure no security groups allow egress from 0.0.0.0:0 to port -1,20,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0)
-CKV2_AWS_6,Ensure that S3 bucket has a Public Access block,19,sec_access_control,acesso público
-CKV2_AZURE_1,Ensure storage for critical data are encrypted with Customer Managed Key,19,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV2_AZURE_33,Ensure storage account is configured with private endpoint,19,,
-CKV2_AZURE_38,Ensure soft-delete is enabled on Azure storage account,19,,
-CKV2_AZURE_40,Ensure storage account is not configured with Shared Key authorization,19,,
-CKV2_AZURE_41,Ensure storage account is configured with SAS expiration policy,19,,
-CKV2_AZURE_47,Ensure storage account is configured without blob anonymous access,19,sec_access_control,acesso público
-CKV_AWS_21,Ensure all data stored in the S3 bucket have versioning enabled,19,sec_versioning,versionamento
-CKV_AZURE_168,Ensure Azure Kubernetes Cluster (AKS) nodes should use a minimum number of 50 pods.,19,,
-CKV_AZURE_227,"Ensure that the AKS cluster encrypt temp disks, caches, and data flows between Compute and Storage resources",19,sec_missing_encryption,criptografia ausente
-CKV2_AZURE_31,Ensure VNET subnet is configured with a Network Security Group (NSG),18,,
-CKV_AZURE_190,Ensure that Storage blobs restrict public access,18,sec_access_control,acesso público
-CKV_AZURE_206,Ensure that Storage Accounts use replication,18,sec_replication,replicação entre regiões
-CKV_AZURE_44,Ensure Storage Account is using the latest version of TLS encryption,18,sec_ssl_tls_policy,versão/política TLS/SSL
-CKV_AZURE_50,Ensure Virtual Machine Extensions are not Installed,18,,
-CKV_AZURE_59,Ensure that Storage accounts disallow public access,18,sec_access_control,acesso público
-CKV_K8S_29,"Apply security context to your pods, deployments and daemon_sets",18,,
-CKV_TF_2,Ensure Terraform module sources use a tag with a version number,18,,
-CKV_AWS_136,Ensure that ECR repositories are encrypted using KMS,16,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_K8S_30,Apply security context to your pods and containers,16,,
-CKV_AWS_163,Ensure ECR image scanning on push is enabled,15,sec_integrity_policy,integridade de imagem (tag imutável/scan)
-CKV_AWS_8,Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted,15,sec_missing_encryption,criptografia ausente
-CKV_GCP_32,Ensure 'Block Project-wide SSH keys' is enabled for VM instances,15,sec_key_management,block-project-ssh-keys (atributo igual ao do GLITCH)
-CKV_AWS_24,Ensure no security groups allow ingress from 0.0.0.0:0 to port 22,14,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0)
-CKV_AZURE_33,"Ensure Storage logging is enabled for Queue service for read, write and delete requests",14,sec_logging,logging
-CKV_GCP_69,Ensure the GKE Metadata Server is Enabled,14,,
-CKV2_AWS_11,Ensure VPC flow logging is enabled in all VPCs,13,sec_logging,logging
-CKV2_AWS_12,Ensure the default security group of every VPC restricts all traffic,13,,
-CKV_AZURE_115,Ensure that AKS enables private clusters,13,,
-CKV_AZURE_117,Ensure that AKS uses disk encryption set,13,sec_missing_encryption,criptografia ausente
-CKV_AZURE_170,Ensure that AKS use the Paid Sku for its SLA,13,,
-CKV_AZURE_171,Ensure AKS cluster upgrade channel is chosen,13,,
-CKV_AZURE_172,Ensure autorotation of Secrets Store CSI Driver secrets for AKS clusters,13,,
-CKV_AZURE_226,Ensure ephemeral disks are used for OS disks,13,,
-CKV_AZURE_232,Ensure that only critical system pods run on system nodes,13,,
-CKV_AZURE_6,Ensure AKS has an API Server Authorized IP Ranges enabled,13,,
-CKV_K8S_22,Use read-only filesystem for containers where possible,13,,
-CKV_K8S_25,Minimize the admission of containers with added capability,13,,
-CKV_K8S_37,Minimise the admission of containers with capabilities assigned,13,,
-CKV_AZURE_116,Ensure that AKS uses Azure Policies Add-on,12,,
-CKV_AZURE_7,Ensure AKS cluster has Network Policy configured,12,,
-CKV2_AZURE_29,Ensure AKS cluster has Azure CNI networking enabled,11,,
-CKV_AWS_130,Ensure VPC subnets do not assign public IP by default,11,sec_public_ip,IP público associado
-CKV_AWS_186,Ensure S3 bucket Object is encrypted by KMS using a customer managed Key (CMK),11,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_AZURE_141,Ensure AKS local admin account is disabled,11,,
-CKV_GCP_39,Ensure Compute instances are launched with Shielded VM enabled,11,,
-CKV_AWS_51,Ensure ECR Image Tags are immutable,10,sec_integrity_policy,integridade de imagem (tag imutável/scan)
-CKV_AZURE_13,Ensure App Service Authentication is set on Azure App Service,10,sec_authentication,autenticação
-CKV_AZURE_17,Ensure the web app has 'Client Certificates (Incoming client certificates)' set,10,,
-CKV_AZURE_213,Ensure that App Service configures health check,10,,
-CKV_AZURE_4,Ensure AKS logging to Azure Monitoring is Configured,10,sec_logging,logging
-CKV_AZURE_63,Ensure that App service enables HTTP logging,10,sec_logging,logging
-CKV_AZURE_65,Ensure that App service enables detailed error messages,10,,
-CKV_AZURE_66,Ensure that App service enables failed request tracing,10,,
-CKV_AZURE_88,Ensure that app services use Azure Files,10,,
-CKV_GCP_26,Ensure that VPC Flow Logs is enabled for every subnet in a VPC Network,10,sec_logging,logging
-CKV_GCP_38,Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK),10,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_GCP_68,Ensure Secure Boot for Shielded GKE Nodes is Enabled,10,,
-CKV_K8S_15,Image Pull Policy should be Always,10,,
-CKV_AWS_260,Ensure no security groups allow ingress from 0.0.0.0:0 to port 80,9,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0)
-CKV_AZURE_14,Ensure web app redirects all HTTP traffic to HTTPS in Azure App Service,9,sec_https,HTTP sem TLS (exige HTTPS)
-CKV_AZURE_16,Ensure that Register with Azure Active Directory is enabled on App Service,9,,
-CKV_AZURE_71,Ensure that Managed identity provider is enabled for app services,9,,
-CKV_AZURE_78,Ensure FTP deployments are disabled,9,,
-CKV_GCP_114,Ensure public access prevention is enforced on Cloud Storage bucket,9,sec_access_control,acesso público
-CKV_AWS_355,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions",8,,
-CKV_AWS_394,Ensure aws_availability_zones data source pins zone identity so its result set does not silently expand when AWS adds an Availability Zone,8,,
-CKV_AZURE_119,Ensure that Network Interfaces don't use public IPs,8,sec_public_ip,IP público associado
-CKV_AZURE_18,Ensure that 'HTTP Version' is the latest if used to run the web app,8,,
-CKV_GCP_40,Ensure that Compute instances do not have public IP addresses,8,sec_public_ip,IP público associado
-CKV_GCP_62,Bucket should log access,8,sec_logging,logging
-CKV2_AWS_5,Ensure that Security Groups are attached to another resource,7,,
-CKV_AZURE_1,Ensure Azure Instance does not use basic authentication(Use SSH Key Instead),7,sec_authentication,autenticação
-CKV_AZURE_151,Ensure Windows VM enables encryption,7,sec_missing_encryption,criptografia ausente
-CKV_GCP_10,Ensure 'Automatic node upgrade' is enabled for Kubernetes Clusters,7,,
-CKV_GCP_36,Ensure that IP forwarding is not enabled on Instances,7,,
-CKV_GCP_74,Ensure that private_ip_google_access is enabled for Subnet,7,,
-CKV_GCP_78,Ensure Cloud storage has versioning enabled,7,sec_versioning,versionamento
-CKV_GCP_83,Ensure PubSub Topics are encrypted with Customer Supplied Encryption Keys (CSEK),7,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_GCP_12,Ensure Network Policy is enabled on Kubernetes Engine Clusters,6,,
-CKV_GCP_13,Ensure client certificate authentication to Kubernetes Engine Clusters is disabled,6,sec_authentication,autenticação
-CKV_GCP_20,Ensure master authorized networks is set to enabled in GKE clusters,6,,
-CKV_GCP_25,Ensure Kubernetes Cluster is created with Private cluster enabled,6,,
-CKV_GCP_61,Enable VPC Flow Logs and Intranode Visibility,6,sec_logging,logging
-CKV_GCP_64,Ensure clusters are created with Private Nodes,6,,
-CKV_GCP_65,Manage Kubernetes RBAC users with Google Groups for GKE,6,,
-CKV_GCP_66,Ensure use of Binary Authorization,6,,
-CKV_GCP_9,Ensure 'Automatic node repair' is enabled for Kubernetes Clusters,6,,
-CKV2_AZURE_21,Ensure Storage logging is enabled for Blob service for read requests,5,sec_logging,logging
-CKV_AWS_119,Ensure DynamoDB Tables are encrypted using a KMS Customer Managed CMK,5,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_AWS_25,Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389,5,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0)
-CKV_AWS_28,Ensure DynamoDB point in time recovery (backup) is enabled,5,,
-CKV_AWS_386,Reduce potential for WhoAMI cloud image name confusion attack,5,,
-CKV_AWS_70,Ensure S3 bucket does not allow an action with any Principal,5,,
-CKV_AZURE_109,Ensure that key vault allows firewall rules settings,5,,
-CKV_AZURE_110,Ensure that key vault enables purge protection,5,,
-CKV_AZURE_139,Ensure ACR set to disable public networking,5,,
-CKV_AZURE_149,Ensure that Virtual machine does not enable password authentication,5,sec_authentication,autenticação
-CKV_AZURE_164,Ensures that ACR uses signed/trusted images,5,,
-CKV_AZURE_165,Ensure geo-replicated container registries to match multi-region container deployments.,5,sec_replication,replicação entre regiões
-CKV_AZURE_166,"Ensure container image quarantine, scan, and mark images verified",5,,
-CKV_AZURE_167,Ensure a retention policy is set to cleanup untagged manifests.,5,,
-CKV_AZURE_178,Ensure linux VM enables SSH with keys for secure communication,5,,
-CKV_AZURE_189,Ensure that Azure Key Vault disables public network access,5,,
-CKV_AZURE_212,Ensure App Service has a minimum number of instances for failover,5,,
-CKV_AZURE_222,Ensure that Azure Web App public network access is disabled,5,,
-CKV_AZURE_225,Ensure the App Service Plan is zone redundant,5,,
-CKV_AZURE_233,Ensure Azure Container Registry (ACR) is zone redundant,5,,
-CKV_AZURE_237,Ensure dedicated data endpoints are enabled.,5,,
-CKV_AZURE_42,Ensure the key vault is recoverable,5,,
-CKV_GCP_14,Ensure all Cloud SQL database instance have backup configuration enabled,5,,
-CKV_GCP_35,Ensure 'Enable connecting to serial ports' is not enabled for VM Instance,5,,
-CKV_GCP_6,Ensure all Cloud SQL database instance requires all incoming connections to use SSL,5,sec_ssl_tls_policy,versão/política TLS/SSL
-CKV_GCP_70,Ensure the GKE Release Channel is set,5,,
-CKV2_AWS_19,Ensure that all EIP addresses allocated to a VPC are attached to EC2 instances,4,,
-CKV2_AWS_32,Ensure CloudFront distribution has a response headers policy attached,4,,
-CKV2_AWS_47,Ensure AWS CloudFront attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability,4,,
-CKV2_AZURE_2,Ensure that Vulnerability Assessment (VA) is enabled on a SQL server by setting a Storage Account,4,,
-CKV2_AZURE_32,Ensure private endpoint is configured to key vault,4,,
-CKV2_GCP_18,Ensure GCP network defines a firewall and does not use the default firewall,4,,
-CKV_AWS_111,Ensure IAM policies does not allow write access without constraints,4,sec_sensitive_iam_action,ação IAM sensível sem restrição
-CKV_AWS_115,Ensure that AWS Lambda function is configured for function-level concurrent execution limit,4,,
-CKV_AWS_116,Ensure that AWS Lambda function is configured for a Dead Letter Queue(DLQ),4,,
-CKV_AWS_117,Ensure that AWS Lambda function is configured inside a VPC,4,,
-CKV_AWS_174,Verify CloudFront Distribution Viewer Certificate is using TLS v1.2 or higher,4,sec_ssl_tls_policy,versão/política TLS/SSL
-CKV_AWS_189,Ensure EBS Volume is encrypted by KMS using a customer managed Key (CMK),4,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_AWS_20,S3 Bucket has an ACL defined which allows public READ access.,4,sec_access_control,acesso público
-CKV_AWS_26,Ensure all data stored in the SNS topic is encrypted,4,sec_missing_encryption,criptografia ausente
-CKV_AWS_27,Ensure all data stored in the SQS queue is encrypted,4,sec_missing_encryption,criptografia ausente
-CKV_AWS_272,Ensure AWS Lambda function is configured to validate code-signing,4,,
-CKV_AWS_273,Ensure access is controlled through SSO and not AWS IAM defined users,4,,
-CKV_AWS_3,Ensure all data stored in the EBS is securely encrypted,4,sec_missing_encryption,criptografia ausente
-CKV_AWS_310,Ensure CloudFront distributions should have origin failover configured,4,,
-CKV_AWS_356,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions",4,,
-CKV_AWS_374,Ensure AWS CloudFront web distribution has geo restriction enabled,4,,
-CKV_AWS_379,Ensure AWS S3 bucket is configured with secure data transport policy,4,,
-CKV_AWS_50,X-Ray tracing is enabled for Lambda,4,,
-CKV_AWS_68,CloudFront Distribution should have WAF enabled,4,sec_firewall_misconfig,WAF
-CKV_AWS_7,Ensure rotation for customer created CMKs is enabled,4,,
-CKV_AZURE_10,Ensure that SSH access is restricted from the internet,4,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0)
-CKV_AZURE_23,Ensure that 'Auditing' is set to 'On' for SQL servers,4,sec_logging,logging
-CKV_AZURE_24,Ensure that 'Auditing' Retention is 'greater than 90 days' for SQL servers,4,sec_logging,logging
-CKV_AZURE_34,Ensure that 'Public access level' is set to Private for blob containers,4,sec_access_control,acesso público
-CKV2_AWS_2,Ensure that only encrypted EBS volumes are attached to EC2 instances,3,sec_missing_encryption,criptografia ausente
-CKV2_AWS_54,Ensure AWS CloudFront distribution is using secure SSL protocols for HTTPS communication,3,sec_ssl_tls_policy,versão/política TLS/SSL
-CKV2_AWS_57,Ensure Secrets Manager secrets should have automatic rotation enabled,3,,
-CKV2_AWS_60,Ensure RDS instance with copy tags to snapshots is enabled,3,,
-CKV2_AWS_64,Ensure KMS key Policy is defined,3,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV2_GCP_5,Ensure that Cloud Audit Logging is configured properly across all services and all users from a project,3,sec_logging,logging
-CKV_AWS_109,Ensure IAM policies does not allow permissions management / resource exposure without constraints,3,sec_sensitive_iam_action,ação IAM sensível sem restrição
-CKV_AWS_118,Ensure that enhanced monitoring is enabled for Amazon RDS instances,3,,
-CKV_AWS_124,Ensure that CloudFormation stacks are sending event notifications to an SNS topic,3,,
-CKV_AWS_129,Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled,3,sec_logging,logging
-CKV_AWS_149,Ensure that Secrets Manager secret is encrypted using KMS CMK,3,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_AWS_157,Ensure that RDS instances have Multi-AZ enabled,3,,
-CKV_AWS_16,Ensure all data stored in the RDS is securely encrypted at rest,3,sec_missing_encryption,criptografia ausente
-CKV_AWS_185,Ensure Kinesis Stream is encrypted by KMS using a customer managed Key (CMK),3,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_AWS_226,Ensure DB instance gets all minor upgrades automatically,3,,
-CKV_AWS_277,Ensure no security groups allow ingress from 0.0.0.0:0 to port -1,3,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0)
-CKV_AWS_290,Ensure IAM policies does not allow write access without constraints,3,sec_sensitive_iam_action,ação IAM sensível sem restrição
-CKV_AWS_293,Ensure that AWS database instances have deletion protection enabled,3,,
-CKV_AWS_305,Ensure CloudFront distribution has a default root object configured,3,,
-CKV_AWS_363,Ensure Lambda Runtime is not deprecated,3,,
-CKV_AWS_43,Ensure Kinesis Stream is securely encrypted,3,sec_missing_encryption,criptografia ausente
-CKV_AWS_66,Ensure that CloudWatch Log Group specifies retention days,3,sec_logging,logging
-CKV_AWS_86,Ensure CloudFront distribution has Access Logging enabled,3,sec_logging,logging
-CKV_AWS_88,EC2 instance should not have public IP.,3,sec_public_ip,IP público associado
-CKV_AZURE_114,"Ensure that key vault secrets have ""content_type"" set",3,,
-CKV_AZURE_160,Ensure that HTTP (port 80) access is restricted from the internet,3,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0)
-CKV_AZURE_41,Ensure that the expiration date is set on all secrets,3,,
-CKV_GCP_102,Ensure that GCP Cloud Run services are not anonymously or publicly accessible,3,sec_access_control,acesso público
-CKV_GCP_117,Ensure basic roles are not used at project level.,3,,
-CKV_GCP_23,Ensure Kubernetes Cluster is created with Alias IP ranges enabled,3,,
-CKV_GCP_28,Ensure that Cloud Storage bucket is not anonymously or publicly accessible,3,sec_access_control,acesso público
-CKV_GCP_79,Ensure SQL database is using latest Major version,3,,
-CKV2_AWS_10,Ensure CloudTrail trails are integrated with CloudWatch Logs,2,sec_logging,logging
-CKV2_AWS_16,Ensure that Auto Scaling is enabled on your DynamoDB tables,2,,
-CKV2_AWS_20,Ensure that ALB redirects HTTP requests into HTTPS ones,2,sec_https,HTTP sem TLS (exige HTTPS)
-CKV2_AWS_28,Ensure public facing ALB are protected by WAF,2,sec_firewall_misconfig,WAF
-CKV2_AWS_30,Ensure Postgres RDS as aws_db_instance has Query Logging enabled,2,sec_logging,logging
-CKV2_AWS_53,Ensure AWS API gateway request is validated,2,,
-CKV2_AWS_71,Ensure AWS ACM Certificate domain name does not include wildcards,2,,
-CKV2_AZURE_10,Ensure that Microsoft Antimalware is configured to automatically updates for Virtual Machines,2,,
-CKV2_AZURE_12,Ensure that virtual machines are backed up using Azure Backup,2,,
-CKV2_AZURE_27,Ensure Azure AD authentication is enabled for Azure SQL (MSSQL),2,sec_authentication,autenticação
-CKV2_AZURE_39,Ensure Azure VM is not configured with public IP and serial console access,2,sec_public_ip,IP público associado
-CKV2_AZURE_45,Ensure Microsoft SQL server is configured with private endpoint,2,,
-CKV2_AZURE_7,Ensure that Azure Active Directory Admin is configured,2,,
-CKV2_AZURE_8,Ensure the storage container storing the activity logs is not publicly accessible,2,sec_logging,logging
-CKV2_GCP_13,Ensure PostgreSQL database flag 'log_duration' is set to 'on',2,,
-CKV2_GCP_20,Ensure MySQL DB instance has point-in-time recovery backup configured,2,,
-CKV_AWS_103,Ensure that load balancer is using at least TLS 1.2,2,sec_ssl_tls_policy,versão/política TLS/SSL
-CKV_AWS_150,Ensure that Load Balancer has deletion protection enabled,2,,
-CKV_AWS_173,Check encryption settings for Lambda environmental variable,2,sec_missing_encryption,criptografia ausente
-CKV_AWS_2,Ensure ALB protocol is HTTPS,2,sec_https,HTTP sem TLS (exige HTTPS)
-CKV_AWS_217,Ensure Create before destroy for API deployments,2,,
-CKV_AWS_237,Ensure Create before destroy for API Gateway,2,,
-CKV_AWS_252,Ensure CloudTrail defines an SNS Topic,2,sec_logging,logging
-CKV_AWS_274,"Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy",2,,
-CKV_AWS_314,Ensure CodeBuild project environments have a logging configuration,2,sec_logging,logging
-CKV_AWS_333,Ensure ECS services do not have public IP addresses assigned to them automatically,2,sec_public_ip,IP público associado
-CKV_AWS_35,Ensure CloudTrail logs are encrypted at rest using KMS CMKs,2,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_AWS_354,Ensure RDS Performance Insights are encrypted using KMS CMKs,2,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_AWS_36,Ensure CloudTrail log file validation is enabled,2,sec_logging,logging
-CKV_AWS_378,Ensure AWS Load Balancer doesn't use HTTP protocol,2,,
-CKV_AWS_59,Ensure there is no open access to back-end resources through API,2,,
-CKV_AWS_65,Ensure container insights are enabled on ECS cluster,2,,
-CKV_AWS_91,Ensure the ELBv2 (Application/Network) has access logging enabled,2,sec_logging,logging
-CKV_AWS_92,Ensure the ELB has access logging enabled,2,sec_logging,logging
-CKV_AZURE_113,Ensure that SQL server disables public network access,2,,
-CKV_AZURE_120,Ensure that Application Gateway enables WAF,2,sec_firewall_misconfig,WAF
-CKV_AZURE_137,Ensure ACR admin account is disabled,2,,
-CKV_AZURE_211,Ensure App Service plan suitable for production use,2,,
-CKV_AZURE_217,Ensure Azure Application gateways listener that allow connection requests over HTTP,2,,
-CKV_AZURE_218,Ensure Application Gateway defines secure protocols for in transit communication,2,,
-CKV_AZURE_224,Ensure that the Ledger feature is enabled on database that requires cryptographic proof and nonrepudiation of data integrity,2,,
-CKV_AZURE_229,Ensure the Azure SQL Database Namespace is zone redundant,2,,
-CKV_AZURE_251,Ensure Azure Virtual Machine disks are configured without public network access,2,,
-CKV_AZURE_52,Ensure MSSQL is using the latest version of TLS encryption,2,sec_ssl_tls_policy,versão/política TLS/SSL
-CKV_AZURE_80,"Ensure that 'Net Framework' version is the latest, if used as a part of the web app",2,,
-CKV_AZURE_93,Ensure that managed disks use a specific set of disk encryption sets for the customer-managed key encryption,2,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_GCP_106,Ensure Google compute firewall ingress does not allow unrestricted http port 80 access,2,,
-CKV_GCP_108,Ensure hostnames are logged for GCP PostgreSQL databases,2,,
-CKV_GCP_109,Ensure the GCP PostgreSQL database log levels are set to ERROR or lower,2,sec_logging,logging
-CKV_GCP_110,Ensure pgAudit is enabled for your GCP PostgreSQL database,2,sec_logging,logging
-CKV_GCP_111,Ensure GCP PostgreSQL logs SQL statements,2,sec_logging,logging
-CKV_GCP_137,Ensure GCP PostgreSQL 'log_error_verbosity' flag is set to 'default' or stricter,2,,
-CKV_GCP_138,Ensure MySQL database 'skip_show_database' flag is set to 'on',2,,
-CKV_GCP_145,Ensure GCP PostgreSQL 'log_statement' flag is set to 'ddl' or 'mod',2,,
-CKV_GCP_16,Ensure that DNSSEC is enabled for Cloud DNS,2,sec_dnssec,DNSSEC
-CKV_GCP_2,Ensure Google compute firewall ingress does not allow unrestricted ssh access,2,,
-CKV_GCP_21,Ensure Kubernetes Clusters are configured with Labels,2,,
-CKV_GCP_24,Ensure PodSecurityPolicy controller is enabled on the Kubernetes Engine Clusters,2,,
-CKV_GCP_49,Ensure roles do not impersonate or manage Service Accounts used at project level,2,,
-CKV_GCP_51,Ensure PostgreSQL database 'log_checkpoints' flag is set to 'on',2,,
-CKV_GCP_52,Ensure PostgreSQL database 'log_connections' flag is set to 'on',2,,
-CKV_GCP_53,Ensure PostgreSQL database 'log_disconnections' flag is set to 'on',2,,
-CKV_GCP_54,Ensure PostgreSQL database 'log_lock_waits' flag is set to 'on',2,,
-CKV_GCP_81,Ensure Big Query Datasets are encrypted with Customer Supplied Encryption Keys (CSEK),2,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_GIT_4,Ensure GitHub Actions secrets are encrypted,2,sec_missing_encryption,criptografia ausente
-CKV2_AWS_1,Ensure that all NACL are attached to subnets,1,,
-CKV2_AWS_22,Ensure an IAM User does not have access to the console,1,,
-CKV2_AWS_23,Route53 A Record has Attached Resource,1,sec_attached_resource,registro A do Route53 com recurso anexado
-CKV2_AWS_29,Ensure public API gateway are protected by WAF,1,sec_firewall_misconfig,WAF
-CKV2_AWS_38,Ensure Domain Name System Security Extensions (DNSSEC) signing is enabled for Amazon Route 53 public hosted zones,1,sec_dnssec,DNSSEC
-CKV2_AWS_39,Ensure Domain Name System (DNS) query logging is enabled for Amazon Route 53 hosted zones,1,sec_logging,logging
-CKV2_AWS_4,Ensure API Gateway stage have logging level defined as appropriate,1,sec_logging,logging
-CKV2_AWS_51,Ensure AWS API Gateway endpoints uses client certificate authentication,1,sec_authentication,autenticação
-CKV2_AWS_66,Ensure MWAA environment is not publicly accessible,1,sec_access_control,acesso público
-CKV2_AZURE_23,Ensure Azure spring cloud is configured with Virtual network (Vnet),1,,
-CKV2_AZURE_3,Ensure that VA setting Periodic Recurring Scans is enabled on a SQL server,1,,
-CKV2_AZURE_34,Ensure Azure SQL server firewall is not overly permissive,1,,
-CKV2_AZURE_4,Ensure Azure SQL server ADS VA Send scan reports to is configured,1,,
-CKV2_AZURE_42,Ensure Azure PostgreSQL server is configured with private endpoint,1,,
-CKV2_AZURE_5,Ensure that VA setting 'Also send email notifications to admins and subscription owners' is set for a SQL server,1,,
-CKV2_AZURE_6,Ensure 'Allow access to Azure services' for PostgreSQL Database Server is disabled,1,,
-CKV_AWS_120,Ensure API Gateway caching is enabled,1,,
-CKV_AWS_161,Ensure RDS database has IAM authentication enabled,1,sec_authentication,autenticação
-CKV_AWS_164,Ensure Transfer Server is not exposed publicly.,1,,
-CKV_AWS_17,Ensure all data stored in RDS is not publicly accessible,1,sec_access_control,acesso público
-CKV_AWS_195,Ensure Glue component has a security configuration associated,1,,
-CKV_AWS_206,Ensure API Gateway Domain uses a modern security Policy,1,,
-CKV_AWS_213,Ensure ELB Policy uses only secure protocols,1,,
-CKV_AWS_233,Ensure Create before destroy for ACM certificates,1,,
-CKV_AWS_258,Ensure that Lambda function URLs AuthType is not None,1,,
-CKV_AWS_289,Ensure IAM policies does not allow permissions management / resource exposure without constraints,1,sec_sensitive_iam_action,ação IAM sensível sem restrição
-CKV_AWS_312,Ensure Elastic Beanstalk environments have enhanced health reporting enabled,1,,
-CKV_AWS_315,Ensure EC2 Auto Scaling groups use EC2 launch templates,1,,
-CKV_AWS_340,Ensure Elastic Beanstalk managed platform updates are enabled,1,,
-CKV_AWS_364,Ensure that AWS Lambda function permissions delegated to AWS services are limited by SourceArn or SourceAccount,1,,
-CKV_AWS_380,Ensure AWS Transfer Server uses latest Security Policy,1,,
-CKV_AWS_389,Ensure AWS Auto Scaling group launch configuration doesn't have public IP address assignment enabled,1,sec_public_ip,IP público associado
-CKV_AWS_40,Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.),1,,
-CKV_AWS_67,Ensure CloudTrail is enabled in all Regions,1,sec_logging,logging
-CKV_AWS_73,Ensure API Gateway has X-Ray Tracing enabled,1,,
-CKV_AWS_76,Ensure API Gateway has Access Logging enabled,1,sec_logging,logging
-CKV_AZURE_102,Ensure that PostgreSQL server enables geo-redundant backups,1,,
-CKV_AZURE_128,Ensure that PostgreSQL server enables Threat detection policy,1,sec_threats_detection_alerts,detecção de ameaças/alertas
-CKV_AZURE_130,Ensure that PostgreSQL server enables infrastructure encryption,1,sec_missing_encryption,criptografia ausente
-CKV_AZURE_147,Ensure PostgreSQL is using the latest version of TLS encryption,1,sec_ssl_tls_policy,versão/política TLS/SSL
-CKV_AZURE_156,Ensure default Auditing policy for a SQL Server is configured to capture and retain the activity logs,1,sec_logging,logging
-CKV_AZURE_2,Ensure Azure managed disk has encryption enabled,1,sec_missing_encryption,criptografia ausente
-CKV_AZURE_214,Ensure App Service is set to be always on,1,,
-CKV_AZURE_228,Ensure the Azure Event Hub Namespace is zone redundant,1,,
-CKV_AZURE_244,Avoid the use of local users for Azure Storage unless necessary,1,,
-CKV_AZURE_3,Ensure that 'enable_https_traffic_only' is enabled,1,,
-CKV_AZURE_35,Ensure default network access rule for Storage Accounts is set to deny,1,,
-CKV_AZURE_43,Ensure Storage Accounts adhere to the naming rules,1,,
-CKV_AZURE_68,Ensure that PostgreSQL server disables public network access,1,,
-CKV_GCP_139,Ensure SQL Server database 'user connections' flag is set,1,,
-CKV_GCP_141,Ensure SQL Server database '3625' trace flag is set to 'on',1,,
-CKV_GCP_142,Ensure SQL Server database 'external scripts enabled' flag is set to 'off',1,,
-CKV_GCP_143,Ensure SQL Server database 'remote access' flag is set to 'off',1,,
-CKV_GCP_29,Ensure that Cloud Storage buckets have uniform bucket-level access enabled,1,,
-CKV_GCP_30,Ensure that instances are not configured to use the default service account,1,,
-CKV_GCP_31,Ensure that instances are not configured to use the default service account with full access to all Cloud APIs,1,,
-CKV_GCP_37,Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK),1,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_GCP_84,Ensure Artifact Registry Repositories are encrypted with Customer Supplied Encryption Keys (CSEK),1,sec_key_management,chave gerenciada pelo cliente (KMS/CMK)
-CKV_GIT_5,GitHub pull requests should require at least 2 approvals,1,,
-CKV_GIT_6,Ensure GitHub branch protection rules requires signed commits,1,,
-CKV_K8S_10,CPU requests should be set,1,,
-CKV_K8S_11,CPU Limits should be set,1,,
-CKV_K8S_12,Memory Limits should be set,1,,
-CKV_K8S_13,Memory requests should be set,1,,
-CKV_K8S_32,Ensure default seccomp profile set to docker/default or runtime/default,1,,
-CKV_K8S_36,Minimise the admission of containers with capabilities assigned,1,,
-CKV_K8S_6,Do not admit root containers,1,,
-CKV_K8S_7,Do not admit containers with the NET_RAW capability,1,,
+check_id,check_name,n_alertas,smells_glitch,criterio,revisado
+CKV_K8S_21,The default namespace should not be used,65,,,
+CKV_TF_1,Ensure Terraform module sources use a commit hash,58,,,
+CKV_K8S_28,Minimize the admission of containers with the NET_RAW capability,29,,,
+CKV_K8S_43,Image should use digest,29,,,
+CKV_K8S_9,Readiness Probe Should be Configured,29,,,
+CKV_AWS_79,Ensure Instance Metadata Service Version 1 is not enabled,27,,,
+CKV_K8S_8,Liveness Probe Should be Configured,27,,,
+CKV2_AWS_41,Ensure an IAM role is attached to EC2 instance,26,,,
+CKV_AWS_126,Ensure that detailed monitoring is enabled for EC2 instances,26,,,
+CKV_AWS_135,Ensure that EC2 is EBS optimized,26,,,
+CKV_K8S_14,Image Tag should be fixed - not latest or blank,26,,"revisão: sec_integrity_policy do GLITCH só verifica image_tag_mutability (ECR) e shielded VM (GCE), não a tag de imagem de container K8s",sim
+CKV_AWS_23,Ensure every security group and rule has a description,25,sec_naming,descrição em grupo/regra de segurança,sim
+CKV2_AWS_62,Ensure S3 buckets should have event notifications enabled,24,,,
+CKV_AWS_144,Ensure that S3 bucket has cross-region replication enabled,23,sec_replication,replicação entre regiões,sim
+CKV2_AWS_61,Ensure that an S3 bucket has a lifecycle configuration,22,,,
+CKV_AWS_158,Ensure that CloudWatch Log Group is encrypted by KMS,22,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),sim
+CKV_AWS_18,Ensure the S3 bucket has access logging enabled,22,sec_logging,logging,sim
+CKV_AWS_338,Ensure CloudWatch log groups retains logs for at least 1 year,21,sec_logging,revisão: GLITCH verifica retention_in_days de aws_cloudwatch_log_group em sec_logging,sim
+CKV_AWS_145,Ensure that S3 buckets are encrypted with KMS by default,20,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),sim
+CKV_AWS_382,Ensure no security groups allow egress from 0.0.0.0:0 to port -1,20,sec_invalid_bind,revisão: egress 0.0.0.0/0 só com sec_invalid_bind,sim
+CKV2_AWS_6,Ensure that S3 bucket has a Public Access block,19,sec_access_control,acesso público,sim
+CKV2_AZURE_1,Ensure storage for critical data are encrypted with Customer Managed Key,19,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),sim
+CKV2_AZURE_33,Ensure storage account is configured with private endpoint,19,,,
+CKV2_AZURE_38,Ensure soft-delete is enabled on Azure storage account,19,,,
+CKV2_AZURE_40,Ensure storage account is not configured with Shared Key authorization,19,,,
+CKV2_AZURE_41,Ensure storage account is configured with SAS expiration policy,19,,,
+CKV2_AZURE_47,Ensure storage account is configured without blob anonymous access,19,sec_access_control,acesso público,sim
+CKV_AWS_21,Ensure all data stored in the S3 bucket have versioning enabled,19,sec_versioning,versionamento,sim
+CKV_AZURE_168,Ensure Azure Kubernetes Cluster (AKS) nodes should use a minimum number of 50 pods.,19,,,
+CKV_AZURE_227,"Ensure that the AKS cluster encrypt temp disks, caches, and data flows between Compute and Storage resources",19,sec_missing_encryption,criptografia ausente,sim
+CKV2_AZURE_31,Ensure VNET subnet is configured with a Network Security Group (NSG),18,,,
+CKV_AZURE_190,Ensure that Storage blobs restrict public access,18,sec_access_control,acesso público,sim
+CKV_AZURE_206,Ensure that Storage Accounts use replication,18,,revisão: replicação do Azure (tipo de redundância) não corresponde ao sec_replication (S3 entre regiões),sim
+CKV_AZURE_44,Ensure Storage Account is using the latest version of TLS encryption,18,sec_ssl_tls_policy,versão/política TLS/SSL,sim
+CKV_AZURE_50,Ensure Virtual Machine Extensions are not Installed,18,,,
+CKV_AZURE_59,Ensure that Storage accounts disallow public access,18,sec_access_control,acesso público,sim
+CKV_K8S_29,"Apply security context to your pods, deployments and daemon_sets",18,,,
+CKV_TF_2,Ensure Terraform module sources use a tag with a version number,18,,,
+CKV_AWS_136,Ensure that ECR repositories are encrypted using KMS,16,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),sim
+CKV_K8S_30,Apply security context to your pods and containers,16,,,
+CKV_AWS_163,Ensure ECR image scanning on push is enabled,15,,"revisão: GLITCH verifica scan_on_push em missing_threats_detection_alerts, não em integrity_policy",sim
+CKV_AWS_8,Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted,15,sec_missing_encryption,criptografia ausente,sim
+CKV_GCP_32,Ensure 'Block Project-wide SSH keys' is enabled for VM instances,15,sec_key_management,block-project-ssh-keys (atributo igual ao do GLITCH),
+CKV_AWS_24,Ensure no security groups allow ingress from 0.0.0.0:0 to port 22,14,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0),
+CKV_AZURE_33,"Ensure Storage logging is enabled for Queue service for read, write and delete requests",14,sec_logging,logging,
+CKV_GCP_69,Ensure the GKE Metadata Server is Enabled,14,,,
+CKV2_AWS_11,Ensure VPC flow logging is enabled in all VPCs,13,sec_logging,logging,
+CKV2_AWS_12,Ensure the default security group of every VPC restricts all traffic,13,,,
+CKV_AZURE_115,Ensure that AKS enables private clusters,13,,,
+CKV_AZURE_117,Ensure that AKS uses disk encryption set,13,sec_missing_encryption,criptografia ausente,
+CKV_AZURE_170,Ensure that AKS use the Paid Sku for its SLA,13,,,
+CKV_AZURE_171,Ensure AKS cluster upgrade channel is chosen,13,,,
+CKV_AZURE_172,Ensure autorotation of Secrets Store CSI Driver secrets for AKS clusters,13,,,
+CKV_AZURE_226,Ensure ephemeral disks are used for OS disks,13,,,
+CKV_AZURE_232,Ensure that only critical system pods run on system nodes,13,,,
+CKV_AZURE_6,Ensure AKS has an API Server Authorized IP Ranges enabled,13,,,
+CKV_K8S_22,Use read-only filesystem for containers where possible,13,,,
+CKV_K8S_25,Minimize the admission of containers with added capability,13,,,
+CKV_K8S_37,Minimise the admission of containers with capabilities assigned,13,,,
+CKV_AZURE_116,Ensure that AKS uses Azure Policies Add-on,12,,,
+CKV_AZURE_7,Ensure AKS cluster has Network Policy configured,12,,,
+CKV2_AZURE_29,Ensure AKS cluster has Azure CNI networking enabled,11,,,
+CKV_AWS_130,Ensure VPC subnets do not assign public IP by default,11,sec_public_ip,IP público associado,
+CKV_AWS_186,Ensure S3 bucket Object is encrypted by KMS using a customer managed Key (CMK),11,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_AZURE_141,Ensure AKS local admin account is disabled,11,,,
+CKV_GCP_39,Ensure Compute instances are launched with Shielded VM enabled,11,,,
+CKV_AWS_51,Ensure ECR Image Tags are immutable,10,sec_integrity_policy,integridade de imagem (tag imutável/scan),
+CKV_AZURE_13,Ensure App Service Authentication is set on Azure App Service,10,sec_authentication,autenticação,
+CKV_AZURE_17,Ensure the web app has 'Client Certificates (Incoming client certificates)' set,10,,,
+CKV_AZURE_213,Ensure that App Service configures health check,10,,,
+CKV_AZURE_4,Ensure AKS logging to Azure Monitoring is Configured,10,sec_logging,logging,
+CKV_AZURE_63,Ensure that App service enables HTTP logging,10,sec_logging,logging,
+CKV_AZURE_65,Ensure that App service enables detailed error messages,10,,,
+CKV_AZURE_66,Ensure that App service enables failed request tracing,10,,,
+CKV_AZURE_88,Ensure that app services use Azure Files,10,,,
+CKV_GCP_26,Ensure that VPC Flow Logs is enabled for every subnet in a VPC Network,10,sec_logging,logging,
+CKV_GCP_38,Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK),10,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_GCP_68,Ensure Secure Boot for Shielded GKE Nodes is Enabled,10,,,
+CKV_K8S_15,Image Pull Policy should be Always,10,,,
+CKV_AWS_260,Ensure no security groups allow ingress from 0.0.0.0:0 to port 80,9,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0),
+CKV_AZURE_14,Ensure web app redirects all HTTP traffic to HTTPS in Azure App Service,9,sec_https,HTTP sem TLS (exige HTTPS),
+CKV_AZURE_16,Ensure that Register with Azure Active Directory is enabled on App Service,9,,,
+CKV_AZURE_71,Ensure that Managed identity provider is enabled for app services,9,,,
+CKV_AZURE_78,Ensure FTP deployments are disabled,9,,,
+CKV_GCP_114,Ensure public access prevention is enforced on Cloud Storage bucket,9,sec_access_control,acesso público,
+CKV_AWS_355,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions",8,,,
+CKV_AWS_394,Ensure aws_availability_zones data source pins zone identity so its result set does not silently expand when AWS adds an Availability Zone,8,,,
+CKV_AZURE_119,Ensure that Network Interfaces don't use public IPs,8,sec_public_ip,IP público associado,
+CKV_AZURE_18,Ensure that 'HTTP Version' is the latest if used to run the web app,8,,,
+CKV_GCP_40,Ensure that Compute instances do not have public IP addresses,8,sec_public_ip,IP público associado,
+CKV_GCP_62,Bucket should log access,8,sec_logging,logging,
+CKV2_AWS_5,Ensure that Security Groups are attached to another resource,7,,,
+CKV_AZURE_1,Ensure Azure Instance does not use basic authentication(Use SSH Key Instead),7,sec_authentication,autenticação,
+CKV_AZURE_151,Ensure Windows VM enables encryption,7,sec_missing_encryption,criptografia ausente,
+CKV_GCP_10,Ensure 'Automatic node upgrade' is enabled for Kubernetes Clusters,7,,,
+CKV_GCP_36,Ensure that IP forwarding is not enabled on Instances,7,,,
+CKV_GCP_74,Ensure that private_ip_google_access is enabled for Subnet,7,,,
+CKV_GCP_78,Ensure Cloud storage has versioning enabled,7,sec_versioning,versionamento,
+CKV_GCP_83,Ensure PubSub Topics are encrypted with Customer Supplied Encryption Keys (CSEK),7,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_GCP_12,Ensure Network Policy is enabled on Kubernetes Engine Clusters,6,,,
+CKV_GCP_13,Ensure client certificate authentication to Kubernetes Engine Clusters is disabled,6,sec_authentication,autenticação,
+CKV_GCP_20,Ensure master authorized networks is set to enabled in GKE clusters,6,,,
+CKV_GCP_25,Ensure Kubernetes Cluster is created with Private cluster enabled,6,,,
+CKV_GCP_61,Enable VPC Flow Logs and Intranode Visibility,6,sec_logging,logging,
+CKV_GCP_64,Ensure clusters are created with Private Nodes,6,,,
+CKV_GCP_65,Manage Kubernetes RBAC users with Google Groups for GKE,6,,,
+CKV_GCP_66,Ensure use of Binary Authorization,6,,,
+CKV_GCP_9,Ensure 'Automatic node repair' is enabled for Kubernetes Clusters,6,,,
+CKV2_AZURE_21,Ensure Storage logging is enabled for Blob service for read requests,5,sec_logging,logging,
+CKV_AWS_119,Ensure DynamoDB Tables are encrypted using a KMS Customer Managed CMK,5,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_AWS_25,Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389,5,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0),
+CKV_AWS_28,Ensure DynamoDB point in time recovery (backup) is enabled,5,,,
+CKV_AWS_386,Reduce potential for WhoAMI cloud image name confusion attack,5,,,
+CKV_AWS_70,Ensure S3 bucket does not allow an action with any Principal,5,,,
+CKV_AZURE_109,Ensure that key vault allows firewall rules settings,5,,,
+CKV_AZURE_110,Ensure that key vault enables purge protection,5,,,
+CKV_AZURE_139,Ensure ACR set to disable public networking,5,,,
+CKV_AZURE_149,Ensure that Virtual machine does not enable password authentication,5,sec_authentication,autenticação,
+CKV_AZURE_164,Ensures that ACR uses signed/trusted images,5,,,
+CKV_AZURE_165,Ensure geo-replicated container registries to match multi-region container deployments.,5,sec_replication,replicação entre regiões,
+CKV_AZURE_166,"Ensure container image quarantine, scan, and mark images verified",5,,,
+CKV_AZURE_167,Ensure a retention policy is set to cleanup untagged manifests.,5,,,
+CKV_AZURE_178,Ensure linux VM enables SSH with keys for secure communication,5,,,
+CKV_AZURE_189,Ensure that Azure Key Vault disables public network access,5,,,
+CKV_AZURE_212,Ensure App Service has a minimum number of instances for failover,5,,,
+CKV_AZURE_222,Ensure that Azure Web App public network access is disabled,5,,,
+CKV_AZURE_225,Ensure the App Service Plan is zone redundant,5,,,
+CKV_AZURE_233,Ensure Azure Container Registry (ACR) is zone redundant,5,,,
+CKV_AZURE_237,Ensure dedicated data endpoints are enabled.,5,,,
+CKV_AZURE_42,Ensure the key vault is recoverable,5,,,
+CKV_GCP_14,Ensure all Cloud SQL database instance have backup configuration enabled,5,,,
+CKV_GCP_35,Ensure 'Enable connecting to serial ports' is not enabled for VM Instance,5,,,
+CKV_GCP_6,Ensure all Cloud SQL database instance requires all incoming connections to use SSL,5,sec_ssl_tls_policy,versão/política TLS/SSL,
+CKV_GCP_70,Ensure the GKE Release Channel is set,5,,,
+CKV2_AWS_19,Ensure that all EIP addresses allocated to a VPC are attached to EC2 instances,4,,,
+CKV2_AWS_32,Ensure CloudFront distribution has a response headers policy attached,4,,,
+CKV2_AWS_47,Ensure AWS CloudFront attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability,4,,,
+CKV2_AZURE_2,Ensure that Vulnerability Assessment (VA) is enabled on a SQL server by setting a Storage Account,4,,,
+CKV2_AZURE_32,Ensure private endpoint is configured to key vault,4,,,
+CKV2_GCP_18,Ensure GCP network defines a firewall and does not use the default firewall,4,,,
+CKV_AWS_111,Ensure IAM policies does not allow write access without constraints,4,sec_sensitive_iam_action,ação IAM sensível sem restrição,
+CKV_AWS_115,Ensure that AWS Lambda function is configured for function-level concurrent execution limit,4,,,
+CKV_AWS_116,Ensure that AWS Lambda function is configured for a Dead Letter Queue(DLQ),4,,,
+CKV_AWS_117,Ensure that AWS Lambda function is configured inside a VPC,4,,,
+CKV_AWS_174,Verify CloudFront Distribution Viewer Certificate is using TLS v1.2 or higher,4,sec_ssl_tls_policy,versão/política TLS/SSL,
+CKV_AWS_189,Ensure EBS Volume is encrypted by KMS using a customer managed Key (CMK),4,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_AWS_20,S3 Bucket has an ACL defined which allows public READ access.,4,sec_access_control,acesso público,
+CKV_AWS_26,Ensure all data stored in the SNS topic is encrypted,4,sec_missing_encryption,criptografia ausente,
+CKV_AWS_27,Ensure all data stored in the SQS queue is encrypted,4,sec_missing_encryption,criptografia ausente,
+CKV_AWS_272,Ensure AWS Lambda function is configured to validate code-signing,4,,,
+CKV_AWS_273,Ensure access is controlled through SSO and not AWS IAM defined users,4,,,
+CKV_AWS_3,Ensure all data stored in the EBS is securely encrypted,4,sec_missing_encryption,criptografia ausente,
+CKV_AWS_310,Ensure CloudFront distributions should have origin failover configured,4,,,
+CKV_AWS_356,"Ensure no IAM policies documents allow ""*"" as a statement's resource for restrictable actions",4,,,
+CKV_AWS_374,Ensure AWS CloudFront web distribution has geo restriction enabled,4,,,
+CKV_AWS_379,Ensure AWS S3 bucket is configured with secure data transport policy,4,,,
+CKV_AWS_50,X-Ray tracing is enabled for Lambda,4,,,
+CKV_AWS_68,CloudFront Distribution should have WAF enabled,4,sec_firewall_misconfig,WAF,
+CKV_AWS_7,Ensure rotation for customer created CMKs is enabled,4,,,
+CKV_AZURE_10,Ensure that SSH access is restricted from the internet,4,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0),
+CKV_AZURE_23,Ensure that 'Auditing' is set to 'On' for SQL servers,4,sec_logging,logging,
+CKV_AZURE_24,Ensure that 'Auditing' Retention is 'greater than 90 days' for SQL servers,4,sec_logging,logging,
+CKV_AZURE_34,Ensure that 'Public access level' is set to Private for blob containers,4,sec_access_control,acesso público,
+CKV2_AWS_2,Ensure that only encrypted EBS volumes are attached to EC2 instances,3,sec_missing_encryption,criptografia ausente,
+CKV2_AWS_54,Ensure AWS CloudFront distribution is using secure SSL protocols for HTTPS communication,3,sec_ssl_tls_policy,versão/política TLS/SSL,
+CKV2_AWS_57,Ensure Secrets Manager secrets should have automatic rotation enabled,3,,,
+CKV2_AWS_60,Ensure RDS instance with copy tags to snapshots is enabled,3,,,
+CKV2_AWS_64,Ensure KMS key Policy is defined,3,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV2_GCP_5,Ensure that Cloud Audit Logging is configured properly across all services and all users from a project,3,sec_logging,logging,
+CKV_AWS_109,Ensure IAM policies does not allow permissions management / resource exposure without constraints,3,sec_sensitive_iam_action,ação IAM sensível sem restrição,
+CKV_AWS_118,Ensure that enhanced monitoring is enabled for Amazon RDS instances,3,,,
+CKV_AWS_124,Ensure that CloudFormation stacks are sending event notifications to an SNS topic,3,,,
+CKV_AWS_129,Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled,3,sec_logging,logging,
+CKV_AWS_149,Ensure that Secrets Manager secret is encrypted using KMS CMK,3,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_AWS_157,Ensure that RDS instances have Multi-AZ enabled,3,,,
+CKV_AWS_16,Ensure all data stored in the RDS is securely encrypted at rest,3,sec_missing_encryption,criptografia ausente,
+CKV_AWS_185,Ensure Kinesis Stream is encrypted by KMS using a customer managed Key (CMK),3,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_AWS_226,Ensure DB instance gets all minor upgrades automatically,3,,,
+CKV_AWS_277,Ensure no security groups allow ingress from 0.0.0.0:0 to port -1,3,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0),
+CKV_AWS_290,Ensure IAM policies does not allow write access without constraints,3,sec_sensitive_iam_action,ação IAM sensível sem restrição,
+CKV_AWS_293,Ensure that AWS database instances have deletion protection enabled,3,,,
+CKV_AWS_305,Ensure CloudFront distribution has a default root object configured,3,,,
+CKV_AWS_363,Ensure Lambda Runtime is not deprecated,3,,,
+CKV_AWS_43,Ensure Kinesis Stream is securely encrypted,3,sec_missing_encryption,criptografia ausente,
+CKV_AWS_66,Ensure that CloudWatch Log Group specifies retention days,3,sec_logging,logging,
+CKV_AWS_86,Ensure CloudFront distribution has Access Logging enabled,3,sec_logging,logging,
+CKV_AWS_88,EC2 instance should not have public IP.,3,sec_public_ip,IP público associado,
+CKV_AZURE_114,"Ensure that key vault secrets have ""content_type"" set",3,,,
+CKV_AZURE_160,Ensure that HTTP (port 80) access is restricted from the internet,3,sec_network_security_rules|sec_invalid_bind,regra de rede aberta (0.0.0.0/0),
+CKV_AZURE_41,Ensure that the expiration date is set on all secrets,3,,,
+CKV_GCP_102,Ensure that GCP Cloud Run services are not anonymously or publicly accessible,3,sec_access_control,acesso público,
+CKV_GCP_117,Ensure basic roles are not used at project level.,3,,,
+CKV_GCP_23,Ensure Kubernetes Cluster is created with Alias IP ranges enabled,3,,,
+CKV_GCP_28,Ensure that Cloud Storage bucket is not anonymously or publicly accessible,3,sec_access_control,acesso público,
+CKV_GCP_79,Ensure SQL database is using latest Major version,3,,,
+CKV2_AWS_10,Ensure CloudTrail trails are integrated with CloudWatch Logs,2,sec_logging,logging,
+CKV2_AWS_16,Ensure that Auto Scaling is enabled on your DynamoDB tables,2,,,
+CKV2_AWS_20,Ensure that ALB redirects HTTP requests into HTTPS ones,2,sec_https,HTTP sem TLS (exige HTTPS),
+CKV2_AWS_28,Ensure public facing ALB are protected by WAF,2,sec_firewall_misconfig,WAF,
+CKV2_AWS_30,Ensure Postgres RDS as aws_db_instance has Query Logging enabled,2,sec_logging,logging,
+CKV2_AWS_53,Ensure AWS API gateway request is validated,2,,,
+CKV2_AWS_71,Ensure AWS ACM Certificate domain name does not include wildcards,2,,,
+CKV2_AZURE_10,Ensure that Microsoft Antimalware is configured to automatically updates for Virtual Machines,2,,,
+CKV2_AZURE_12,Ensure that virtual machines are backed up using Azure Backup,2,,,
+CKV2_AZURE_27,Ensure Azure AD authentication is enabled for Azure SQL (MSSQL),2,sec_authentication,autenticação,
+CKV2_AZURE_39,Ensure Azure VM is not configured with public IP and serial console access,2,sec_public_ip,IP público associado,
+CKV2_AZURE_45,Ensure Microsoft SQL server is configured with private endpoint,2,,,
+CKV2_AZURE_7,Ensure that Azure Active Directory Admin is configured,2,,,
+CKV2_AZURE_8,Ensure the storage container storing the activity logs is not publicly accessible,2,sec_logging,logging,
+CKV2_GCP_13,Ensure PostgreSQL database flag 'log_duration' is set to 'on',2,,,
+CKV2_GCP_20,Ensure MySQL DB instance has point-in-time recovery backup configured,2,,,
+CKV_AWS_103,Ensure that load balancer is using at least TLS 1.2,2,sec_ssl_tls_policy,versão/política TLS/SSL,
+CKV_AWS_150,Ensure that Load Balancer has deletion protection enabled,2,,,
+CKV_AWS_173,Check encryption settings for Lambda environmental variable,2,sec_missing_encryption,criptografia ausente,
+CKV_AWS_2,Ensure ALB protocol is HTTPS,2,sec_https,HTTP sem TLS (exige HTTPS),
+CKV_AWS_217,Ensure Create before destroy for API deployments,2,,,
+CKV_AWS_237,Ensure Create before destroy for API Gateway,2,,,
+CKV_AWS_252,Ensure CloudTrail defines an SNS Topic,2,sec_logging,logging,
+CKV_AWS_274,"Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy",2,,,
+CKV_AWS_314,Ensure CodeBuild project environments have a logging configuration,2,sec_logging,logging,
+CKV_AWS_333,Ensure ECS services do not have public IP addresses assigned to them automatically,2,sec_public_ip,IP público associado,
+CKV_AWS_35,Ensure CloudTrail logs are encrypted at rest using KMS CMKs,2,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_AWS_354,Ensure RDS Performance Insights are encrypted using KMS CMKs,2,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_AWS_36,Ensure CloudTrail log file validation is enabled,2,sec_logging,logging,
+CKV_AWS_378,Ensure AWS Load Balancer doesn't use HTTP protocol,2,,,
+CKV_AWS_59,Ensure there is no open access to back-end resources through API,2,,,
+CKV_AWS_65,Ensure container insights are enabled on ECS cluster,2,,,
+CKV_AWS_91,Ensure the ELBv2 (Application/Network) has access logging enabled,2,sec_logging,logging,
+CKV_AWS_92,Ensure the ELB has access logging enabled,2,sec_logging,logging,
+CKV_AZURE_113,Ensure that SQL server disables public network access,2,,,
+CKV_AZURE_120,Ensure that Application Gateway enables WAF,2,sec_firewall_misconfig,WAF,
+CKV_AZURE_137,Ensure ACR admin account is disabled,2,,,
+CKV_AZURE_211,Ensure App Service plan suitable for production use,2,,,
+CKV_AZURE_217,Ensure Azure Application gateways listener that allow connection requests over HTTP,2,,,
+CKV_AZURE_218,Ensure Application Gateway defines secure protocols for in transit communication,2,,,
+CKV_AZURE_224,Ensure that the Ledger feature is enabled on database that requires cryptographic proof and nonrepudiation of data integrity,2,,,
+CKV_AZURE_229,Ensure the Azure SQL Database Namespace is zone redundant,2,,,
+CKV_AZURE_251,Ensure Azure Virtual Machine disks are configured without public network access,2,,,
+CKV_AZURE_52,Ensure MSSQL is using the latest version of TLS encryption,2,sec_ssl_tls_policy,versão/política TLS/SSL,
+CKV_AZURE_80,"Ensure that 'Net Framework' version is the latest, if used as a part of the web app",2,,,
+CKV_AZURE_93,Ensure that managed disks use a specific set of disk encryption sets for the customer-managed key encryption,2,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_GCP_106,Ensure Google compute firewall ingress does not allow unrestricted http port 80 access,2,,,
+CKV_GCP_108,Ensure hostnames are logged for GCP PostgreSQL databases,2,,,
+CKV_GCP_109,Ensure the GCP PostgreSQL database log levels are set to ERROR or lower,2,sec_logging,logging,
+CKV_GCP_110,Ensure pgAudit is enabled for your GCP PostgreSQL database,2,sec_logging,logging,
+CKV_GCP_111,Ensure GCP PostgreSQL logs SQL statements,2,sec_logging,logging,
+CKV_GCP_137,Ensure GCP PostgreSQL 'log_error_verbosity' flag is set to 'default' or stricter,2,,,
+CKV_GCP_138,Ensure MySQL database 'skip_show_database' flag is set to 'on',2,,,
+CKV_GCP_145,Ensure GCP PostgreSQL 'log_statement' flag is set to 'ddl' or 'mod',2,,,
+CKV_GCP_16,Ensure that DNSSEC is enabled for Cloud DNS,2,sec_dnssec,DNSSEC,
+CKV_GCP_2,Ensure Google compute firewall ingress does not allow unrestricted ssh access,2,,,
+CKV_GCP_21,Ensure Kubernetes Clusters are configured with Labels,2,,,
+CKV_GCP_24,Ensure PodSecurityPolicy controller is enabled on the Kubernetes Engine Clusters,2,,,
+CKV_GCP_49,Ensure roles do not impersonate or manage Service Accounts used at project level,2,,,
+CKV_GCP_51,Ensure PostgreSQL database 'log_checkpoints' flag is set to 'on',2,,,
+CKV_GCP_52,Ensure PostgreSQL database 'log_connections' flag is set to 'on',2,,,
+CKV_GCP_53,Ensure PostgreSQL database 'log_disconnections' flag is set to 'on',2,,,
+CKV_GCP_54,Ensure PostgreSQL database 'log_lock_waits' flag is set to 'on',2,,,
+CKV_GCP_81,Ensure Big Query Datasets are encrypted with Customer Supplied Encryption Keys (CSEK),2,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_GIT_4,Ensure GitHub Actions secrets are encrypted,2,sec_missing_encryption,criptografia ausente,
+CKV2_AWS_1,Ensure that all NACL are attached to subnets,1,,,
+CKV2_AWS_22,Ensure an IAM User does not have access to the console,1,,,
+CKV2_AWS_23,Route53 A Record has Attached Resource,1,sec_attached_resource,registro A do Route53 com recurso anexado,
+CKV2_AWS_29,Ensure public API gateway are protected by WAF,1,sec_firewall_misconfig,WAF,
+CKV2_AWS_38,Ensure Domain Name System Security Extensions (DNSSEC) signing is enabled for Amazon Route 53 public hosted zones,1,sec_dnssec,DNSSEC,
+CKV2_AWS_39,Ensure Domain Name System (DNS) query logging is enabled for Amazon Route 53 hosted zones,1,sec_logging,logging,
+CKV2_AWS_4,Ensure API Gateway stage have logging level defined as appropriate,1,sec_logging,logging,
+CKV2_AWS_51,Ensure AWS API Gateway endpoints uses client certificate authentication,1,sec_authentication,autenticação,
+CKV2_AWS_66,Ensure MWAA environment is not publicly accessible,1,sec_access_control,acesso público,
+CKV2_AZURE_23,Ensure Azure spring cloud is configured with Virtual network (Vnet),1,,,
+CKV2_AZURE_3,Ensure that VA setting Periodic Recurring Scans is enabled on a SQL server,1,,,
+CKV2_AZURE_34,Ensure Azure SQL server firewall is not overly permissive,1,,,
+CKV2_AZURE_4,Ensure Azure SQL server ADS VA Send scan reports to is configured,1,,,
+CKV2_AZURE_42,Ensure Azure PostgreSQL server is configured with private endpoint,1,,,
+CKV2_AZURE_5,Ensure that VA setting 'Also send email notifications to admins and subscription owners' is set for a SQL server,1,,,
+CKV2_AZURE_6,Ensure 'Allow access to Azure services' for PostgreSQL Database Server is disabled,1,,,
+CKV_AWS_120,Ensure API Gateway caching is enabled,1,,,
+CKV_AWS_161,Ensure RDS database has IAM authentication enabled,1,sec_authentication,autenticação,
+CKV_AWS_164,Ensure Transfer Server is not exposed publicly.,1,,,
+CKV_AWS_17,Ensure all data stored in RDS is not publicly accessible,1,sec_access_control,acesso público,
+CKV_AWS_195,Ensure Glue component has a security configuration associated,1,,,
+CKV_AWS_206,Ensure API Gateway Domain uses a modern security Policy,1,,,
+CKV_AWS_213,Ensure ELB Policy uses only secure protocols,1,,,
+CKV_AWS_233,Ensure Create before destroy for ACM certificates,1,,,
+CKV_AWS_258,Ensure that Lambda function URLs AuthType is not None,1,,,
+CKV_AWS_289,Ensure IAM policies does not allow permissions management / resource exposure without constraints,1,sec_sensitive_iam_action,ação IAM sensível sem restrição,
+CKV_AWS_312,Ensure Elastic Beanstalk environments have enhanced health reporting enabled,1,,,
+CKV_AWS_315,Ensure EC2 Auto Scaling groups use EC2 launch templates,1,,,
+CKV_AWS_340,Ensure Elastic Beanstalk managed platform updates are enabled,1,,,
+CKV_AWS_364,Ensure that AWS Lambda function permissions delegated to AWS services are limited by SourceArn or SourceAccount,1,,,
+CKV_AWS_380,Ensure AWS Transfer Server uses latest Security Policy,1,,,
+CKV_AWS_389,Ensure AWS Auto Scaling group launch configuration doesn't have public IP address assignment enabled,1,sec_public_ip,IP público associado,
+CKV_AWS_40,Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.),1,,,
+CKV_AWS_67,Ensure CloudTrail is enabled in all Regions,1,sec_logging,logging,
+CKV_AWS_73,Ensure API Gateway has X-Ray Tracing enabled,1,,,
+CKV_AWS_76,Ensure API Gateway has Access Logging enabled,1,sec_logging,logging,
+CKV_AZURE_102,Ensure that PostgreSQL server enables geo-redundant backups,1,,,
+CKV_AZURE_128,Ensure that PostgreSQL server enables Threat detection policy,1,sec_threats_detection_alerts,detecção de ameaças/alertas,
+CKV_AZURE_130,Ensure that PostgreSQL server enables infrastructure encryption,1,sec_missing_encryption,criptografia ausente,
+CKV_AZURE_147,Ensure PostgreSQL is using the latest version of TLS encryption,1,sec_ssl_tls_policy,versão/política TLS/SSL,
+CKV_AZURE_156,Ensure default Auditing policy for a SQL Server is configured to capture and retain the activity logs,1,sec_logging,logging,
+CKV_AZURE_2,Ensure Azure managed disk has encryption enabled,1,sec_missing_encryption,criptografia ausente,
+CKV_AZURE_214,Ensure App Service is set to be always on,1,,,
+CKV_AZURE_228,Ensure the Azure Event Hub Namespace is zone redundant,1,,,
+CKV_AZURE_244,Avoid the use of local users for Azure Storage unless necessary,1,,,
+CKV_AZURE_3,Ensure that 'enable_https_traffic_only' is enabled,1,,,
+CKV_AZURE_35,Ensure default network access rule for Storage Accounts is set to deny,1,,,
+CKV_AZURE_43,Ensure Storage Accounts adhere to the naming rules,1,,,
+CKV_AZURE_68,Ensure that PostgreSQL server disables public network access,1,,,
+CKV_GCP_139,Ensure SQL Server database 'user connections' flag is set,1,,,
+CKV_GCP_141,Ensure SQL Server database '3625' trace flag is set to 'on',1,,,
+CKV_GCP_142,Ensure SQL Server database 'external scripts enabled' flag is set to 'off',1,,,
+CKV_GCP_143,Ensure SQL Server database 'remote access' flag is set to 'off',1,,,
+CKV_GCP_29,Ensure that Cloud Storage buckets have uniform bucket-level access enabled,1,,,
+CKV_GCP_30,Ensure that instances are not configured to use the default service account,1,,,
+CKV_GCP_31,Ensure that instances are not configured to use the default service account with full access to all Cloud APIs,1,,,
+CKV_GCP_37,Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK),1,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_GCP_84,Ensure Artifact Registry Repositories are encrypted with Customer Supplied Encryption Keys (CSEK),1,sec_key_management,chave gerenciada pelo cliente (KMS/CMK),
+CKV_GIT_5,GitHub pull requests should require at least 2 approvals,1,,,
+CKV_GIT_6,Ensure GitHub branch protection rules requires signed commits,1,,,
+CKV_K8S_10,CPU requests should be set,1,,,
+CKV_K8S_11,CPU Limits should be set,1,,,
+CKV_K8S_12,Memory Limits should be set,1,,,
+CKV_K8S_13,Memory requests should be set,1,,,
+CKV_K8S_32,Ensure default seccomp profile set to docker/default or runtime/default,1,,,
+CKV_K8S_36,Minimise the admission of containers with capabilities assigned,1,,,
+CKV_K8S_6,Do not admit root containers,1,,,
+CKV_K8S_7,Do not admit containers with the NET_RAW capability,1,,,
