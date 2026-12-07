@@ -7,6 +7,7 @@ Recortes:
   - por smell do GLITCH atual, mais a linha "Hard-coded secret (artigo)" = hard_secr + hard_pass + hard_user;
   - por tipo de repo (exemplo-tutorial, ctf-inseguro, producao);
   - sec_https com e sem os alertas de atributo ausente (criterio_https=atributo_ausente: web app sem https_only);
+  - sec_hard_user com e sem usuário padrão de SO (criterio_user=usuario_padrao: ubuntu, ec2-user, Administrator);
   - geral.
 Obs.: é a precisão da amostra (até 10 por smell); o "geral" e o "por tipo" não são ponderados pelo total de
 alertas de cada smell.
@@ -62,6 +63,12 @@ def main():
                      [r for r in https if r.get('criterio_https') != 'atributo_ausente']))
     out.append(linha('https', 'só atributo ausente (https_only)',
                      [r for r in https if r.get('criterio_https') == 'atributo_ausente']))
+    user = [r for r in rows if r['smell'] == 'sec_hard_user']
+    out.append(linha('hard_user', 'com usuário padrão (todos)', user))
+    out.append(linha('hard_user', 'sem usuário padrão de SO',
+                     [r for r in user if r.get('criterio_user') != 'usuario_padrao']))
+    out.append(linha('hard_user', 'só usuário padrão de SO (ubuntu, ec2-user, Administrator)',
+                     [r for r in user if r.get('criterio_user') == 'usuario_padrao']))
     out.append(linha('geral', 'todos os alertas validados', rows))
 
     campos = list(out[0].keys())
@@ -77,7 +84,8 @@ def main():
           f'{len(rows)} alertas validados (até 10 por smell, seed 2205), rótulos revisados pela autora. '
           'Precisão = VP/(VP+FP); IC de 95% de Wilson. Amostra não ponderada pelo total de alertas de cada smell.', '']
     for rec, tit in [('smell', 'Por smell'), ('tipo_repo', 'Por tipo de repo'),
-                     ('https', 'sec_https: com e sem atributo ausente'), ('geral', 'Geral')]:
+                     ('https', 'sec_https: com e sem atributo ausente'),
+                     ('hard_user', 'sec_hard_user: com e sem usuário padrão de SO'), ('geral', 'Geral')]:
         md += [f'## {tit}', '', '| Grupo | n | VP | FP | Precisão | IC 95% (Wilson) |', '|---|---|---|---|---|---|']
         for o in out:
             if o['recorte'] == rec:

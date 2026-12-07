@@ -1,0 +1,21 @@
+recorte,grupo,n,vp,fp,precisao,ic95_inf,ic95_sup
+smell,sec_def_admin,5,2,3,0.4,0.118,0.769
+smell,sec_empty_pass,1,1,0,1.0,0.207,1.0
+smell,sec_hard_pass,5,5,0,1.0,0.566,1.0
+smell,sec_hard_secr,5,2,3,0.4,0.118,0.769
+smell,sec_hard_user,10,9,1,0.9,0.596,0.982
+smell,sec_https,10,10,0,1.0,0.722,1.0
+smell,sec_invalid_bind,10,4,6,0.4,0.168,0.687
+smell,sec_susp_comm,10,3,7,0.3,0.108,0.603
+smell,sec_weak_crypt,10,0,10,0.0,0.0,0.278
+smell,Hard-coded secret (artigo) = hard_secr+hard_pass+hard_user,20,16,4,0.8,0.584,0.919
+tipo_repo,ctf-inseguro,6,2,4,0.333,0.097,0.7
+tipo_repo,exemplo-tutorial,54,31,23,0.574,0.442,0.697
+tipo_repo,producao,6,3,3,0.5,0.188,0.812
+https,com atributo ausente (todos),10,10,0,1.0,0.722,1.0
+https,sem atributo ausente (só uso de http://),5,5,0,1.0,0.566,1.0
+https,só atributo ausente (https_only),5,5,0,1.0,0.566,1.0
+hard_user,com usuário padrão (todos),10,9,1,0.9,0.596,0.982
+hard_user,sem usuário padrão de SO,4,3,1,0.75,0.301,0.954
+hard_user,"só usuário padrão de SO (ubuntu, ec2-user, Administrator)",6,6,0,1.0,0.61,1.0
+geral,todos os alertas validados,66,36,30,0.545,0.426,0.66

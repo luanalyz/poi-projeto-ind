@@ -134,7 +134,9 @@
   - invalid_bind em regra de egress = FP ("regra de saída, não expõe o serviço"): ids 36, 52, 57. Ingress, firewall do GCP e firewall do Azure SQL (0.0.0.0–0.0.0.0) = VP. Rotas 0.0.0.0/0 em route table = FP (não é serviço nem regra de acesso).
   - #63 = FP: a linha apontada é a lista except da network policy do K8s (exceção de bloqueio).
   - def_admin com leitura estrita de "specifying default users": só usuário padrão do sistema é VP (Administrator do Windows); nomes escolhidos pelo autor que contêm "admin" (psqladmin, adminuser, sqladmin) = FP.
-- Precisão: scripts/e3-precisao.py → results/e3/precisao.{csv,md}, por smell (mais a linha "Hard-coded secret" do artigo = hard_secr+hard_pass+hard_user), por tipo de repo, https com/sem atributo ausente e geral; IC 95% de Wilson. O script só roda com todas as linhas revisado=sim. A precisão é da amostra (até 10 por smell), sem ponderar pelo total de alertas de cada smell.
+  - hard_user com usuário padrão de SO (ubuntu, ec2-user, Administrator) = VP (há nome de usuário literal). São 6 (ids 15, 27, 28, 50, 51, 55), marcados com criterio_user=usuario_padrao, para citar na discussão a precisão do hard_user sem eles (usuário padrão de SO não é segredo no sentido usual).
+- Revisão da autora: as 66 linhas com revisado=sim, sem mudança de rótulo em relação à proposta com as regras acima.
+- Precisão: scripts/e3-precisao.py → results/e3/precisao.{csv,md}, por smell (mais a linha "Hard-coded secret" do artigo = hard_secr+hard_pass+hard_user), por tipo de repo, https com/sem atributo ausente, hard_user com/sem usuário padrão de SO e geral; IC 95% de Wilson. O script só roda com todas as linhas revisado=sim. A precisão é da amostra (até 10 por smell), sem ponderar pelo total de alertas de cada smell.
 
 ## E3 — versão do Python do GLITCH
 - pyproject do GLITCH (21db8c4): `python = "^3.10"` (>= 3.10, < 4.0). O Dockerfile oficial usa python:3.14-slim-trixie; usamos o mesmo.

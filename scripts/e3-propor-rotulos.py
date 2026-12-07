@@ -17,7 +17,9 @@ Decisões da revisão da autora (substituem as dúvidas e a proposta inicial):
   - invalid_bind em regra de egress = FP ("regra de saída, não expõe o serviço").
   - #63 = FP (a linha apontada é a lista except, de bloqueio).
   - def_admin: leitura estrita (só usuário padrão do sistema é VP).
-Só preenche vp_fp/justificativa e acrescenta `criterio_https` e `revisado`; não mexe nas outras colunas (mascaramento preservado).
+  - hard_user com usuário padrão de SO (ubuntu, ec2-user, Administrator) segue VP; marcados com
+    criterio_user=usuario_padrao para citar a precisão sem eles na discussão.
+Só preenche vp_fp/justificativa e acrescenta `criterio_https`, `criterio_user` e `revisado`; não mexe nas outras colunas (mascaramento preservado).
 Não sobrescreve linhas já marcadas revisado=sim.
 Uso: python3 scripts/e3-propor-rotulos.py   (da raiz do projeto)
 """
@@ -29,6 +31,7 @@ D = 'dúvida: '
 HTTPS_RECURSO = ('VP', 'configuração aceita HTTP sem TLS (https_only ausente)')
 HTTPS_ATRIBUTO_AUSENTE = {3, 26, 30, 40, 61}
 EGRESS = ('FP', 'regra de saída, não expõe o serviço')
+USUARIO_PADRAO = {15, 27, 28, 50, 51, 55}  # hard_user: ec2-user, ubuntu (x4), Administrator
 
 ROTULOS = {
     # sec_hard_secr
@@ -121,6 +124,7 @@ def main():
         r['vp_fp'], r['justificativa'] = ROTULOS[int(r['id_validacao'])]
     for r in rows:
         r['criterio_https'] = 'atributo_ausente' if int(r['id_validacao']) in HTTPS_ATRIBUTO_AUSENTE else ''
+        r['criterio_user'] = 'usuario_padrao' if int(r['id_validacao']) in USUARIO_PADRAO else ''
         r['revisado'] = r.pop('revisado', '') or ''   # revisado sempre na última coluna
     campos = list(rows[0].keys())
     with open(PATH, 'w', encoding='utf-8', newline='') as f:
